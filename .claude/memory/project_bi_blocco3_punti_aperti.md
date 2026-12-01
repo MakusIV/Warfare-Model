@@ -1,9 +1,26 @@
 ---
 name: project-bi-blocco3-punti-aperti
-description: BI blocco 3 (S35-ADTGT) FATTO e mergiato il 2026-11-08 sera (fa6bc1d8): suite 4844, confronto 1061:52; P-1..P-7 tutte decise (Rezky); revisione di L1 rinviata
+description: "BI blocco 3 (S35-ADTGT) FATTO e mergiato il 2026-11-08 sera (fa6bc1d8): suite 4844, confronto 1061:52; P-1..P-7 tutte decise (Rezky); revisione di L1 rinviata"
 metadata:
+  node_type: memory
   type: project
+  originSessionId: d0d9b932-e306-486c-9769-a70c6d43bb97
+  modified: 2026-12-01T10:53:46.715Z
 ---
+
+## RIPRESA (osboxes 2026-12-01) — sonda di ACCENSIONE BI FATTA, in attesa della decisione dell'utente
+
+Sonda della sessione principale su `740bd668` (regola accesa solo in memoria, 4 processi, osboxes): 1219 esecuzioni,
+**7 CHANGED / 1212 UNCHANGED / 0 NEW**: le 6 `S19AD/S19-*/tor_rear` (Tor 6 -> 0 intercettazioni, spara agli A-10C,
+Maverick lanciati 14 -> 8, Blue-CAS `destroyed` in 2 semi) + `S19-4/tor_forward_ifv_only` (effetto di L1 rivista).
+40 coppie escluse, solo AGM-65D (S19AD 23; S35 17 nelle sole varianti `_on`, chiavi S35 invariate). Suite accesa:
+`Ran 4991`, 4 falliti (default dell'interruttore + 3 test S19 che asseriscono "il Tor ferma i Maverick", fra cui
+l'unico caso di scenario della L1 rivista con armi dei registri). Rapporto `Analysis/Document/Rapporti/BI_Esecuzioni_Cambiate.md`
+e script in `Rapporti/Sonde_BI_Accensione/` (NON committati al momento della scrittura). PROSSIMO: l'utente legge il
+rapporto e decide l'accensione; poi Proposta di accensione (des-planner: default True, 4 test, docstring, confronto
+atteso = le 7), esecuzione, fotografia nuova (SOLO l'utente), pulizia dell'interruttore (criterio: eliminarlo), manuale.
+
+## Storico
 
 Il 2026-11-08 le sonde del planner (commit 551f774b) hanno mostrato che il blocco 3 BI e' in contraddizione col codice: Burke (V_I 240 km) + regola L1 = nessuna intercettazione navale; l'asserzione 2 (piu' danni ai BMP) e' falsa (distrutti in ogni caso, cambiano Maverick lanciati 14->8 e perdite Blue). Precondizione 5 di BI §5.0 vieta l'esecuzione finche' P-1..P-7 sono APERTI. Esecutore previsto: oc-developer (scelta dell'utente), branch `ai/oc-bi-blocco3` da creare dopo le decisioni.
 
