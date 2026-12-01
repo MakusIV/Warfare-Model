@@ -1,10 +1,11 @@
 """Scenario S35 del motore di sessioni virtuali: quali colpi una difesa aerea puo' considerare bersagli (BI).
 
 Riproduzione di `Analysis/Document/Proposta_Bersagli_Intercettabili_Difesa_Aerea.md` (blocco 3, decisioni BI-1..BI-12
-del 2026-11-07 e P-1..P-7 del 2026-11-08). Con l'interruttore `Engagement_Resolver.BI_AD_TARGET_RULE` acceso un
-intercettore ferma un colpo solo se il suo dominio ('land' | 'naval') e' fra gli `intercept_domains` della ShotSpec
-(dichiarati dalla fire control dei registri); spento, nessun filtro, come prima. Esito QUALITATIVO (relazioni fra
-varianti), mai un numero calibrato.
+del 2026-11-07 e P-1..P-7 del 2026-11-08). Con l'interruttore `Engagement_Resolver.BI_AD_TARGET_RULE` acceso (di
+default dal 2026-12-01, prima spento: Proposta_BI_Accensione.md) un intercettore ferma un colpo solo se il suo dominio
+('land' | 'naval') e' fra gli `intercept_domains` della ShotSpec (dichiarati dalla fire control dei registri); spento,
+nessun filtro, come prima. Ogni variante fissa l'interruttore da se' (`run_variant`): il default non cambia S35. Esito
+QUALITATIVO (relazioni fra varianti), mai un numero calibrato.
 
 ## S35-ADTGT (`TestS35AirDefenceTargets`)
 

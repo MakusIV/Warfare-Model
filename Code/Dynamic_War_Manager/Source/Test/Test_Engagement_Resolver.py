@@ -4948,8 +4948,9 @@ class TestAirDefenceTargetRule(unittest.TestCase):
             return ER.resolve_engagement(blue, red, windows, _always(spec), self.rng,
                                          legs=legs, reaction_profile_for=_profiles({}, default=(2.0, 1.0)))
 
-    def test_switch_is_off_by_default(self):
-        self.assertIs(ER.BI_AD_TARGET_RULE, False)
+    def test_switch_is_on_by_default(self):
+        """Acceso di default dal 2026-12-01 (Proposta_BI_Accensione.md); gli altri test fissano lo stato con `rule`."""
+        self.assertIs(ER.BI_AD_TARGET_RULE, True)
 
     def test_switch_off_empty_domains_are_stopped_as_before(self):
         result = self._run(frozenset(), rule=False)
