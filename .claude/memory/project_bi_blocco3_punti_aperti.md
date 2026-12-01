@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: d0d9b932-e306-486c-9769-a70c6d43bb97
-  modified: 2026-12-01T14:27:31.005Z
+  modified: 2026-12-01T14:35:56.106Z
 ---
 
 ## RIPRESA (osboxes 2026-12-01, sera) — BI ACCESA e MERGIATA (`b7a76cb2`), fotografia nuova DA INSTALLARE (solo l'utente)
@@ -18,7 +18,7 @@ eseguibile `BI_AD_TARGET_RULE = True`; suite `Ran 4991` 0 falliti (parallela, 61
 skipped=7); confronto 7 CHANGED identiche alla sonda, 1212 UNCHANGED; cattura ufficiale `.ai-run/confronto_capture.json`
 == mia cattura parallela (IDENTICAL 1219). Merge `b7a76cb2` nel branch di lavoro, NON pushato.
 FOTOGRAFIA NUOVA INSTALLATA dall'utente e committata (`1b1d8251`): cambiano solo le 7 S19AD, confronto con la mia cattura IDENTICAL 1219 (l'autorizzazione valeva solo per questa). FATTI anche: documenti di progetto (`3df11df7`), manuale e guida (des-manual-writer, `eb3af82b`, righe ricontrollate da me; diagrammi D24, D5, D85 da provare in Obsidian), bozze guida A-D archiviate (`38e18805`).
-**IN CORSO a fine sessione (2026-12-01 ~15:30):** `des-planner` (Opus high) scrive `Analysis/Document/Proposta_BI_Pulizia_Interruttore.md` (1610 righe, diff in 3 blocchi A/B/C in appendice, NON committata, NON verificata da me); stava provando il diff su una copia (scratchpad `bp/`). PROSSIMA SESSIONE: se il file e' completo, leggerlo (domande Q-BP-n, esito atteso, esecutore), verificarne il diff (`git apply --check`), presentare le domande una per volta; se incompleto, rilanciare des-planner sul file esistente. Vecchio elenco (superato in parte): (2) documenti §4.8 della Proposta (Stato_Progetto_DES righe `:37`/`:49` inesatte, F4, Piano §5; manuale via des-manual-writer); (3) Proposta di pulizia dell'interruttore (§7 della Proposta: S35 `_off`, test a BI spenta, copertura L1 con arma ammessa).
+**Proposta di pulizia SCRITTA** (des-planner Opus high, `Analysis/Document/Proposta_BI_Pulizia_Interruttore.md`, 1609 righe, committata a fine sessione 2026-12-01; da me verificato SOLO `git apply --check` del diff dell'Appendice A: OK, 8 file +242/-299). Dichiarato dal planner (provato su copia, NON rieseguito da me): suite `Ran 4981` OK (-12 test +2), confronto `UNCHANGED (1203)` + 16 MISSING (S35 `_off`), 0 CHANGED/NEW; fotografia nuova da 1203 (solo l'utente). Domande da presentare UNA PER VOLTA: **Q-BP-1** eliminare l'interruttore (racc. si'); **Q-BP-2** varianti `_off` di S35 (racc. (a) toglierle, nomi `_on` invariati, 16 MISSING; (b) rinominare 32 MISSING+16 NEW; (c) lasciarle 16 CHANGED); **Q-BP-3** copertura L1 con armi ammesse (racc. (a) classe nuova `TestS35L1UnseenLauncher` fuori fotografia con Type 054A/AGM-84A e S-300PS/Kh-59, sotto-domanda `BLIND_FACTOR` 0,0 racc. vs 0,3; (b) 8 NEW in fotografia; (c) solo unitari); limite: il ramo "rilevato dentro la zona -> non intercettato" resta solo unitario; **Q-BP-4** esecutore (racc. des-developer Sonnet high). Prima di presentarle: leggere §3 della Proposta e ricontrollare a campione il piano. Vecchio elenco (superato in parte): (2) documenti §4.8 della Proposta (Stato_Progetto_DES righe `:37`/`:49` inesatte, F4, Piano §5; manuale via des-manual-writer); (3) Proposta di pulizia dell'interruttore (§7 della Proposta: S35 `_off`, test a BI spenta, copertura L1 con arma ammessa).
 
 ## (superata) RIPRESA (osboxes 2026-12-01) — sonda di ACCENSIONE BI FATTA, in attesa della decisione dell'utente
 
