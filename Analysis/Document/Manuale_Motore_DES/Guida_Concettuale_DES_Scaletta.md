@@ -8,6 +8,11 @@
 > **A chi serve questa scaletta**: all'utente, per decidere struttura, livello di dettaglio e punti aperti prima della
 > stesura (fase B); all'agente che prepara la bibliografia, per sapere quali argomenti hanno bisogno di una fonte.
 >
+> **Aggiornamento 2026-12-01 (solo le voci sulla regola BI).** La regola sui colpi che una difesa aerea considera bersagli (BI) è
+> **accesa di default dal 2026-12-01** (`b7a76cb2`; fotografia nuova `1b1d8251`); le voci della scaletta che la davano «spenta»
+> (difesa dai missili, limiti, riepilogo delle regole opzionali, decisioni aperte) sono state aggiornate qui sotto con l'indicazione
+> della data; l'interruttore esiste ancora e la VA resta spenta. Il resto della scaletta non è stato riletto.
+>
 > **Aggiornamento 2026-11-20 (inizio della fase B).** Le domande Q1-Q11 hanno una risposta (§0.4 e sezione (i)); la struttura
 > definitiva della guida è in §0.4 (sezione nuova sui pianificatori, sezione 12 spostata in un documento di stato separato,
 > riassunto iniziale). Il corpo delle sezioni qui sotto conserva la **numerazione della scaletta del 2026-11-19**: per passare
@@ -478,8 +483,9 @@ dopo ogni salva la forza colpita confronta le perdite con una **soglia di rottur
 - Il «carico congelato»: una salva partita arriva comunque, anche se il tiratore muore.
 - **Salva e saturazione**: capacità di intercettazione per evento; il surplus passa intero.
 - Difesa dai missili: chi può intercettare (armi antimissile), ordine di consumo, colpi lanciati da dentro il volume del
-  difensore non intercettabili, servono traccia e tempo di reazione; (regola opzionale, spenta) quali colpi una difesa
-  considera bersagli.
+  difensore non intercettabili, servono traccia e tempo di reazione; (regola opzionale, **accesa di default dal 2026-12-01**,
+  prima spenta) quali colpi una difesa considera bersagli: una difesa ferma solo i colpi che il suo dominio, terrestre o navale,
+  può considerare bersagli.
 - Danno per singolo colpo: tre esiti (distrutto, danneggiato, mancato); fuori combattimento sotto metà salute, relitto sotto
   il 15%; accumulo emergente.
 - Soglia di rottura stocastica: mediana di dottrina, modulata da morale, rapporto di forze percepito, fuoco senza risposta,
@@ -545,8 +551,8 @@ colpi su bersagli già condannati); fuoco su posizione; relitto.
 - Disimpegno solo per forza intera, nessun contagio fra forze [V].
 - Difesa dai missili: nessun legame C2 fra batterie; tempo di volo dell'intercettore e sezione radar del colpo ignorati
   (ottimistico per la difesa) [V]; classificazione delle armi per la regola opzionale BI: 52 voci **stimate [S]**.
-- Regole opzionali **spente** e non usate da nessun codice di produzione: bersagli intercettabili (BI), quota nel volume
-  d'ingaggio (VA) [V].
+- Regole opzionali (stato al 2026-12-01): **bersagli intercettabili (BI) accesi di default dal 2026-12-01** (prima spenti),
+  quota nel volume d'ingaggio (VA) **spenta** e non usata da nessun codice di produzione [V].
 - Fuoco su posizione: dispersione 50 m, raggio letale 0,25 m/mm di calibro, ripiego 25 m — **stime [S]**; niente aerei,
   niente missili, niente fuoco amico [V].
 - Nessuna penetrazione di corazza (assente nei registri) [V].
@@ -862,7 +868,7 @@ previsioni assolute — affermazione confermata dall'utente (Q8, 2026-11-20).
   contraddittorie, classificazioni stimate).
 - Come leggere un'etichetta [V]/[S]/[D]/[NV].
 - Dove stanno le stime: tabella riassuntiva per tema.
-- Regole opzionali spente (BI, VA) e loro significato.
+- Regole opzionali (BI accesa di default dal 2026-12-01, VA spenta) e loro significato.
 - Incoerenze dichiarate fra motore e pianificatore di rotta (orizzonte, volumi cilindro/sfera, metrica di scoperta).
 
 **Mappa verso il manuale.**
@@ -914,7 +920,8 @@ codice.
 - (Chiusa il 2026-11-19: la fotografia da 1219 è installata, `fdb78b86`.)
 - Ricalibrazione ulteriore della Pd al bordo della portata (a 0,2 dal 2026-11-20; tre ipotesi emerse: costante unica rivista, costante per sensore, sezione radar del
   bersaglio — riferite dal manuale come non scritte in documenti del repo).
-- Accendere o no le regole BI e VA (ognuna cambierebbe la fotografia).
+- Accendere o no le regole BI e VA (ognuna cambierebbe la fotografia). **Aggiornamento 2026-12-01: la BI è stata accesa**
+  (7 esecuzioni cambiate, fotografia nuova `1b1d8251`); resta la VA, e la decisione sull'eliminazione dell'interruttore BI.
 - Rivedere la regola sui colpi lanciati da dentro il volume del difensore (L1): da essa dipendono S35 e S19AD.
 - Logistica (F8d) e dipendenza di riarmo/riparazione dalle risorse della base.
 - Orizzonte radar nel motore e curva portata-quota (attività separate).
