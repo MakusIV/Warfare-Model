@@ -5,10 +5,21 @@ metadata:
   node_type: memory
   type: project
   originSessionId: d0d9b932-e306-486c-9769-a70c6d43bb97
-  modified: 2026-12-01T10:53:46.715Z
+  modified: 2026-12-01T13:34:10.308Z
 ---
 
-## RIPRESA (osboxes 2026-12-01) — sonda di ACCENSIONE BI FATTA, in attesa della decisione dell'utente
+## RIPRESA (osboxes 2026-12-01, sera) — BI ACCESA e MERGIATA (`b7a76cb2`), fotografia nuova DA INSTALLARE (solo l'utente)
+
+Utente: accendere (dopo la sonda), due passi come L1 (accensione ora, pulizia dopo). `Proposta_BI_Accensione.md`
+(des-planner Opus high, `3d365041`): Q-BA-1 = A (test L1/S19 col Maverick spostati in `TestS19AdTargetRule` a BI spenta
+esplicita), Q-BA-2 = des-developer Sonnet high. Esecuzione su `ai/des-bi-accensione` (`b03e611e` codice, `e0ea20d0`
+rapporto), NESSUNO scostamento. Verificato da me: codice = diff dell'Appendice A (confronto ordinato), unica riga
+eseguibile `BI_AD_TARGET_RULE = True`; suite `Ran 4991` 0 falliti (parallela, 613 s; verifica.sh dell'esecutore: OK
+skipped=7); confronto 7 CHANGED identiche alla sonda, 1212 UNCHANGED; cattura ufficiale `.ai-run/confronto_capture.json`
+== mia cattura parallela (IDENTICAL 1219). Merge `b7a76cb2` nel branch di lavoro, NON pushato.
+PROSSIMO: (1) l'utente installa la fotografia (`cp .ai-run/confronto_capture.json Code/Dynamic_War_Manager/Source/Test/baseline/scenario_baseline.json`, poi confronto -> IDENTICAL 1219, commit); (2) documenti §4.8 della Proposta (Stato_Progetto_DES righe `:37`/`:49` inesatte, F4, Piano §5; manuale via des-manual-writer); (3) Proposta di pulizia dell'interruttore (§7 della Proposta: S35 `_off`, test a BI spenta, copertura L1 con arma ammessa).
+
+## (superata) RIPRESA (osboxes 2026-12-01) — sonda di ACCENSIONE BI FATTA, in attesa della decisione dell'utente
 
 Sonda della sessione principale su `740bd668` (regola accesa solo in memoria, 4 processi, osboxes): 1219 esecuzioni,
 **7 CHANGED / 1212 UNCHANGED / 0 NEW**: le 6 `S19AD/S19-*/tor_rear` (Tor 6 -> 0 intercettazioni, spara agli A-10C,

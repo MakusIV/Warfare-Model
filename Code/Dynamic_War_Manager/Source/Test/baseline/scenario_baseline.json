@@ -86784,19 +86784,19 @@
    },
    "ammunition_consumed": {
     "Blue-CAS/cas0": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas1": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas2": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas3": {
      "AGM-65D": 2
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 2
+     "9M331-SAM": 8
     }
    },
    "ammunition_events": [
@@ -86825,25 +86825,25 @@
      2
     ],
     [
-     186.100038,
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.102226,
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.207265,
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     2
-    ],
-    [
      201.746388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.347388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.948388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     203.549388,
      "Red-Line/ad0",
      "9M331-SAM",
      2
@@ -86851,42 +86851,42 @@
    ],
    "assets": {
     "Blue-CAS/cas0": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas1": {
-     "ammunition": 1179,
+     "ammunition": 1181,
      "destroyed": true,
      "fuel": 0.913602,
      "health": 0,
      "interceptor_stock": null,
      "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas1": {
+     "ammunition": 1181,
+     "destroyed": true,
+     "fuel": 0.913602,
+     "health": 0,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
      }
     },
     "Blue-CAS/cas2": {
-     "ammunition": 1179,
-     "destroyed": false,
+     "ammunition": 1181,
+     "destroyed": true,
      "fuel": 0.913602,
-     "health": 100,
+     "health": 0,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
@@ -86981,17 +86981,67 @@
     }
    },
    "counts": {
-    "damage_events": 6,
-    "destroyed_events": 5,
+    "damage_events": 12,
+    "destroyed_events": 7,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 3,
-    "interceptions": 6,
+    "interception_events": 0,
+    "interceptions": 0,
     "rounds": 16,
     "salvos": 8
    },
    "damage_events": [
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.207265,
+     "Red-Line/ifv1",
+     "Blue-CAS/cas2",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
     [
      205.701214,
      "Red-Line/ad0",
@@ -87013,44 +87063,54 @@
      true
     ],
     [
-     209.537538,
-     "Red-Line/ifv0",
+     209.406211,
      "Blue-CAS/cas0",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "miss",
      100,
      100,
      false
     ],
     [
-     209.537538,
-     "Red-Line/ifv0",
+     209.406211,
      "Blue-CAS/cas0",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
      100,
      0,
      true
     ],
     [
-     209.539726,
-     "Red-Line/ifv2",
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.644765,
-     "Red-Line/ifv1",
+     210.007211,
      "Blue-CAS/cas2",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
      100,
      0,
      true
+    ],
+    [
+     210.608211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     210.608211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
     ]
    ],
    "engagements": [
@@ -87059,10 +87119,10 @@
       "block_id": "Blue-CAS",
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.25,
+      "erosion": 0.75,
       "force_id": "Blue-CAS:CAS",
       "force_ratio": null,
-      "lost": 1,
+      "lost": 3,
       "max_shock": 0.25,
       "morale": null,
       "outcome": "held",
@@ -87084,7 +87144,7 @@
       "outcome": "destroyed",
       "side": "Red",
       "temper": null,
-      "time": 209.644765,
+      "time": 205.701214,
       "triggers": [
        "annihilation"
       ],
@@ -87190,47 +87250,12 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.100038,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      0
-     ]
-    ],
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      1
-     ]
-    ],
-    [
-     186.207265,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      2
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 6
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
-    "Blue-CAS/cas0": "off_scene",
+    "Blue-CAS/cas0": "destroyed",
     "Blue-CAS/cas1": "destroyed",
-    "Blue-CAS/cas2": "off_scene",
+    "Blue-CAS/cas2": "destroyed",
     "Blue-CAS/cas3": "off_scene",
     "Red-Line/ad0": "destroyed",
     "Red-Line/ifv0": "destroyed",
@@ -88668,19 +88693,19 @@
    },
    "ammunition_consumed": {
     "Blue-CAS/cas0": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas1": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas2": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas3": {
      "AGM-65D": 2
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 2
+     "9M331-SAM": 8
     }
    },
    "ammunition_events": [
@@ -88709,25 +88734,25 @@
      2
     ],
     [
-     186.100038,
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.102226,
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.207265,
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     2
-    ],
-    [
      201.746388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.347388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.948388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     203.549388,
      "Red-Line/ad0",
      "9M331-SAM",
      2
@@ -88735,42 +88760,42 @@
    ],
    "assets": {
     "Blue-CAS/cas0": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas1": {
-     "ammunition": 1179,
+     "ammunition": 1181,
      "destroyed": true,
      "fuel": 0.913602,
      "health": 0,
      "interceptor_stock": null,
      "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas1": {
+     "ammunition": 1181,
+     "destroyed": true,
+     "fuel": 0.913602,
+     "health": 0,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
      }
     },
     "Blue-CAS/cas2": {
-     "ammunition": 1179,
+     "ammunition": 1181,
      "destroyed": false,
      "fuel": 0.913602,
-     "health": 100,
+     "health": 40,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
@@ -88780,9 +88805,9 @@
      "ammunition": 1181,
      "destroyed": false,
      "fuel": 0.913602,
-     "health": 100,
+     "health": 40,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
       "AGM-65D": 2,
       "AIM-9M": 1,
@@ -88865,17 +88890,47 @@
     }
    },
    "counts": {
-    "damage_events": 5,
-    "destroyed_events": 5,
+    "damage_events": 11,
+    "destroyed_events": 6,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 3,
-    "interceptions": 6,
+    "interception_events": 0,
+    "interceptions": 0,
     "rounds": 16,
     "salvos": 8
    },
    "damage_events": [
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.207265,
+     "Red-Line/ifv1",
+     "Blue-CAS/cas2",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
     [
      205.701214,
      "Red-Line/ad0",
@@ -88891,40 +88946,70 @@
      "Blue-CAS/cas1",
      "Red-Line/ad0",
      "9M331-SAM",
-     "kill",
+     "miss",
      100,
-     0,
-     true
+     100,
+     false
     ],
     [
-     209.537538,
-     "Red-Line/ifv0",
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.539726,
-     "Red-Line/ifv2",
+     208.805211,
      "Blue-CAS/cas1",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
      100,
      0,
      true
     ],
     [
-     209.644765,
-     "Red-Line/ifv1",
-     "Blue-CAS/cas2",
-     "AGM-65D",
+     209.406211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     209.406211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "damage",
+     100,
+     40,
+     false
+    ],
+    [
+     210.007211,
+     "Blue-CAS/cas0",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
      100,
      0,
      true
+    ],
+    [
+     210.608211,
+     "Blue-CAS/cas2",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     210.608211,
+     "Blue-CAS/cas2",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "damage",
+     100,
+     40,
+     false
     ]
    ],
    "engagements": [
@@ -88933,17 +89018,19 @@
       "block_id": "Blue-CAS",
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.25,
+      "erosion": 1.0,
       "force_id": "Blue-CAS:CAS",
       "force_ratio": null,
-      "lost": 1,
+      "lost": 4,
       "max_shock": 0.25,
       "morale": null,
-      "outcome": "held",
+      "outcome": "destroyed",
       "side": "Blue",
       "temper": null,
-      "time": null,
-      "triggers": [],
+      "time": 210.608211,
+      "triggers": [
+       "annihilation"
+      ],
       "unanswered_fraction": 0.0
      },
      {
@@ -88958,7 +89045,7 @@
       "outcome": "destroyed",
       "side": "Red",
       "temper": null,
-      "time": 209.644765,
+      "time": 205.701214,
       "triggers": [
        "annihilation"
       ],
@@ -88968,7 +89055,7 @@
    ],
    "force_outcomes": {
     "Blue-CAS": [
-     "held"
+     "destroyed"
     ],
     "Red-Line": [
      "destroyed"
@@ -89064,45 +89151,10 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.100038,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      0
-     ]
-    ],
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      1
-     ]
-    ],
-    [
-     186.207265,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      2
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 6
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
-    "Blue-CAS/cas0": "off_scene",
+    "Blue-CAS/cas0": "destroyed",
     "Blue-CAS/cas1": "destroyed",
     "Blue-CAS/cas2": "off_scene",
     "Blue-CAS/cas3": "off_scene",
@@ -90558,19 +90610,19 @@
    },
    "ammunition_consumed": {
     "Blue-CAS/cas0": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas1": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas2": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas3": {
      "AGM-65D": 2
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 2
+     "9M331-SAM": 6
     }
    },
    "ammunition_events": [
@@ -90599,25 +90651,19 @@
      2
     ],
     [
-     186.100038,
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.102226,
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.207265,
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     2
-    ],
-    [
      201.746388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.347388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.948388,
      "Red-Line/ad0",
      "9M331-SAM",
      2
@@ -90625,48 +90671,6 @@
    ],
    "assets": {
     "Blue-CAS/cas0": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas1": {
-     "ammunition": 1179,
-     "destroyed": true,
-     "fuel": 0.913602,
-     "health": 0,
-     "interceptor_stock": null,
-     "operative": false,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas2": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas3": {
      "ammunition": 1181,
      "destroyed": false,
      "fuel": 0.913602,
@@ -90680,15 +90684,57 @@
       "Mk-82AIR": 4
      }
     },
+    "Blue-CAS/cas1": {
+     "ammunition": 1181,
+     "destroyed": true,
+     "fuel": 0.913602,
+     "health": 0,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas2": {
+     "ammunition": 1181,
+     "destroyed": false,
+     "fuel": 0.913602,
+     "health": 100,
+     "interceptor_stock": null,
+     "operative": true,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas3": {
+     "ammunition": 1181,
+     "destroyed": false,
+     "fuel": 0.913602,
+     "health": 40,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
     "Red-Line/ad0": {
-     "ammunition": 0,
+     "ammunition": 2,
      "destroyed": true,
      "fuel": 1.0,
      "health": 0,
-     "interceptor_stock": 0,
+     "interceptor_stock": 2,
      "operative": false,
      "stores": {
-      "9M331-SAM": 0
+      "9M331-SAM": 2
      }
     },
     "Red-Line/ifv0": {
@@ -90755,17 +90801,57 @@
     }
    },
    "counts": {
-    "damage_events": 6,
+    "damage_events": 11,
     "destroyed_events": 5,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 3,
-    "interceptions": 6,
-    "rounds": 16,
-    "salvos": 8
+    "interception_events": 0,
+    "interceptions": 0,
+    "rounds": 14,
+    "salvos": 7
    },
    "damage_events": [
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.207265,
+     "Red-Line/ifv1",
+     "Blue-CAS/cas2",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
     [
      205.701214,
      "Red-Line/ad0",
@@ -90781,50 +90867,60 @@
      "Blue-CAS/cas1",
      "Red-Line/ad0",
      "9M331-SAM",
-     "kill",
+     "damage",
      100,
-     0,
-     true
+     40,
+     false
     ],
     [
-     209.537538,
-     "Red-Line/ifv0",
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.539726,
-     "Red-Line/ifv2",
+     208.805211,
      "Blue-CAS/cas1",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
-     100,
+     40,
      0,
      true
     ],
     [
-     209.644765,
-     "Red-Line/ifv1",
+     209.406211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "damage",
+     100,
+     40,
+     false
+    ],
+    [
+     209.406211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     40,
+     40,
+     false
+    ],
+    [
+     210.007211,
      "Blue-CAS/cas2",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "miss",
      100,
      100,
      false
     ],
     [
-     209.644765,
-     "Red-Line/ifv1",
+     210.007211,
      "Blue-CAS/cas2",
-     "AGM-65D",
-     "kill",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
      100,
-     0,
-     true
+     100,
+     false
     ]
    ],
    "engagements": [
@@ -90833,10 +90929,10 @@
       "block_id": "Blue-CAS",
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.25,
+      "erosion": 0.5,
       "force_id": "Blue-CAS:CAS",
       "force_ratio": null,
-      "lost": 1,
+      "lost": 2,
       "max_shock": 0.25,
       "morale": null,
       "outcome": "held",
@@ -90858,7 +90954,7 @@
       "outcome": "destroyed",
       "side": "Red",
       "temper": null,
-      "time": 209.644765,
+      "time": 205.701214,
       "triggers": [
        "annihilation"
       ],
@@ -90964,43 +91060,8 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.100038,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      0
-     ]
-    ],
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      1
-     ]
-    ],
-    [
-     186.207265,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      2
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 6
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
     "Blue-CAS/cas0": "off_scene",
     "Blue-CAS/cas1": "destroyed",
@@ -92393,19 +92454,19 @@
    },
    "ammunition_consumed": {
     "Blue-CAS/cas0": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas1": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas2": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas3": {
      "AGM-65D": 2
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 2
+     "9M331-SAM": 8
     }
    },
    "ammunition_events": [
@@ -92434,25 +92495,25 @@
      2
     ],
     [
-     186.100038,
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.102226,
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.207265,
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     2
-    ],
-    [
      201.746388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.347388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.948388,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     203.549388,
      "Red-Line/ad0",
      "9M331-SAM",
      2
@@ -92460,42 +92521,42 @@
    ],
    "assets": {
     "Blue-CAS/cas0": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas1": {
-     "ammunition": 1179,
+     "ammunition": 1181,
      "destroyed": true,
      "fuel": 0.913602,
      "health": 0,
      "interceptor_stock": null,
      "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas1": {
+     "ammunition": 1181,
+     "destroyed": false,
+     "fuel": 0.913602,
+     "health": 40,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
      }
     },
     "Blue-CAS/cas2": {
-     "ammunition": 1179,
-     "destroyed": false,
+     "ammunition": 1181,
+     "destroyed": true,
      "fuel": 0.913602,
-     "health": 100,
+     "health": 0,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
@@ -92505,9 +92566,9 @@
      "ammunition": 1181,
      "destroyed": false,
      "fuel": 0.913602,
-     "health": 100,
+     "health": 40,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
       "AGM-65D": 2,
       "AIM-9M": 1,
@@ -92590,17 +92651,47 @@
     }
    },
    "counts": {
-    "damage_events": 5,
-    "destroyed_events": 5,
+    "damage_events": 11,
+    "destroyed_events": 6,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 3,
-    "interceptions": 6,
+    "interception_events": 0,
+    "interceptions": 0,
     "rounds": 16,
     "salvos": 8
    },
    "damage_events": [
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.207265,
+     "Red-Line/ifv1",
+     "Blue-CAS/cas2",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
     [
      205.701214,
      "Red-Line/ad0",
@@ -92616,36 +92707,66 @@
      "Blue-CAS/cas1",
      "Red-Line/ad0",
      "9M331-SAM",
-     "kill",
+     "damage",
      100,
-     0,
-     true
+     40,
+     false
     ],
     [
-     209.537538,
-     "Red-Line/ifv0",
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.539726,
-     "Red-Line/ifv2",
+     208.805211,
      "Blue-CAS/cas1",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     40,
+     40,
+     false
+    ],
+    [
+     209.406211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "damage",
+     100,
+     40,
+     false
+    ],
+    [
+     209.406211,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     40,
+     40,
+     false
+    ],
+    [
+     210.007211,
+     "Blue-CAS/cas0",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     210.007211,
+     "Blue-CAS/cas0",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
      100,
      0,
      true
     ],
     [
-     209.644765,
-     "Red-Line/ifv1",
+     210.608211,
      "Blue-CAS/cas2",
-     "AGM-65D",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "kill",
      100,
      0,
@@ -92658,17 +92779,19 @@
       "block_id": "Blue-CAS",
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.25,
+      "erosion": 1.0,
       "force_id": "Blue-CAS:CAS",
       "force_ratio": null,
-      "lost": 1,
+      "lost": 4,
       "max_shock": 0.25,
       "morale": null,
-      "outcome": "held",
+      "outcome": "destroyed",
       "side": "Blue",
       "temper": null,
-      "time": null,
-      "triggers": [],
+      "time": 210.608211,
+      "triggers": [
+       "annihilation"
+      ],
       "unanswered_fraction": 0.0
      },
      {
@@ -92683,7 +92806,7 @@
       "outcome": "destroyed",
       "side": "Red",
       "temper": null,
-      "time": 209.644765,
+      "time": 205.701214,
       "triggers": [
        "annihilation"
       ],
@@ -92693,7 +92816,7 @@
    ],
    "force_outcomes": {
     "Blue-CAS": [
-     "held"
+     "destroyed"
     ],
     "Red-Line": [
      "destroyed"
@@ -92789,47 +92912,12 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.100038,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      0
-     ]
-    ],
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      1
-     ]
-    ],
-    [
-     186.207265,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      2
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 6
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
-    "Blue-CAS/cas0": "off_scene",
-    "Blue-CAS/cas1": "destroyed",
-    "Blue-CAS/cas2": "off_scene",
+    "Blue-CAS/cas0": "destroyed",
+    "Blue-CAS/cas1": "off_scene",
+    "Blue-CAS/cas2": "destroyed",
     "Blue-CAS/cas3": "off_scene",
     "Red-Line/ad0": "destroyed",
     "Red-Line/ifv0": "destroyed",
@@ -93841,7 +93929,7 @@
      "AGM-65D": 4
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 6
+     "9M331-SAM": 8
     }
    },
    "ammunition_events": [
@@ -93873,6 +93961,12 @@
      164.164726,
      "Blue-CAS/cas1",
      "AGM-65D",
+     2
+    ],
+    [
+     190.344983,
+     "Red-Line/ad0",
+     "9M331-SAM",
      2
     ]
    ],
@@ -93970,11 +94064,11 @@
     },
     "Red-Line/ifv2": {
      "ammunition": 504,
-     "destroyed": false,
+     "destroyed": true,
      "fuel": 1.0,
-     "health": 100,
+     "health": 0,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
       "2A42-30mm": 500,
       "9M113-Konkurs": 4
@@ -94008,15 +94102,15 @@
     }
    },
    "counts": {
-    "damage_events": 6,
-    "destroyed_events": 4,
+    "damage_events": 10,
+    "destroyed_events": 5,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 1,
-    "interceptions": 2,
-    "rounds": 10,
-    "salvos": 5
+    "interception_events": 0,
+    "interceptions": 0,
+    "rounds": 12,
+    "salvos": 6
    },
    "damage_events": [
     [
@@ -94070,6 +94164,26 @@
      true
     ],
     [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     187.602226,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
      187.602226,
      "Red-Line/ifv0",
      "Blue-CAS/cas1",
@@ -94078,6 +94192,26 @@
      100,
      0,
      true
+    ],
+    [
+     197.403807,
+     "Blue-CAS/cas1",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     197.403807,
+     "Blue-CAS/cas1",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
     ]
    ],
    "engagements": [
@@ -94102,10 +94236,10 @@
      {
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.25,
+      "erosion": 0.5,
       "force_id": "Red-Line",
       "force_ratio": null,
-      "lost": 1,
+      "lost": 2,
       "max_shock": 0.25,
       "morale": null,
       "outcome": "held",
@@ -94215,23 +94349,8 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      3
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 2
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
     "Blue-CAS/cas0": "destroyed",
     "Blue-CAS/cas1": "off_scene",
@@ -94240,7 +94359,7 @@
     "Red-Line/ad0": "Defense",
     "Red-Line/ifv0": "destroyed",
     "Red-Line/ifv1": "Defense",
-    "Red-Line/ifv2": "Defense"
+    "Red-Line/ifv2": "destroyed"
    },
    "session": {
     "order_t_end": 1800.0,
@@ -94260,19 +94379,19 @@
    },
    "ammunition_consumed": {
     "Blue-CAS/cas0": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas1": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas2": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas3": {
      "AGM-65D": 2
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 2
+     "9M331-SAM": 6
     }
    },
    "ammunition_events": [
@@ -94301,25 +94420,19 @@
      2
     ],
     [
-     186.100038,
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.102226,
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.207265,
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     2
-    ],
-    [
      201.760223,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.361223,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.962223,
      "Red-Line/ad0",
      "9M331-SAM",
      2
@@ -94327,48 +94440,20 @@
    ],
    "assets": {
     "Blue-CAS/cas0": {
-     "ammunition": 1179,
+     "ammunition": 1181,
      "destroyed": true,
      "fuel": 0.913602,
      "health": 0,
      "interceptor_stock": null,
      "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
      }
     },
     "Blue-CAS/cas1": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas2": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas3": {
      "ammunition": 1181,
      "destroyed": false,
      "fuel": 0.913602,
@@ -94382,15 +94467,43 @@
       "Mk-82AIR": 4
      }
     },
+    "Blue-CAS/cas2": {
+     "ammunition": 1181,
+     "destroyed": false,
+     "fuel": 0.913602,
+     "health": 100,
+     "interceptor_stock": null,
+     "operative": true,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas3": {
+     "ammunition": 1181,
+     "destroyed": true,
+     "fuel": 0.913602,
+     "health": 0,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
     "Red-Line/ad0": {
-     "ammunition": 0,
+     "ammunition": 2,
      "destroyed": true,
      "fuel": 1.0,
      "health": 0,
-     "interceptor_stock": 0,
+     "interceptor_stock": 2,
      "operative": false,
      "stores": {
-      "9M331-SAM": 0
+      "9M331-SAM": 2
      }
     },
     "Red-Line/ifv0": {
@@ -94457,17 +94570,57 @@
     }
    },
    "counts": {
-    "damage_events": 6,
-    "destroyed_events": 5,
+    "damage_events": 10,
+    "destroyed_events": 6,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 3,
-    "interceptions": 6,
-    "rounds": 16,
-    "salvos": 8
+    "interception_events": 0,
+    "interceptions": 0,
+    "rounds": 14,
+    "salvos": 7
    },
    "damage_events": [
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "miss",
+     100,
+     100,
+     false
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.207265,
+     "Red-Line/ifv1",
+     "Blue-CAS/cas2",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
     [
      205.701214,
      "Red-Line/ad0",
@@ -94483,14 +94636,24 @@
      "Blue-CAS/cas0",
      "Red-Line/ad0",
      "9M331-SAM",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     209.420047,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
      "miss",
      100,
      100,
      false
     ],
     [
-     208.819047,
-     "Blue-CAS/cas0",
+     209.420047,
+     "Blue-CAS/cas3",
      "Red-Line/ad0",
      "9M331-SAM",
      "kill",
@@ -94499,34 +94662,24 @@
      true
     ],
     [
-     209.537538,
-     "Red-Line/ifv0",
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.539726,
-     "Red-Line/ifv2",
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.644765,
-     "Red-Line/ifv1",
+     210.021047,
      "Blue-CAS/cas2",
-     "AGM-65D",
-     "kill",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
      100,
-     0,
-     true
+     100,
+     false
+    ],
+    [
+     210.021047,
+     "Blue-CAS/cas2",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "miss",
+     100,
+     100,
+     false
     ]
    ],
    "engagements": [
@@ -94535,10 +94688,10 @@
       "block_id": "Blue-CAS",
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.25,
+      "erosion": 0.5,
       "force_id": "Blue-CAS:CAS",
       "force_ratio": null,
-      "lost": 1,
+      "lost": 2,
       "max_shock": 0.25,
       "morale": null,
       "outcome": "held",
@@ -94560,7 +94713,7 @@
       "outcome": "destroyed",
       "side": "Red",
       "temper": null,
-      "time": 209.644765,
+      "time": 205.701214,
       "triggers": [
        "annihilation"
       ],
@@ -94666,48 +94819,13 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.100038,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      0
-     ]
-    ],
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      1
-     ]
-    ],
-    [
-     186.207265,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      2
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 6
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
     "Blue-CAS/cas0": "destroyed",
     "Blue-CAS/cas1": "off_scene",
     "Blue-CAS/cas2": "off_scene",
-    "Blue-CAS/cas3": "off_scene",
+    "Blue-CAS/cas3": "destroyed",
     "Red-Line/ad0": "destroyed",
     "Red-Line/ifv0": "destroyed",
     "Red-Line/ifv1": "destroyed",
@@ -96157,19 +96275,19 @@
    },
    "ammunition_consumed": {
     "Blue-CAS/cas0": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas1": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas2": {
-     "AGM-65D": 4
+     "AGM-65D": 2
     },
     "Blue-CAS/cas3": {
      "AGM-65D": 2
     },
     "Red-Line/ad0": {
-     "9M331-SAM": 2
+     "9M331-SAM": 6
     }
    },
    "ammunition_events": [
@@ -96198,25 +96316,19 @@
      2
     ],
     [
-     186.100038,
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.102226,
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     2
-    ],
-    [
-     186.207265,
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     2
-    ],
-    [
      201.760223,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.361223,
+     "Red-Line/ad0",
+     "9M331-SAM",
+     2
+    ],
+    [
+     202.962223,
      "Red-Line/ad0",
      "9M331-SAM",
      2
@@ -96224,48 +96336,20 @@
    ],
    "assets": {
     "Blue-CAS/cas0": {
-     "ammunition": 1179,
-     "destroyed": false,
+     "ammunition": 1181,
+     "destroyed": true,
      "fuel": 0.913602,
-     "health": 100,
+     "health": 0,
      "interceptor_stock": null,
-     "operative": true,
+     "operative": false,
      "stores": {
-      "AGM-65D": 0,
+      "AGM-65D": 2,
       "AIM-9M": 1,
       "GAU-8/A": 1174,
       "Mk-82AIR": 4
      }
     },
     "Blue-CAS/cas1": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas2": {
-     "ammunition": 1179,
-     "destroyed": false,
-     "fuel": 0.913602,
-     "health": 100,
-     "interceptor_stock": null,
-     "operative": true,
-     "stores": {
-      "AGM-65D": 0,
-      "AIM-9M": 1,
-      "GAU-8/A": 1174,
-      "Mk-82AIR": 4
-     }
-    },
-    "Blue-CAS/cas3": {
      "ammunition": 1181,
      "destroyed": false,
      "fuel": 0.913602,
@@ -96279,15 +96363,43 @@
       "Mk-82AIR": 4
      }
     },
+    "Blue-CAS/cas2": {
+     "ammunition": 1181,
+     "destroyed": true,
+     "fuel": 0.913602,
+     "health": 0,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
+    "Blue-CAS/cas3": {
+     "ammunition": 1181,
+     "destroyed": false,
+     "fuel": 0.913602,
+     "health": 40,
+     "interceptor_stock": null,
+     "operative": false,
+     "stores": {
+      "AGM-65D": 2,
+      "AIM-9M": 1,
+      "GAU-8/A": 1174,
+      "Mk-82AIR": 4
+     }
+    },
     "Red-Line/ad0": {
-     "ammunition": 0,
+     "ammunition": 2,
      "destroyed": true,
      "fuel": 1.0,
      "health": 0,
-     "interceptor_stock": 0,
+     "interceptor_stock": 2,
      "operative": false,
      "stores": {
-      "9M331-SAM": 0
+      "9M331-SAM": 2
      }
     },
     "Red-Line/ifv0": {
@@ -96354,17 +96466,47 @@
     }
    },
    "counts": {
-    "damage_events": 6,
-    "destroyed_events": 4,
+    "damage_events": 8,
+    "destroyed_events": 6,
     "engagements": 1,
     "fuel_events": 8,
     "fuel_exhausted": 0,
-    "interception_events": 3,
-    "interceptions": 6,
-    "rounds": 16,
-    "salvos": 8
+    "interception_events": 0,
+    "interceptions": 0,
+    "rounds": 14,
+    "salvos": 7
    },
    "damage_events": [
+    [
+     186.100038,
+     "Red-Line/ifv0",
+     "Blue-CAS/cas0",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.102226,
+     "Red-Line/ifv2",
+     "Blue-CAS/cas1",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
+    [
+     186.207265,
+     "Red-Line/ifv1",
+     "Blue-CAS/cas2",
+     "AGM-65D",
+     "kill",
+     100,
+     0,
+     true
+    ],
     [
      205.701214,
      "Red-Line/ad0",
@@ -96380,50 +96522,40 @@
      "Blue-CAS/cas0",
      "Red-Line/ad0",
      "9M331-SAM",
-     "miss",
+     "kill",
      100,
+     0,
+     true
+    ],
+    [
+     209.420047,
+     "Blue-CAS/cas2",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "kill",
      100,
+     0,
+     true
+    ],
+    [
+     210.021047,
+     "Blue-CAS/cas3",
+     "Red-Line/ad0",
+     "9M331-SAM",
+     "damage",
+     100,
+     40,
      false
     ],
     [
-     208.819047,
-     "Blue-CAS/cas0",
+     210.021047,
+     "Blue-CAS/cas3",
      "Red-Line/ad0",
      "9M331-SAM",
      "miss",
-     100,
-     100,
+     40,
+     40,
      false
-    ],
-    [
-     209.537538,
-     "Red-Line/ifv0",
-     "Blue-CAS/cas0",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.539726,
-     "Red-Line/ifv2",
-     "Blue-CAS/cas1",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
-    ],
-    [
-     209.644765,
-     "Red-Line/ifv1",
-     "Blue-CAS/cas2",
-     "AGM-65D",
-     "kill",
-     100,
-     0,
-     true
     ]
    ],
    "engagements": [
@@ -96432,11 +96564,11 @@
       "block_id": "Blue-CAS",
       "breakpoint": 1.0,
       "committed": 4,
-      "erosion": 0.0,
+      "erosion": 0.75,
       "force_id": "Blue-CAS:CAS",
       "force_ratio": null,
-      "lost": 0,
-      "max_shock": 0.0,
+      "lost": 3,
+      "max_shock": 0.25,
       "morale": null,
       "outcome": "held",
       "side": "Blue",
@@ -96457,7 +96589,7 @@
       "outcome": "destroyed",
       "side": "Red",
       "temper": null,
-      "time": 209.644765,
+      "time": 205.701214,
       "triggers": [
        "annihilation"
       ],
@@ -96563,47 +96695,12 @@
      }
     ]
    },
-   "interception_events": [
-    [
-     186.100038,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      0
-     ]
-    ],
-    [
-     186.102226,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      1
-     ]
-    ],
-    [
-     186.207265,
-     "Red-Line/ad0",
-     "9M331-SAM",
-     2,
-     "Red-Line",
-     [
-      2
-     ]
-    ]
-   ],
-   "interceptions": {
-    "Red-Line/ad0": {
-     "9M331-SAM": 6
-    }
-   },
+   "interception_events": [],
+   "interceptions": {},
    "postures": {
-    "Blue-CAS/cas0": "off_scene",
+    "Blue-CAS/cas0": "destroyed",
     "Blue-CAS/cas1": "off_scene",
-    "Blue-CAS/cas2": "off_scene",
+    "Blue-CAS/cas2": "destroyed",
     "Blue-CAS/cas3": "off_scene",
     "Red-Line/ad0": "destroyed",
     "Red-Line/ifv0": "destroyed",
