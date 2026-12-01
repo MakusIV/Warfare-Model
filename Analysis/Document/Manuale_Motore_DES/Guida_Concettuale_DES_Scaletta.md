@@ -117,7 +117,7 @@ Struttura definitiva della guida (la colonna «scaletta» dà il numero usato ne
 | 15 | Glossario | 15 |
 | 16 | Bibliografia (dal file verificato) | 16 |
 
-Stesura a parti: **parte A** = intestazione, riassunto, sezioni 1-4 (`Guida_Concettuale_DES_ParteA.md`, 2026-11-20).
+Stesura a parti: **parte A** = intestazione, riassunto, sezioni 1-4 (`Guida_Concettuale_DES_ParteA.md`, 2026-11-20; bozze A-D archiviate il 2026-12-01 in `Archivio/`).
 
 ---
 

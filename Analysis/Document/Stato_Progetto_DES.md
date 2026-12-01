@@ -81,8 +81,8 @@ un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in
    DoDI 5000.61, Pd 0,5/0,9 come convenzione di portata radar).
 3. **Manuale DES**: capitoli 1-3 e 5, e §4.35-§4.37, non riletti dopo gli ultimi cambi; i riferimenti `:riga` a
    `Session_Simulator.py` nel capitolo 6 sono ancora a `fa5fbf1e`.
-4. **File di lavoro** `Guida_Concettuale_DES_ParteA/B/C/D.md`: da togliere o archiviare dopo la tua approvazione di questo
-   documento.
+4. ~~**File di lavoro** `Guida_Concettuale_DES_ParteA/B/C/D.md`~~: **archiviati il 2026-12-01** in
+   `Manuale_Motore_DES/Archivio/` (decisione dell'utente).
 5. **Nota wiki sulla rete multistrato** (logistica/militare): nessuna azione prima del tuo via.
 6. Voci **39-41 di §9.6** (divergenze manuale/codice del 2026-11-20): corrette nel testo.
 
