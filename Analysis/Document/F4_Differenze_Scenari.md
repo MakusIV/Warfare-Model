@@ -2730,11 +2730,11 @@ come in §5.4.1; nomi dei semi.
   veri i default non sono usati: ogni arma ha classe e flag espliciti, dalla ricerca del blocco 0 (con alcune voci "grigie" decise dall'utente).
 
 ### Limiti noti
-- S35 (come S19AD) dipende da L1, la regola dell'utente del 2026-09-28 Q2 (i colpi lanciati dentro il V_I dell'intercettore non si intercettano mai): se L1 cambia (revisione prevista in una Proposta
+- (Superata dalla L1 rivista del 2026-11-25, v. "L1 rivista".) S35 (come S19AD) dipende da L1, la regola dell'utente del 2026-09-28 Q2 (i colpi lanciati dentro il V_I dell'intercettore non si intercettano mai): se L1 cambia (revisione prevista in una Proposta
   separata) S35 va rivisto insieme alla fotografia.
 - Il criterio di dimensione vale solo per le difese navali (BI-12 (a), stima): Kh-29 e Kh-58 non sono mai bersagli delle difese terrestri anche se di taglia simile al Kh-59, che lo e' perche' `cruise`.
 - Nessun missile balistico nei registri; la dimensione e' un flag binario e R-INT non modella l'RCS del colpo.
-- L'interruttore `BI_AD_TARGET_RULE` e' spento di default: con le fotografie correnti la regola non agisce; si accende e si installa una fotografia nuova solo su decisione dell'utente (criterio sugli
+- (Superata il 2026-12-01: regola ACCESA, v. "BI accesa" in coda.) L'interruttore `BI_AD_TARGET_RULE` e' spento di default: con le fotografie correnti la regola non agisce; si accende e si installa una fotografia nuova solo su decisione dell'utente (criterio sugli
   interruttori: tenerlo solo se lo stato precedente e' un'alternativa valida).
 - Il pianificatore di rotta non modella l'intercettazione delle munizioni.
 
@@ -2893,4 +2893,24 @@ Regola (Proposta_Revisione_L1_Lanciatore_Bersaglio.md): se il lanciatore spara d
 - **0 esecuzioni cambiate**: confronto `IDENTICAL` a 1219 con la fotografia `79e500e9`; suite `Ran 4991`, `OK (skipped=7)` (5005 - 14 test: 18 tolti, 4 migrati).
 
 ### Stato
-L1 rivista FATTA, ACCESA e SENZA INTERRUTTORE. Restano aperti BI (S35 dipende da L1 e BI) e VA.
+L1 rivista FATTA, ACCESA e SENZA INTERRUTTORE. Restano aperti BI (S35 dipende da L1 e BI) e VA (BI accesa il 2026-12-01, v. sotto).
+
+## BI accesa (2026-12-01, interruttore ancora presente)
+
+Regola (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md, decisioni BI-1..BI-12): una difesa aerea ferma solo i colpi che il suo dominio (terrestre o navale) puo' considerare bersagli. Accensione: `Proposta_BI_Accensione.md` (Q-BA-1 = A, Q-BA-2 = des-developer), sonda in `Rapporti/BI_Esecuzioni_Cambiate.md`, rapporto `Rapporti/Rapporto_BI_Accensione_des-developer.md`.
+
+### Accensione (`b03e611e`, merge `b7a76cb2`)
+- `Engagement_Resolver.BI_AD_TARGET_RULE = True`; nessuna estrazione nuova ne' in ordine diverso.
+- Fotografia di 1219 esecuzioni: **7 cambiate**, 1212 identiche, 0 NEW, 0 MISSING, tutte S19AD:
+
+| Esecuzione | Cosa cambia |
+|---|---|
+| `S19AD/S19-<0..5>/tor_rear` (6) | il Tor non ferma piu' i Maverick (6 -> 0 intercettazioni a seme) e spara agli A-10C (colpi Red-Line 2 -> 6-8); Maverick lanciati 14 -> 8; piu' A-10C distrutti; Blue-CAS `held` -> `destroyed` nei semi 1 e 3; primo danno 205,7 -> 186,1 s |
+| `S19AD/S19-4/tor_forward_ifv_only` | i 2 Maverick che il Tor fermava (effetto della L1 rivista) arrivano al danno: Red-Line distrutti 1 -> 2 |
+
+- S35 non cambia (ogni variante fissa da se' l'interruttore); S2, S6, S11, S16 non cambiano (armi `test:*` fuori dal filtro, BI-8 (a)).
+- Test: `test_switch_is_on_by_default`; `TestS19AirDefenceAllocation.test_rear_tor_does_not_intercept_mavericks` (stato acceso); il caso della L1 rivista con i Maverick (`S19-4`, Tor avanzato) e la sua premessa spostati in `TestS19AdTargetRule`, fuori dalla fotografia, a BI spenta esplicita. Suite `Ran 4991`, `OK (skipped=7)`.
+- Fotografia nuova installata dall'utente il 2026-12-01 (`1b1d8251`; l'autorizzazione valeva solo per quella).
+
+### Stato
+BI ACCESA, interruttore ancora presente. Da pianificare la pulizia (Proposta §7): varianti `_off` di S35 (16 esecuzioni), test a regola spenta, prova di scenario della L1 rivista con un'arma che la BI ammette. Resta aperta VA.
