@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: d0d9b932-e306-486c-9769-a70c6d43bb97
-  modified: 2026-12-01T13:58:13.930Z
+  modified: 2026-12-01T14:27:31.005Z
 ---
 
 ## RIPRESA (osboxes 2026-12-01, sera) — BI ACCESA e MERGIATA (`b7a76cb2`), fotografia nuova DA INSTALLARE (solo l'utente)
@@ -17,7 +17,8 @@ rapporto), NESSUNO scostamento. Verificato da me: codice = diff dell'Appendice A
 eseguibile `BI_AD_TARGET_RULE = True`; suite `Ran 4991` 0 falliti (parallela, 613 s; verifica.sh dell'esecutore: OK
 skipped=7); confronto 7 CHANGED identiche alla sonda, 1212 UNCHANGED; cattura ufficiale `.ai-run/confronto_capture.json`
 == mia cattura parallela (IDENTICAL 1219). Merge `b7a76cb2` nel branch di lavoro, NON pushato.
-FOTOGRAFIA NUOVA INSTALLATA dall'utente e committata (`1b1d8251`): cambiano solo le 7 S19AD, confronto con la mia cattura IDENTICAL 1219 (l'autorizzazione valeva solo per questa). PROSSIMO: (2) documenti §4.8 della Proposta (Stato_Progetto_DES righe `:37`/`:49` inesatte, F4, Piano §5; manuale via des-manual-writer); (3) Proposta di pulizia dell'interruttore (§7 della Proposta: S35 `_off`, test a BI spenta, copertura L1 con arma ammessa).
+FOTOGRAFIA NUOVA INSTALLATA dall'utente e committata (`1b1d8251`): cambiano solo le 7 S19AD, confronto con la mia cattura IDENTICAL 1219 (l'autorizzazione valeva solo per questa). FATTI anche: documenti di progetto (`3df11df7`), manuale e guida (des-manual-writer, `eb3af82b`, righe ricontrollate da me; diagrammi D24, D5, D85 da provare in Obsidian), bozze guida A-D archiviate (`38e18805`).
+**IN CORSO a fine sessione (2026-12-01 ~15:30):** `des-planner` (Opus high) scrive `Analysis/Document/Proposta_BI_Pulizia_Interruttore.md` (1610 righe, diff in 3 blocchi A/B/C in appendice, NON committata, NON verificata da me); stava provando il diff su una copia (scratchpad `bp/`). PROSSIMA SESSIONE: se il file e' completo, leggerlo (domande Q-BP-n, esito atteso, esecutore), verificarne il diff (`git apply --check`), presentare le domande una per volta; se incompleto, rilanciare des-planner sul file esistente. Vecchio elenco (superato in parte): (2) documenti §4.8 della Proposta (Stato_Progetto_DES righe `:37`/`:49` inesatte, F4, Piano §5; manuale via des-manual-writer); (3) Proposta di pulizia dell'interruttore (§7 della Proposta: S35 `_off`, test a BI spenta, copertura L1 con arma ammessa).
 
 ## (superata) RIPRESA (osboxes 2026-12-01) — sonda di ACCENSIONE BI FATTA, in attesa della decisione dell'utente
 
