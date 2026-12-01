@@ -185,10 +185,13 @@ della DW-9 rivista (SAM, AAA, TVD, vista, navi, AWACS; 10 EWR riallineati, DW9-1
 
 ## Bersagli intercettabili dopo la BI
 
-La BI (`Engagement_Resolver.BI_AD_TARGET_RULE`, SPENTO; `ShotSpec.intercept_domains` dichiarati dalla fire control
-dei registri, `Proposta_Bersagli_Intercettabili_Difesa_Aerea.md`) non cambia le esecuzioni esistenti (interruttore
-spento). Aggiunge in coda l'unita' S35-ADTGT (8 varianti, 4 seed): 32 esecuzioni nuove; nessuna voce nuova nel
-riassunto.
+La BI (`Engagement_Resolver.BI_AD_TARGET_RULE`, ora ACCESO di default, prima spento; `ShotSpec.intercept_domains`
+dichiarati dalla fire control dei registri, `Proposta_Bersagli_Intercettabili_Difesa_Aerea.md`) aggiunge in coda
+l'unita' S35-ADTGT (8 varianti, 4 seed; ogni variante fissa da se' l'interruttore): 32 esecuzioni nuove; nessuna voce
+nuova nel riassunto. A interruttore spento non cambiava le esecuzioni esistenti; l'accensione del 2026-12-01
+(`Proposta_BI_Accensione.md`, sonda in `Rapporti/BI_Esecuzioni_Cambiate.md`) cambia 7 esecuzioni, tutte S19AD: le 6
+`tor_rear` (il Tor non ferma piu' i Maverick e spara agli A-10C) e `S19-4/tor_forward_ifv_only` (i 2 Maverick che il
+Tor fermava arrivano al danno).
 
 ## Quota nel volume d'ingaggio (VA)
 

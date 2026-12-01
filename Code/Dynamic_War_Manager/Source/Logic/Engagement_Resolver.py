@@ -61,10 +61,10 @@ attraverso l'RNG di sessione passato dal chiamante.
    gia' rilevato il lanciatore' vale solo per un rilevamento nel passaggio che contiene il lancio. Rilevamento per asset; tempo di volo
    dell'intercettore e RCS del colpo non modellati. Un colpo con tempo di volo nullo non si
    intercetta mai.
-   Con `BI_AD_TARGET_RULE` acceso (SPENTO di default, Proposta_Bersagli_Intercettabili_Difesa_Aerea.md)
-   un intercettore ferma un colpo solo se il suo dominio ('land' | 'naval') e' fra gli
-   `intercept_domains` della ShotSpec (None = non dichiarato: nessun vincolo); il filtro e' prima di
-   L1 e R-INT, che non cambiano, e non estrae nulla.
+   Con `BI_AD_TARGET_RULE` acceso (di default dal 2026-12-01, prima spento;
+   Proposta_Bersagli_Intercettabili_Difesa_Aerea.md) un intercettore ferma un colpo solo se il suo
+   dominio ('land' | 'naval') e' fra gli `intercept_domains` della ShotSpec (None = non dichiarato:
+   nessun vincolo); il filtro e' prima di L1 e R-INT, che non cambiano, e non estrae nulla.
 5. **Danno per singolo colpo.** Ogni colpo superstite passa da
    `Damage_Model.build_damage_event` (che chiama `resolve_hit`), con un `draw` estratto
    qui dall'RNG iniettato. Nessuna reimplementazione del contratto del danno.
@@ -624,10 +624,12 @@ RECON_EFFICIENCY_FOG_RELIEF = 0.5
 D5_DWELL_TIME = True
 
 # Bersagli intercettabili (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md), interruttore dedicato:
-#   * `BI_AD_TARGET_RULE` (SPENTO): un intercettore ferma un colpo solo se il suo dominio ('land' | 'naval') e' fra
-#     gli `intercept_domains` della ShotSpec (None = non dichiarato: nessun vincolo). Letto all'inizio di ogni run.
-#     Spento: nessun filtro, come prima. Nessuna estrazione in piu' ne' in ordine diverso in nessuno dei due stati.
-BI_AD_TARGET_RULE = False
+#   * `BI_AD_TARGET_RULE` (ACCESO dalla decisione dell'utente del 2026-12-01; prima spento): un intercettore ferma
+#     un colpo solo se il suo dominio ('land' | 'naval') e' fra gli `intercept_domains` della ShotSpec (None = non
+#     dichiarato: nessun vincolo). Letto all'inizio di ogni run. Spento: nessun filtro, come prima. Nessuna
+#     estrazione in piu' ne' in ordine diverso in nessuno dei due stati. Acceso di default dopo la sonda di
+#     accensione (7 esecuzioni cambiate su 1219, tutte S19AD: v. Rapporti/BI_Esecuzioni_Cambiate.md).
+BI_AD_TARGET_RULE = True
 
 # Quota nel volume d'ingaggio (Proposta_Allineamento_Volumi_DES_Pianificatore.md, VA), interruttore dedicato:
 #   * `VA_ENGAGEMENT_ALTITUDE_BAND` (SPENTO). Acceso: (1) la fire control che dichiara la keyword `altitudes`
