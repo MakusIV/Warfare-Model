@@ -5,6 +5,9 @@ OpenCode con qualunque modello, cloud o locale. Scrivi in italiano; commenti e d
 nella lingua del codice circostante.
 
 ## Il progetto
+- Scopo: gestore di campagna dinamica per simulatori di volo da PC, primo fra tutti DCS World (Eagle Dynamics). Uso
+  ludico; modello volutamente semplificato, con stime dichiarate e nessuna taratura su dati reali: non adatto a un uso
+  professionale. I nomi di aerei, armi e sistemi sono quelli dei moduli del simulatore.
 - Codice Python in `Code/Dynamic_War_Manager/Source/` (motore DES di sessioni virtuali, registri d'arma e
   asset, logica tattica/strategica, pianificatori); test in `Code/Dynamic_War_Manager/Source/Test/`.
 - Documenti in `Analysis/Document/`: i piani di intervento sono i file `Proposta_*.md`.

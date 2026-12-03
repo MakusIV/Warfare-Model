@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-07T11:09:15.313Z
 ---
 
+**Deroga dal 2026-12-03:** subagenti su Opus 5.5, v. [[feedback-subagenti-opus-safeguards]].
+
 ## Schema in vigore dal 2026-10-18 (deciso dall'utente per ridurre il consumo di token)
 - **Principale: Sonnet high**, impostato in `.claude/settings.json` del progetto (`model`, `effortLevel`),
   condiviso via git su tutte le macchine (osboxes compresa). Dialoga con l'utente, delega, verifica
