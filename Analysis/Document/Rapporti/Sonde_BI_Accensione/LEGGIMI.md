@@ -19,3 +19,9 @@ risultano identiche alla fotografia.
 
 Gli script diventano storici quando l'interruttore sara' acceso o eliminato (l'assegnazione in memoria non avra' piu'
 effetto, o `_admissible` cambiera' firma).
+
+## Dopo l'eliminazione dell'interruttore (2026-12-03)
+
+Con `Proposta_BI_Pulizia_Interruttore.md` (pulizia `a9b0d30a`, merge `93d0967b`) `BI_AD_TARGET_RULE` non esiste piu'.
+`suite_bi_on_par.py` gira ma l'assegnazione in memoria della costante non ha effetto; `probe_bi_par.py` fallisce con `AttributeError` (`self.ad_target_rule`) alla prima coppia esclusa. Documenti storici: per rieseguirli serve il codice di un commit fino a `1b1d8251` nel checkout principale (mai in un
+git worktree).

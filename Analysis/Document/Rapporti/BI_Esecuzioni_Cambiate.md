@@ -80,3 +80,9 @@ un'arma che la BI ammette (cruise o antinave) o tenuti con la regola spenta espl
   numeri sono quelli del riepilogo `--summary`.
 - Tempi misurati sulla VM a pieno carico (4 processi): non confrontabili con i ~17/~21 minuti delle verifiche
   sequenziali di `verifica.sh`.
+
+## Dopo l'eliminazione dell'interruttore (2026-12-03)
+
+Con `Proposta_BI_Pulizia_Interruttore.md` (pulizia `a9b0d30a`, merge `93d0967b`) `BI_AD_TARGET_RULE` non esiste piu'.
+Le sonde di `Rapporti/Sonde_BI_Accensione/` non riproducono piu' lo stato spento. Documenti storici: per rieseguirli serve il codice di un commit fino a `1b1d8251` nel checkout principale (mai in un
+git worktree).

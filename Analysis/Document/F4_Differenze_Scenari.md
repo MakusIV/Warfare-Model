@@ -2895,7 +2895,7 @@ Regola (Proposta_Revisione_L1_Lanciatore_Bersaglio.md): se il lanciatore spara d
 ### Stato
 L1 rivista FATTA, ACCESA e SENZA INTERRUTTORE. Restano aperti BI (S35 dipende da L1 e BI) e VA (BI accesa il 2026-12-01, v. sotto).
 
-## BI accesa (2026-12-01, interruttore ancora presente)
+## BI accesa (2026-12-01; interruttore eliminato il 2026-12-03)
 
 Regola (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md, decisioni BI-1..BI-12): una difesa aerea ferma solo i colpi che il suo dominio (terrestre o navale) puo' considerare bersagli. Accensione: `Proposta_BI_Accensione.md` (Q-BA-1 = A, Q-BA-2 = des-developer), sonda in `Rapporti/BI_Esecuzioni_Cambiate.md`, rapporto `Rapporti/Rapporto_BI_Accensione_des-developer.md`.
 
@@ -2912,5 +2912,12 @@ Regola (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md, decisioni BI-1..BI-12)
 - Test: `test_switch_is_on_by_default`; `TestS19AirDefenceAllocation.test_rear_tor_does_not_intercept_mavericks` (stato acceso); il caso della L1 rivista con i Maverick (`S19-4`, Tor avanzato) e la sua premessa spostati in `TestS19AdTargetRule`, fuori dalla fotografia, a BI spenta esplicita. Suite `Ran 4991`, `OK (skipped=7)`.
 - Fotografia nuova installata dall'utente il 2026-12-01 (`1b1d8251`; l'autorizzazione valeva solo per quella).
 
+### Pulizia dell'interruttore (2026-12-03, `a9b0d30a`, merge `93d0967b`)
+Proposta: `Proposta_BI_Pulizia_Interruttore.md` (Q-BP-1 = A, Q-BP-2 = (a), Q-BP-3 = (a) con `BLIND_FACTOR = 0.0`, Q-BP-4 = des-developer, eseguita con Opus 5.5 high); rapporto `Rapporti/Rapporto_BI_Pulizia_des-developer.md`.
+- `BI_AD_TARGET_RULE` e `_EngagementRun.ad_target_rule` eliminati: la regola si applica sempre; nessuna estrazione nuova ne' in ordine diverso.
+- **0 esecuzioni cambiate**: 1203 identiche, **16 MISSING** (le 4 varianti `_off` di S35-ADTGT x 4 semi); S35-ADTGT passa da 32 a 16 esecuzioni (nomi `_on` invariati), 0 NEW.
+- Test: tolti `TestS19AdTargetRule` e i test di S35 che leggevano lo stato spento; la L1 rivista con armi ammesse dalla BI e' provata da `Test_Session_Scenarios_S35.TestS35L1UnseenLauncher`, FUORI dalla fotografia (Type 054A contro AGM-84A; S-300PS contro Kh-59; l'intercettore non rileva mai gli attaccanti, `BLIND_FACTOR = 0.0` valore di test [S]). Suite `Ran 4981`, `OK (skipped=7)`.
+- Fotografia nuova da 1203 installata dall'utente il 2026-12-03 (`402da00b`), confronto con la cattura di verifica `IDENTICAL` (1203).
+
 ### Stato
-BI ACCESA, interruttore ancora presente. Da pianificare la pulizia (Proposta §7): varianti `_off` di S35 (16 esecuzioni), test a regola spenta, prova di scenario della L1 rivista con un'arma che la BI ammette. Resta aperta VA.
+BI ACCESA e SENZA INTERRUTTORE dal 2026-12-03. Resta aperta VA.

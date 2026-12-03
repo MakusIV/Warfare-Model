@@ -44,3 +44,9 @@ completa va nella cartella indicata (`.ai-run/`, fuori dal versionamento); qui s
 v. docstring dello script): `unmodelled_as_before` = armi di test senza vincolo (BI-8 (a)); `by_role` = armi di test per
 ruolo (BI-8 (b)). La classificazione dei missili dei registri usata dalla sonda e' quella proposta in §2.2 della
 Proposta (stima [S]); sulla fotografia conta solo l'AGM-65D, l'unico missile dei registri fermato.
+
+## Dopo l'eliminazione dell'interruttore (2026-12-03)
+
+Con `Proposta_BI_Pulizia_Interruttore.md` (pulizia `a9b0d30a`, merge `93d0967b`) `BI_AD_TARGET_RULE` non esiste piu'.
+`probe_switch_on.py` esce con "BI_AD_TARGET_RULE assente". Documenti storici: per rieseguirli serve il codice di un commit fino a `1b1d8251` nel checkout principale (mai in un
+git worktree).

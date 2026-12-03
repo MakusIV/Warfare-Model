@@ -1,6 +1,7 @@
 # Stato del progetto DES — decisioni aperte e tarature da fare
 
-> **Istantanea del 2026-11-24** (aggiornata il 2026-12-01 per la BI accesa: §1, §2, §3 n. 1), branch
+> **Istantanea del 2026-11-24** (aggiornata il 2026-12-01 per la BI accesa e il 2026-12-03 per la pulizia
+> dell'interruttore BI: §1, §2, §3 n. 1), branch
 > `analysis/dce-dcs-persistence`, commit `ed29b263`. Questo documento **invecchia in pochi
 > giorni**: va riletto con la data in testa e aggiornato quando una decisione viene presa. Non fa parte della
 > [Guida concettuale](Manuale_Motore_DES/Guida_Concettuale_DES.md), che lo cita soltanto (sezione 12.9).
@@ -12,8 +13,8 @@
 ## 1. In una pagina
 
 - **Il motore è completo nella struttura** (eventi, geometria, catena dello scontro, riproducibilità) e coperto da una
-  suite di **4991 test** (OK, 7 saltati) e da una **fotografia di non regressione di 1219 esecuzioni** [V, ultima
-  esecuzione del 2026-12-01: suite 4991 OK; fotografia nuova con la BI accesa, identica alla cattura di verifica].
+  suite di **4981 test** (OK, 7 saltati) e da una **fotografia di non regressione di 1203 esecuzioni** [V, ultima
+  esecuzione del 2026-12-03: suite 4981 OK; fotografia nuova dopo la pulizia della BI, identica alla cattura di verifica].
 - **I numeri che lo alimentano sono in buona parte stime** dichiarate: nessuna taratura su dati reali o storici è stata
   fatta. Oggi il motore serve per **confronti relativi tra scelte, con repliche**, non per previsioni assolute (decisione
   dell'utente, 2026-11-19).
@@ -25,6 +26,8 @@
   verificata a campione.
 - **Aggiornamento 2026-12-01**: regola BI (bersagli intercettabili dalle difese aeree) accesa, fotografia nuova da 1219
   (`1b1d8251`), suite 4991 OK; resta spenta la sola VA fra le regole nuove.
+- **Aggiornamento 2026-12-03**: interruttore della BI eliminato (regola sempre attiva, merge `93d0967b`); suite **4981**
+  OK (7 saltati), fotografia nuova da **1203** esecuzioni (`402da00b`, tolte le 16 varianti `_off` di S35).
 - **Che cosa serve da te**: le decisioni della sezione 3 (accendere o no la regola VA, fonte per lo 0,2, passaggio del
   rilevamento fra sessioni, ordine di priorità del lavoro dati) e la prova dei diagrammi in Obsidian (sezione 5).
 
@@ -37,11 +40,15 @@ precedente come default e si accende solo con una decisione esplicita (accenderl
 |---|---|---|---|
 | `D5_DWELL_TIME` | permanenza nel volume (D-5): un bersaglio che attraversa il volume per troppo poco tempo non viene scoperto | **ACCESO** dal 2026-11-18 | dati `dwell_time_s` per 53 modelli, 24 stime [S] |
 | `PD_EDGE_RECALIBRATION` | probabilità di scoperta al bordo della portata a **0,2** (prima 0,5) | **ACCESO** dal 2026-11-20 | 0,2 è una **stima senza fonte** [S], scelta dell'utente; cambiate 716 esecuzioni su 1219 |
-| `BI_AD_TARGET_RULE` | bersagli intercettabili dalle difese aeree (BI): una difesa aerea ferma solo i colpi che il suo dominio (terrestre o navale) può considerare bersagli; Maverick, missili antiradiazione, controcarro e bombe guidate non sono bersagli delle difese terrestri, i navali fermano antinave e missili «rilevabili», cruise e balistici sono bersagli di entrambi | **ACCESO** dal 2026-12-01 | 7 esecuzioni cambiate su 1219, tutte S19AD (`Rapporti/BI_Esecuzioni_Cambiate.md`); fotografia nuova installata (`1b1d8251`); classificazione delle armi = stima [S]; eliminazione dell'interruttore da pianificare **[D]** |
 | `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **SPENTO** | accenderlo cambia la fotografia **[D]** |
 | `F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS` | politica d'armi per missione, regole di bersaglio, fuoco su posizione, stato «in corso» | **ACCESI** | decisioni delle fasi F7/F8, 2026-10 |
 
 Il rilevamento per passaggio nella portata propria (FP) non ha più interruttore dal 2026-11-13: è una regola sempre attiva.
+Lo stesso per i **bersagli intercettabili dalle difese aeree (BI)**: accesa il 2026-12-01 (7 esecuzioni cambiate su 1219,
+tutte S19AD, `Rapporti/BI_Esecuzioni_Cambiate.md`), interruttore `BI_AD_TARGET_RULE` **ELIMINATO il 2026-12-03**
+(`Proposta_BI_Pulizia_Interruttore.md`, merge `93d0967b`): una difesa aerea ferma solo i colpi che il suo dominio
+(terrestre o navale) può considerare bersagli; la classificazione delle armi resta una stima [S]. Fotografia nuova da 1203
+(`402da00b`: tolte le 16 varianti `_off` di S35).
 Pendente: la **politica sugli interruttori** (criterio già scritto in memoria: si tengono solo se lo stato precedente è
 un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in `AGENTS.md` **[D]**.
 
@@ -49,7 +56,7 @@ un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in
 
 | # | Decisione | Perché conta | Effetto | Prerequisito |
 |---|---|---|---|---|
-| 1 | ~~**Accendere BI**~~ | | **CHIUSA (2026-12-01)**: regola ACCESA (`Proposta_BI_Accensione.md`, merge `b7a76cb2`); 7 esecuzioni cambiate (le 6 S19AD `tor_rear`: il Tor non ferma più i Maverick e spara agli A-10C; `S19-4/tor_forward_ifv_only`), fotografia nuova da 1219 installata (`1b1d8251`), suite 4991 OK. Resta la **pulizia dell'interruttore** (Proposta da scrivere: varianti `_off` di S35, test a regola spenta, prova di scenario di L1 rivista con un'arma ammessa) | nessuno |
+| 1 | ~~**Accendere BI**~~ | | **CHIUSA (2026-12-01)**: regola ACCESA (`Proposta_BI_Accensione.md`, merge `b7a76cb2`); 7 esecuzioni cambiate (le 6 S19AD `tor_rear`: il Tor non ferma più i Maverick e spara agli A-10C; `S19-4/tor_forward_ifv_only`), fotografia nuova da 1219 installata (`1b1d8251`), suite 4991 OK. **Pulizia FATTA il 2026-12-03** (`Proposta_BI_Pulizia_Interruttore.md`, merge `93d0967b`): interruttore eliminato, varianti `_off` di S35 tolte, L1 rivista provata con armi ammesse in `TestS35L1UnseenLauncher` (fuori dalla fotografia); suite 4981 OK, confronto 1203 identiche + 16 mancanti, fotografia nuova da 1203 (`402da00b`) | nessuno |
 | 2 | **Accendere VA** | senza, la fascia di quota dell'arma è ignorata | cambia la fotografia | dare portata e fascia alle armi di test (attività separata) |
 | 3 | ~~**Rivedere L1**~~ | | **CHIUSA (2026-11-25)**: regola rivista ACCESA e senza interruttore (`Proposta_L1_Pulizia_Interruttore.md`, merge `bbaa61c1`); 6 esecuzioni cambiate all'accensione, fotografia nuova da 1219 installata (`79e500e9`), pulizia a confronto `IDENTICAL`, suite 4991 OK | nessuno |
 | 4 | **Fonte per la Pd al bordo (0,2)** | oggi è il centro dell'intervallo che ti aspettavi, non un dato | restare a 0,2 con stima dichiarata, oppure una costante per sensore o la dipendenza dalla sezione radar del bersaglio (ipotesi rinviate) | una fonte (letteratura o prove) |
