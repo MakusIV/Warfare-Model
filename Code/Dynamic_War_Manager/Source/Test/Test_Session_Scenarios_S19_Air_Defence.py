@@ -11,23 +11,20 @@ Regole verificate (esito QUALITATIVO, non numerico, come chiede il §6 della pro
     regola precedente eliminati con Proposta_L1_Pulizia_Interruttore.md): se il lanciatore spara da dentro la zona
     dell'arma e l'intercettore puo' gia' colpirlo, e' un bersaglio: le sue salve non si intercettano. Un lanciatore
     dentro la zona ma non ancora rilevato non e' un bersaglio: i suoi colpi si intercettano.
-    A BI spenta il Tor arretrato (lancio a ~15-19 km, fuori dai suoi 12 km) intercetta; col Tor avanzato e
-    gli A-10C che attaccano solo i BMP-2, i lanci partono a ~9,5 km dal Tor (dentro): il Tor spara
-    ai lanciatori e intercetta solo i colpi di quelli che non aveva ancora rilevato al lancio.
-  * **BI** (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md; `Engagement_Resolver.BI_AD_TARGET_RULE` acceso di
-    default dal 2026-12-01, Proposta_BI_Accensione.md): un Maverick (classe 'tactical', `ad_detectable` False) non e'
-    un bersaglio di una difesa terrestre. Nelle sessioni della fotografia (`TestS19AirDefenceAllocation`, stato di
-    default) il Tor non ferma nessun Maverick e spende i missili sugli A-10C (regole L2/L3). I casi in cui il Tor
-    intercetta i Maverick (Tor arretrato; seme S19-4 della regola L) sono verificati a BI spenta, con l'interruttore
-    fissato da `patch.object`, in `TestS19AdTargetRule` (fuori dalla fotografia), finche' l'interruttore esiste.
+    Col Tor arretrato i lanci partono a ~15-19 km, fuori dai suoi 12 km; col Tor avanzato e gli A-10C che attaccano
+    solo i BMP-2, a ~9,5 km dal Tor (dentro): il Tor spara ai lanciatori.
+  * **BI** (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md; accesa il 2026-12-01, interruttore eliminato con
+    Proposta_BI_Pulizia_Interruttore.md): un Maverick (classe 'tactical', `ad_detectable` False) non e' un bersaglio
+    di una difesa terrestre. Il Tor non ferma nessun Maverick e spende i missili sugli A-10C (regole L2/L3), sia
+    arretrato sia avanzato; la regola L non decide piu' nulla sui Maverick di questo scenario.
 
 Misura del 2026-09-28 (passo 3): nel secondo caso il motore rispettava GIA' la regola per
 tempistica, non per costruzione: il lanciatore entra nei 12 km prima che i suoi Maverick
-arrivino, e il Tor spende gli 8 missili su di lui. Con la regola rivista l'unico seme in cui cambia l'esito
-e' `S19-4` (`cas1` lancia prima di essere rilevato: a BI spenta il Tor intercetta 2 colpi), verificato a BI spenta
-in `TestS19AdTargetRule` (test sul seme S19-4). Il caso a geometria controllata (intercettore con scorta
-in avanzo e lancio da dentro la zona) e' nei test unitari del risolutore:
-Test_Engagement_Resolver.TestL1ImmediateTarget.
+arrivino, e il Tor spende gli 8 missili su di lui. Prima della BI, con la regola L rivista, nel seme `S19-4` il Tor
+intercettava 2 Maverick di `cas1`, che lanciava da dentro la zona prima di essere rilevato. Lo stesso caso con armi
+che la BI ammette (missile antinave contro una nave con SAM d'area, cruise contro un S-300) e' in
+Test_Session_Scenarios_S35.TestS35L1UnseenLauncher; il caso a geometria controllata (intercettore con scorta in
+avanzo e lancio da dentro la zona) e' nei test unitari del risolutore: Test_Engagement_Resolver.TestL1ImmediateTarget.
 
 Fire control: i registri veri (`Fire_Control.make_registry_fire_control`), senza filtri di test. Con il
 criterio Pk/costo (A5) l'A-10C sceglierebbe la Mk-82AIR del loadout 'Maverick/Gun CAS', che non e'
@@ -104,28 +101,6 @@ def run_variant(session_id: str, defence_model: str, defence_x: float, defence_y
     outcome = runner(session_id, [cas], [red], fire_control, duration=DURATION, missions=missions,
                      thresholds=BOTH_HOLD)
     return red, cas, outcome
-
-
-def run_variant_with_results(session_id: str, defence_model: str, defence_x: float, defence_y: float,
-                             attackers: int, points, targets_ifv_only: bool = False):
-    """`run_variant` con i risultati del risolutore (salve, rilevamenti, intercettazioni) catturati senza alterarli,
-    come in `TestS19AirDefenceAllocation.setUpClass`: `((red, cas, outcome), [EngagementResult, ...])`."""
-    captured = []
-    original = ER.resolve_engagement
-
-    def spy(*args, **kwargs):
-        result = original(*args, **kwargs)
-
-        if result is not None:
-            captured.append(result)
-
-        return result
-
-    with patch.object(ER, 'resolve_engagement', side_effect=spy):
-        run = run_variant(session_id, defence_model, defence_x, defence_y, attackers, points,
-                          targets_ifv_only=targets_ifv_only)
-
-    return run, captured
 
 
 def launch_distances(cas, outcome, defence_x: float, defence_y: float):
@@ -236,21 +211,22 @@ class TestS19AirDefenceAllocation(F.LoggerSilencer, unittest.TestCase):
                 self.assertTrue(red.assets[self.AD].is_destroyed())
 
     def test_rear_tor_does_not_intercept_mavericks(self):
-        """Tor arretrato, BI accesa (default dal 2026-12-01): i Maverick partono fuori dai suoi 12 km (la regola L1 non
-        li escluderebbe) ma non sono bersagli di una difesa terrestre (classe 'tactical', `ad_detectable` False): in
-        ogni seme il Tor non ne ferma nessuno e spara agli A-10C (regole L2/L3). A BI spenta li intercetta:
-        TestS19AdTargetRule.test_switch_off_the_tor_intercepts_mavericks."""
+        """Tor arretrato, regola BI: i Maverick partono fuori dai suoi 12 km (la regola L1 non li escluderebbe) ma non
+        sono bersagli di una difesa terrestre (classe 'tactical', `ad_detectable` False): in ogni seme nessuna
+        intercettazione e il Tor spara agli A-10C (regole L2/L3). Prima della BI (fino al 2026-12-01) ne fermava 6 a
+        seme (Rapporti/BI_Esecuzioni_Cambiate.md)."""
         for _, cas, outcome in self.tor_rear:
             with self.subTest(session=outcome.session_id if hasattr(outcome, 'session_id') else None):
                 self.assertTrue(all(d > TOR_ZONE_M for d in launch_distances(cas, outcome, TOR_REAR_X, 300.0)))
                 self.assertEqual(_interceptions(outcome, self.AD), 0)
+                self.assertEqual(outcome.interception_events, ())
                 self.assertGreater(_rounds_fired(outcome, self.AD), 0)
 
     def test_forward_tor_engages_launchers_and_intercepts_only_unseen_ones(self):
         """Regola L (rivista il 2026-11-24): lanci da DENTRO i 12 km del Tor; il Tor spara ai lanciatori in ogni
         seme e intercetta solo colpi di lanciatori che non aveva rilevato al lancio (bersaglio immediato = rilevato
-        e a portata). Con la BI accesa (default dal 2026-12-01) il Tor non ferma nessun Maverick: la parte sulle
-        intercettazioni e' vera a vuoto; il caso non vuoto (seme S19-4, BI spenta) e' in TestS19AdTargetRule."""
+        e a portata). Con la regola BI il Tor non ferma nessun Maverick: la parte sulle intercettazioni e' vera a
+        vuoto; il caso non vuoto con armi ammesse dalla BI e' in Test_Session_Scenarios_S35.TestS35L1UnseenLauncher."""
         inside = 0
 
         for (red, cas, outcome), results in zip(self.tor_forward, self.tor_forward_results):
@@ -314,81 +290,6 @@ class TestS19MissionRulesReplaceTheTestFilters(F.LoggerSilencer, unittest.TestCa
         """Controprova: con tutta la linea designata (ROE di default) la difesa aerea e' ingaggiabile."""
         _, cas, (_, salvos) = self.runs['whole_line']
         self.assertIn(self.AD, {salvo.target_id for salvo in salvos if salvo.shooter_id in cas.assets})
-
-
-class TestS19AdTargetRule(F.LoggerSilencer, unittest.TestCase):
-    """BI (blocco 2, Proposta_Bersagli_Intercettabili_Difesa_Aerea.md; acceso di default dal 2026-12-01,
-    Proposta_BI_Accensione.md): con la fire control dei registri e `BI_AD_TARGET_RULE` acceso il Tor non ferma piu' i
-    Maverick (classe 'tactical', `ad_detectable` False: non sono bersagli di una difesa terrestre); spento li ferma come
-    prima. Entrambi gli stati sono fissati con `patch.object` attorno alle sessioni (il run legge l'interruttore alla
-    costruzione, `_EngagementRun.__init__`). Sessioni: il Tor arretrato di S19AD (`S19-0`, spento e acceso) e il Tor
-    avanzato nel seme della regola L1 rivista (`S19-4`, spento): a BI spenta sono gli unici casi di scenario con armi
-    dei registri in cui la L1 rivista lascia intercettare un Maverick. NON in `Scenario_Baseline` (la classe non e' in
-    `UNITS`; i metodi di test non sono eseguiti dalla fotografia)."""
-
-    AD = 'Red-Line/ad0'
-    # Regola L1 (rivista il 2026-11-24): il seme in cui il lanciatore spara da dentro la zona del Tor prima di essere
-    # rilevato (misure della Proposta di revisione: lanci a ~163 e ~164 s, rilevamento a ~184 s).
-    L1_SEED = 'S19-4'
-    L1_LAUNCHER = 'Blue-CAS/cas1'
-
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-
-        with patch.object(ER, 'BI_AD_TARGET_RULE', False):
-            cls.off = run_variant('S19-0', '9K331-Tor', TOR_REAR_X, 300.0, 4, OVERFLIGHT)
-            (_, _, cls.forward_off), cls.forward_off_results = run_variant_with_results(
-                cls.L1_SEED, '9K331-Tor', TOR_FORWARD_X, 300.0, 4, OVERFLIGHT, targets_ifv_only=True)
-
-        with patch.object(ER, 'BI_AD_TARGET_RULE', True):
-            cls.on = run_variant('S19-0', '9K331-Tor', TOR_REAR_X, 300.0, 4, OVERFLIGHT)
-
-    def test_switch_off_the_tor_intercepts_mavericks(self):
-        """Spento: il Tor arretrato ferma i Maverick, lanciati fuori dai suoi 12 km (la regola L1 non li esclude); ogni
-        intercettazione e' del Tor con il 9M331. Le stesse asserzioni erano su 6 semi in
-        `TestS19AirDefenceAllocation.test_rear_tor_intercepts_standoff_launches` (BI spenta di default fino al
-        2026-12-01); a BI spenta lo stesso Tor in altri 4 semi: S35 `land_tactical_off` (test 3 di S35)."""
-        _, cas, outcome = self.off
-        self.assertGreater(_interceptions(outcome, self.AD), 0)
-        self.assertTrue(all(d > TOR_ZONE_M for d in launch_distances(cas, outcome, TOR_REAR_X, 300.0)))
-
-        for event in outcome.interception_events:
-            with self.subTest(time=event.time):
-                self.assertEqual((event.asset_id, event.weapon), (self.AD, '9M331-SAM'))
-
-    def test_switch_on_the_tor_never_intercepts_mavericks(self):
-        _, cas, outcome = self.on
-        self.assertGreater(sum(e.rounds for e in outcome.ammunition_events if e.weapon == MAVERICK), 0)  # premessa
-        self.assertEqual(_interceptions(outcome, self.AD), 0)
-        self.assertEqual(outcome.interception_events, ())
-
-    def test_premise_in_s19_4_the_launcher_fires_before_the_tor_sees_it(self):
-        """Premessa del test seguente (BI spenta, Tor avanzato): nel seme S19-4 `cas1` lancia AGM-65D prima che il Tor
-        lo rilevi."""
-        launches = [s.t_launch for r in self.forward_off_results for s in r.salvos
-                    if s.shooter_id == self.L1_LAUNCHER and s.spec.weapon == MAVERICK]
-        seen = [d.time for r in self.forward_off_results for d in r.detections
-                if d.observer_id == self.AD and d.target_id == self.L1_LAUNCHER and d.detected]
-        self.assertTrue(launches)
-        self.assertTrue(not seen or min(seen) > min(launches))
-
-    def test_in_s19_4_the_tor_intercepts_the_launcher_it_had_not_seen(self):
-        """Regola L1 (rivista il 2026-11-24), a BI spenta: `cas1` lancia da dentro i 12 km del Tor ma non e' un suo
-        bersaglio immediato (non ancora rilevato al lancio): il Tor ne intercetta i colpi. Con la regola del 2026-09-28,
-        eliminata (Proposta_L1_Pulizia_Interruttore.md), non li intercettava; con la BI accesa (default) i Maverick non
-        sono bersagli del Tor e non ne ferma nessuno (fotografia, `S19AD/S19-4/tor_forward_ifv_only`). Caso migrato da
-        TestS19AirDefenceAllocation (Proposta_BI_Accensione.md)."""
-        self.assertGreater(_interceptions(self.forward_off, self.AD), 0)
-
-        for result in self.forward_off_results:
-            shooter_of = {s.salvo_id: s.shooter_id for s in result.salvos}
-
-            for event in result.interception_events:
-                if event.asset_id == self.AD:
-                    with self.subTest(time=event.time):
-                        self.assertTrue(any(shooter_of.get(salvo_id) == self.L1_LAUNCHER
-                                            for salvo_id in event.salvo_ids))
 
 
 if __name__ == '__main__':
