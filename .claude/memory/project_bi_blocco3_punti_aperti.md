@@ -17,9 +17,13 @@ con des-developer Opus 5.5 high su richiesta dell'utente: commit `a9b0d30a` su `
 Verificato da me: codice == diff Appendice A (numstat identici, 8 file); suite `Ran 4981` OK (skipped=7, 1333 s);
 confronto UNCHANGED 1203 + `--against` = esattamente 16 MISSING `_off` di S35 (seed 0-3), 0 NEW/DIFF/ERROR; cattura in
 `.ai-run/confronto_capture.json`. Merge `93d0967b` nel branch di lavoro, NON pushato. Diagrammi D24/D5/D85 in Obsidian: OK.
-FOTOGRAFIA DA 1203 INSTALLATA dall'utente (IDENTICAL 1203). PROSSIMO: (2) §4.9 punti 3-4 della
-Proposta: documenti di stato (Stato_Progetto_DES, F4, Piano §5), LEGGIMI sonde storiche, manuale DES (des-manual-writer);
-(3) push su richiesta. Settings del progetto: l'utente vuole Sonnet in `.claude/settings.json` (non cambiarlo).
+FOTOGRAFIA DA 1203 INSTALLATA dall'utente (`402da00b`, IDENTICAL 1203). Documenti di progetto (`e386fe24`) e manuale+guida
+(des-manual-writer Opus 5.5 medium, `81131f57`, righe ricontrollate) FATTI; PUSHATO a fine lavoro. BI CHIUSA.
+Aperti minori: commento stantio `Test_Session_Scenarios_S35.py:215` ("8 varianti", ora 4) da correggere in un prossimo
+intervento sul codice; nota "eseguito" in `Proposta_BI_Accensione.md` §7 e `Proposta_Bersagli_Intercettabili_Difesa_Aerea.md`
+solo su richiesta (des-planner); diagramma D76 cambiato (campo tolto) da riprovare in Obsidian.
+Sonnet 5.5 come subagente e' stato fermato 2 volte dai safeguards (`general_harms`) su questi temi: l'utente ha indicato
+Opus (high per l'esecutore, medium per il manuale) come alternativa.
 
 ## (superata) RIPRESA (osboxes 2026-12-01, sera) — BI ACCESA e MERGIATA (`b7a76cb2`), fotografia nuova DA INSTALLARE (solo l'utente)
 
