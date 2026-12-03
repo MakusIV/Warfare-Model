@@ -1983,18 +1983,17 @@ class TestL1ImmediateTarget(unittest.TestCase):
         self.assertEqual(result.interception_events, ())
 
     def test_bi_admitted_round_then_the_revised_l1_applies(self):
-        """BI acceso e colpo ammesso (intercettore terrestre, dominio 'land'): il filtro BI passa e poi vale la L1 rivista
-        (lanciatore rilevato e a portata, dentro la zona: non fermato; non rilevato: fermato)."""
+        """Colpo ammesso dalla regola BI (intercettore terrestre, dominio 'land'): il filtro BI passa e poi vale la L1
+        rivista (lanciatore rilevato e a portata, dentro la zona: non fermato; non rilevato: fermato)."""
         spec = _miss(rounds=5, interceptable=True, time_of_flight=REACTION_TOF, intercept_domains=frozenset({'land'}))
 
-        with patch.object(ER, 'BI_AD_TARGET_RULE', True):
-            for label, observers, expected in (('seen', ('r2',), 0), ('unseen', (), 3)):
-                with self.subTest(case=label):
-                    result = self._run(x=8_000.0, observers=observers, spec=spec)
-                    self.assertEqual(self._salvo_resolution(result).intercepted, expected)
+        for label, observers, expected in (('seen', ('r2',), 0), ('unseen', (), 3)):
+            with self.subTest(case=label):
+                result = self._run(x=8_000.0, observers=observers, spec=spec)
+                self.assertEqual(self._salvo_resolution(result).intercepted, expected)
 
-                    if expected:
-                        self.assertEqual(result.interceptions_consumed(), {'r2': 3})
+                if expected:
+                    self.assertEqual(result.interceptions_consumed(), {'r2': 3})
 
 
 class _TrackingInterceptor(_ZonedInterceptor):
@@ -2315,7 +2314,7 @@ class TestEngagementAltitude(unittest.TestCase):
     100 m/s nella finestra [0, 100] s (dist orizzontale = 10000 - 100 t), rilevato a t = 0
     (estrazione 0.0 -> raggio = portata del sensore, 20 km), latenza 2 s: primo istante utile
     t = 2. L'interruttore e' sostituito con `patch.object(ER, 'VA_ENGAGEMENT_ALTITUDE_BAND', ...)`
-    attorno alla chiamata, come S35 per `BI_AD_TARGET_RULE`.
+    attorno alla chiamata, come S34.
     """
 
     LEGS = {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
@@ -4912,17 +4911,17 @@ class TestDwellTimeInTheResolver(unittest.TestCase):
         self.assertIsNone(detection.pass_index)
 
 
-# ── BERSAGLI INTERCETTABILI DALLA DIFESA AEREA (BI_AD_TARGET_RULE, 2026-11-07) ─────────────────────────────────────────
+# ── BERSAGLI INTERCETTABILI DALLA DIFESA AEREA (regola BI, 2026-11-07; senza interruttore) ──────────────────────────────
 
 class Ship(_ZonedInterceptor):
     """Stub di nave: il risolutore riconosce le navi per nome di classe (validate_class), come per `Aircraft`."""
 
 
 class TestAirDefenceTargetRule(unittest.TestCase):
-    """Regola dell'utente sui bersagli intercettabili (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md, blocco 2):
-    con `BI_AD_TARGET_RULE` acceso un intercettore ferma un colpo solo se il suo dominio ('land' | 'naval', BI-5) e' fra
-    gli `intercept_domains` della ShotSpec; None = non dichiarato (BI-8). Il filtro e' PRIMA di L1 e R-INT, che non
-    cambiano, e non estrae nulla.
+    """Regola dell'utente sui bersagli intercettabili (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md, blocco 2;
+    interruttore eliminato con Proposta_BI_Pulizia_Interruttore.md): un intercettore ferma un colpo solo se il suo
+    dominio ('land' | 'naval', BI-5) e' fra gli `intercept_domains` della ShotSpec; None = non dichiarato (BI-8). Il
+    filtro e' PRIMA di L1 e R-INT, che non cambiano, e non estrae nulla.
 
     Geometria: bersaglio r1 nell'origine, tiratore b1 fermo a (x, 0, 0), una salva di 5 colpi intercettabili a t = 2 s;
     intercettori nell'origine, 3 canali ciascuno, senza zone per arma (`_ZonedInterceptor`/`Ship`: la regola L1 non li
@@ -4931,7 +4930,7 @@ class TestAirDefenceTargetRule(unittest.TestCase):
 
     ALL = frozenset({'land', 'naval'})
 
-    def _run(self, domains, interceptors=None, rule=True, x=15_000.0, tof=REACTION_TOF, rng=None):
+    def _run(self, domains, interceptors=None, x=15_000.0, tof=REACTION_TOF, rng=None):
         spec = _miss(rounds=5, interceptable=True, time_of_flight=tof, intercept_domains=domains)
         blue = _Force('blue', 'Blue', [_Asset('b1')])
         interceptors = interceptors or [_ZonedInterceptor('r2', (0.0, 0.0, 0.0), 12_000.0)]
@@ -4944,27 +4943,18 @@ class TestAirDefenceTargetRule(unittest.TestCase):
         windows = [ContactWindow('b1', 'r1', t_start=0.0, t_end=2.9, t_cpa=2.9, distance_cpa=x,
                                  range_a=50_000.0, range_b=None)]
         self.rng = rng or _ScriptedRng([0.0] * 20)
-        with patch(_ER_LOGGER), patch.object(ER, 'BI_AD_TARGET_RULE', rule):
+        with patch(_ER_LOGGER):
             return ER.resolve_engagement(blue, red, windows, _always(spec), self.rng,
                                          legs=legs, reaction_profile_for=_profiles({}, default=(2.0, 1.0)))
 
-    def test_switch_is_on_by_default(self):
-        """Acceso di default dal 2026-12-01 (Proposta_BI_Accensione.md); gli altri test fissano lo stato con `rule`."""
-        self.assertIs(ER.BI_AD_TARGET_RULE, True)
-
-    def test_switch_off_empty_domains_are_stopped_as_before(self):
-        result = self._run(frozenset(), rule=False)
-        self.assertEqual(result.resolutions[0].intercepted, 3)
-        self.assertEqual(result.interceptions_consumed(), {'r2': 3})
-
-    def test_switch_on_empty_domains_nobody_intercepts(self):
+    def test_empty_domains_nobody_intercepts(self):
         result = self._run(frozenset())
         resolution, = result.resolutions
         self.assertEqual(resolution.intercepted, 0)
         self.assertEqual(result.interception_events, ())
         self.assertEqual(len(result.damage_events), 5)
 
-    def test_switch_on_naval_only_stops_the_ship_not_the_land_interceptor(self):
+    def test_naval_only_stops_the_ship_not_the_land_interceptor(self):
         land = self._run(frozenset({'naval'}), [_ZonedInterceptor('r2', (0.0, 0.0, 0.0), 12_000.0)])
         self.assertEqual(land.resolutions[0].intercepted, 0)
         self.assertEqual(land.interception_events, ())
@@ -4972,12 +4962,12 @@ class TestAirDefenceTargetRule(unittest.TestCase):
         self.assertEqual(ship.resolutions[0].intercepted, 3)
         self.assertEqual(ship.interceptions_consumed(), {'r2': 3})
 
-    def test_switch_on_land_only_stops_the_land_interceptor_not_the_ship(self):
+    def test_land_only_stops_the_land_interceptor_not_the_ship(self):
         self.assertEqual(self._run(frozenset({'land'}), [Ship('r2', (0.0, 0.0, 0.0), 12_000.0)])
                          .resolutions[0].intercepted, 0)
         self.assertEqual(self._run(frozenset({'land'})).resolutions[0].intercepted, 3)
 
-    def test_switch_on_both_domains_are_stopped_by_both(self):
+    def test_both_domains_are_stopped_by_both(self):
         land = _ZonedInterceptor('r2', (0.0, 0.0, 0.0), 12_000.0)
         ship = Ship('r3', (0.0, 300.0, 0.0), 12_000.0)
         for interceptors in ([land], [ship]):
@@ -4988,31 +4978,31 @@ class TestAirDefenceTargetRule(unittest.TestCase):
         self.assertEqual(result.resolutions[0].intercepted, 5)
         self.assertEqual(sum(result.interceptions_consumed().values()), 5)
 
-    def test_switch_on_undeclared_domains_behave_as_before(self):
+    def test_undeclared_domains_are_not_filtered(self):
         """BI-8: None = fire control che non dichiara i domini (es. arma `test:*`): vale solo `interceptable`."""
         for interceptor in (_ZonedInterceptor('r2', (0.0, 0.0, 0.0), 12_000.0), Ship('r2', (0.0, 0.0, 0.0), 12_000.0)):
             with self.subTest(interceptor=type(interceptor).__name__):
                 self.assertEqual(self._run(None, [interceptor]).resolutions[0].intercepted, 3)
 
-    def test_switch_on_filter_is_applied_before_not_instead_of_r_int(self):
+    def test_filter_is_applied_before_not_instead_of_r_int(self):
         """R-INT si applica ancora ai colpi ammessi: tempo di volo nullo -> mai fermato."""
         self.assertEqual(self._run(self.ALL, tof=0.0).resolutions[0].intercepted, 0)
 
-    def test_switch_on_draws_the_same_rng_when_the_admitted_rounds_do_not_change(self):
-        """Il filtro non estrae nulla: con tutti i colpi ammessi le estrazioni sono quelle dell'interruttore spento."""
-        off = self._run(self.ALL, rule=False)
-        off_calls = self.rng.calls
-        on = self._run(self.ALL, rule=True)
-        self.assertEqual(self.rng.calls, off_calls)
-        self.assertEqual(on.resolutions[0].intercepted, off.resolutions[0].intercepted)
-        self.assertEqual([(d.observer_id, d.target_id, d.draw) for d in on.detections],
-                         [(d.observer_id, d.target_id, d.draw) for d in off.detections])
+    def test_filter_draws_nothing_from_the_rng(self):
+        """Il filtro non estrae nulla: domini dichiarati che ammettono l'intercettore (il filtro e' valutato) contro
+        domini non dichiarati (None: il filtro non e' valutato, BI-8). Stessi colpi fermati, stesse estrazioni."""
+        undeclared = self._run(None)
+        undeclared_calls = self.rng.calls
+        admitted = self._run(self.ALL)
+        self.assertEqual(self.rng.calls, undeclared_calls)
+        self.assertEqual(admitted.resolutions[0].intercepted, undeclared.resolutions[0].intercepted)
+        self.assertEqual([(d.observer_id, d.target_id, d.draw) for d in admitted.detections],
+                         [(d.observer_id, d.target_id, d.draw) for d in undeclared.detections])
 
     def test_interceptable_rounds_excludes_rounds_with_empty_domains(self):
-        self.assertEqual(self._run(frozenset(), rule=True).resolutions[0].interceptable_rounds, 0)
-        self.assertEqual(self._run(frozenset(), rule=False).resolutions[0].interceptable_rounds, 5)
-        self.assertEqual(self._run(None, rule=True).resolutions[0].interceptable_rounds, 5)
-        self.assertEqual(self._run(frozenset({'naval'}), rule=True).resolutions[0].interceptable_rounds, 5)
+        self.assertEqual(self._run(frozenset()).resolutions[0].interceptable_rounds, 0)
+        self.assertEqual(self._run(None).resolutions[0].interceptable_rounds, 5)
+        self.assertEqual(self._run(frozenset({'naval'})).resolutions[0].interceptable_rounds, 5)
 
     def test_intercept_domains_validation(self):
         self.assertIsNone(ER.ShotSpec(accuracy=0.5, destroy_capacity=0.5).intercept_domains)

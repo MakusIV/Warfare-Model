@@ -61,8 +61,8 @@ attraverso l'RNG di sessione passato dal chiamante.
    gia' rilevato il lanciatore' vale solo per un rilevamento nel passaggio che contiene il lancio. Rilevamento per asset; tempo di volo
    dell'intercettore e RCS del colpo non modellati. Un colpo con tempo di volo nullo non si
    intercetta mai.
-   Con `BI_AD_TARGET_RULE` acceso (di default dal 2026-12-01, prima spento;
-   Proposta_Bersagli_Intercettabili_Difesa_Aerea.md) un intercettore ferma un colpo solo se il suo
+   Regola BI (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md, accesa il 2026-12-01; l'interruttore e' stato
+   eliminato con Proposta_BI_Pulizia_Interruttore.md): un intercettore ferma un colpo solo se il suo
    dominio ('land' | 'naval') e' fra gli `intercept_domains` della ShotSpec (None = non dichiarato:
    nessun vincolo); il filtro e' prima di L1 e R-INT, che non cambiano, e non estrae nulla.
 5. **Danno per singolo colpo.** Ogni colpo superstite passa da
@@ -623,14 +623,6 @@ RECON_EFFICIENCY_FOG_RELIEF = 0.5
 #     dwell reali nessuna Pd cambia nelle esecuzioni fotografate; v. Rapporti/Sonde_Dwell_D5/LEGGIMI.md).
 D5_DWELL_TIME = True
 
-# Bersagli intercettabili (Proposta_Bersagli_Intercettabili_Difesa_Aerea.md), interruttore dedicato:
-#   * `BI_AD_TARGET_RULE` (ACCESO dalla decisione dell'utente del 2026-12-01; prima spento): un intercettore ferma
-#     un colpo solo se il suo dominio ('land' | 'naval') e' fra gli `intercept_domains` della ShotSpec (None = non
-#     dichiarato: nessun vincolo). Letto all'inizio di ogni run. Spento: nessun filtro, come prima. Nessuna
-#     estrazione in piu' ne' in ordine diverso in nessuno dei due stati. Acceso di default dopo la sonda di
-#     accensione (7 esecuzioni cambiate su 1219, tutte S19AD: v. Rapporti/BI_Esecuzioni_Cambiate.md).
-BI_AD_TARGET_RULE = True
-
 # Quota nel volume d'ingaggio (Proposta_Allineamento_Volumi_DES_Pianificatore.md, VA), interruttore dedicato:
 #   * `VA_ENGAGEMENT_ALTITUDE_BAND` (SPENTO). Acceso: (1) la fire control che dichiara la keyword `altitudes`
 #     (introspezione, come `target_grounded`) riceve le quote di tiratore e bersaglio ALL'ISTANTE della decisione,
@@ -727,9 +719,9 @@ class ShotSpec:
             (>= 1, decisione A3 2026-09-26): 1 per missili, bombe e proietti singoli; i
             colpi di una raffica per le armi a tiro rapido, il cui "colpo" e' una raffica.
         intercept_domains: domini di difesa aerea ('land' | 'naval') che possono considerare il
-            colpo un bersaglio (regola dell'utente del 2026-11-07, v. `BI_AD_TARGET_RULE`); None
-            = non dichiarato, nessun vincolo. Lo legge il risolutore solo con l'interruttore
-            acceso; lo decide chi conosce l'arma (la fire control), come `interceptable`.
+            colpo un bersaglio (regola BI dell'utente del 2026-11-07, v. `_EngagementRun._admissible`);
+            None = non dichiarato, nessun vincolo. Lo decide chi conosce l'arma (la fire control),
+            come `interceptable`.
         min_altitude/max_altitude: fascia di quota del bersaglio RELATIVA al tiratore [m]
             (armi di superficie: registro 'm AGL' = sopra il sito, senza terreno); max_target_z:
             quota ASSOLUTA massima del bersaglio [m] (armi d'aereo: `max_height` del registro).
@@ -2059,9 +2051,7 @@ class _EngagementRun:
         self.detected_at: Optional[Dict[Tuple[str, str], float]] = None
         self.air_range_cache: Dict[str, Optional[float]] = {}
         self.in_time_cache: Dict[Tuple[str, int], bool] = {}
-        # BI (regola dell'utente del 2026-11-07): interruttore letto una volta per run, e dominio AD ('land' | 'naval')
-        # di ogni intercettore (memoizzato per id).
-        self.ad_target_rule = BI_AD_TARGET_RULE
+        # BI (regola dell'utente del 2026-11-07): dominio AD ('land' | 'naval') di ogni intercettore (memoizzato per id).
         self.ad_domain_cache: Dict[str, str] = {}
         # Regola L1 (rivista il 2026-11-24): zone delle armi intercettrici per intercettore ((raggio, quota min, quota
         # max) relativi; None = non modellate), memoizzate per id.
@@ -3717,9 +3707,9 @@ class _EngagementRun:
         return self.ad_domain_cache[shadow.id]
 
     def _admissible(self, shadow: "_Shadow", salvo: Salvo) -> bool:
-        """Regola BI: True se `BI_AD_TARGET_RULE` e' spento o la ShotSpec non dichiara i domini (None); altrimenti
-        solo se il dominio dell'intercettore e' fra gli `intercept_domains` del colpo. Nessuna estrazione."""
-        if not self.ad_target_rule or salvo.spec.intercept_domains is None:
+        """Regola BI: True se la ShotSpec non dichiara i domini (None); altrimenti solo se il dominio dell'intercettore e'
+        fra gli `intercept_domains` del colpo. Nessuna estrazione."""
+        if salvo.spec.intercept_domains is None:
             return True
 
         return self._ad_domain(shadow) in salvo.spec.intercept_domains
@@ -3910,11 +3900,10 @@ class _EngagementRun:
             self.in_flight.pop(salvo.salvo_id, None)
 
         rounds = sum(s.rounds for s in ordered)
-        # BI: con la regola accesa non contano i colpi che nessun dominio AD puo' considerare un bersaglio.
+        # BI: non contano i colpi che nessun dominio AD puo' considerare un bersaglio (domini dichiarati e vuoti).
         interceptable = sum(s.rounds for s in ordered
                             if s.spec.interceptable
-                            and (not self.ad_target_rule or s.spec.intercept_domains is None
-                                 or s.spec.intercept_domains))
+                            and (s.spec.intercept_domains is None or s.spec.intercept_domains))
 
         # Difesa di salva per DOMINIO (F4b++, 2026-10-11, deviazione 8c del piano della Missione):
         # intercettano gli asset di TUTTE le forze del dominio della forza colpita (senza

@@ -138,7 +138,7 @@ costante nuove). Conseguenze, tutte dalla catena esistente:
   2026-11-07): i domini di difesa aerea ('land' | 'naval') che possono considerare il colpo un
   BERSAGLIO, dalla classe di munizione dell'arma e dal flag `ad_detectable` del registro (v.
   `munition_class`, `intercept_domains_for`, `AD_TARGET_DOMAINS`). Sempre valorizzato (e' un dato
-  dell'arma, come `interceptable`); lo legge il risolutore solo con `BI_AD_TARGET_RULE` acceso.
+  dell'arma, come `interceptable`); lo legge il risolutore (regola BI, `Engagement_Resolver`).
 * `time_of_flight`: ENGAGEMENT_RANGE_FRACTION x max_range / velocita' dell'arma quando il
   registro da' entrambe, altrimenti DEFAULT_TIME_OF_FLIGHT_S per categoria. La distanza
   vera di tiro non e' nota alla fire control (la calcola il risolutore, dopo).

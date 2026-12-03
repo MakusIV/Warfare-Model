@@ -185,13 +185,14 @@ della DW-9 rivista (SAM, AAA, TVD, vista, navi, AWACS; 10 EWR riallineati, DW9-1
 
 ## Bersagli intercettabili dopo la BI
 
-La BI (`Engagement_Resolver.BI_AD_TARGET_RULE`, ora ACCESO di default, prima spento; `ShotSpec.intercept_domains`
-dichiarati dalla fire control dei registri, `Proposta_Bersagli_Intercettabili_Difesa_Aerea.md`) aggiunge in coda
-l'unita' S35-ADTGT (8 varianti, 4 seed; ogni variante fissa da se' l'interruttore): 32 esecuzioni nuove; nessuna voce
-nuova nel riassunto. A interruttore spento non cambiava le esecuzioni esistenti; l'accensione del 2026-12-01
-(`Proposta_BI_Accensione.md`, sonda in `Rapporti/BI_Esecuzioni_Cambiate.md`) cambia 7 esecuzioni, tutte S19AD: le 6
-`tor_rear` (il Tor non ferma piu' i Maverick e spara agli A-10C) e `S19-4/tor_forward_ifv_only` (i 2 Maverick che il
-Tor fermava arrivano al danno).
+La BI (`ShotSpec.intercept_domains` dichiarati dalla fire control dei registri,
+`Proposta_Bersagli_Intercettabili_Difesa_Aerea.md`) aggiunge in coda l'unita' S35-ADTGT (allora 8 varianti, 4 seed):
+32 esecuzioni nuove; nessuna voce nuova nel riassunto. A interruttore (`BI_AD_TARGET_RULE`) spento non cambiava le
+esecuzioni esistenti; l'accensione del 2026-12-01 (`Proposta_BI_Accensione.md`, sonda in
+`Rapporti/BI_Esecuzioni_Cambiate.md`) cambia 7 esecuzioni, tutte S19AD: le 6 `tor_rear` (il Tor non ferma piu' i
+Maverick e spara agli A-10C) e `S19-4/tor_forward_ifv_only` (i 2 Maverick che il Tor fermava arrivano al danno).
+L'eliminazione dell'interruttore (`Proposta_BI_Pulizia_Interruttore.md`) toglie le 4 varianti `_off` di S35-ADTGT
+(16 esecuzioni mancanti rispetto alla fotografia di 1219); le altre restano identiche.
 
 ## Quota nel volume d'ingaggio (VA)
 
@@ -431,10 +432,10 @@ UNITS: Sequence[Tuple[str, str, str, Optional[Tuple[str, ...]], Callable]] = (
     # ── S32 (D-5: Pd dipendente dalla permanenza nel volume, dwell_time_s) — in coda, nomi stabili ──
     ('S32-DWELL', 'Test_Session_Scenarios_S32', 'TestS32DwellTime', None,
      _by_occurrence('off', 'long', 'short', 'ewr_off', 'ewr_on')),
-    # ── S35 (BI: bersagli intercettabili dalle difese aeree, BI_AD_TARGET_RULE) — in coda, nomi stabili ──
+    # ── S35 (BI: bersagli intercettabili dalle difese aeree; dalla pulizia dell'interruttore solo le varianti `_on`)
+    # — in coda, nomi stabili ──
     ('S35-ADTGT', 'Test_Session_Scenarios_S35', 'TestS35AirDefenceTargets', None,
-     _by_occurrence('land_tactical_off', 'land_tactical_on', 'land_cruise_off', 'land_cruise_on',
-                    'naval_off', 'naval_on', 'naval_maverick_off', 'naval_maverick_on')),
+     _by_occurrence('land_tactical_on', 'land_cruise_on', 'naval_on', 'naval_maverick_on')),
     # ── S34 (VA: quota nel volume d'ingaggio, Proposta_Allineamento_Volumi_DES_Pianificatore.md) — in coda ──
     ('S34-BAND', 'Test_Session_Scenarios_S34', 'TestS34AltitudeBand', None,
      _by_occurrence('level_off', 'level_on', 'climb_off', 'climb_on', 'descend_off', 'descend_on',
