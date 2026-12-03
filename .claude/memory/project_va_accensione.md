@@ -5,10 +5,18 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e3df6249-abd5-423d-aa26-c0e73655ede9
-  modified: 2026-12-03T19:45:29.482Z
+  modified: 2026-12-03T20:46:46.645Z
 ---
 
-## RIPRESA (osboxes 2026-12-03, fine sessione) — LEGGERE PER PRIMO
+## RIPRESA (ProArt 2026-12-03 sera) — LEGGERE PER PRIMO
+VA ACCESA: des-developer (Opus 5.5 high) commit `5140d5e8`, merge `08c87ff1` in `analysis/dce-dcs-persistence`.
+Verificato da me: diff codice == Appendice A; suite `Ran 4982` `OK (skipped=7)`; confronto `compared 1203 runs:
+IDENTICAL`, 0 righe CHANGED/NEW/MISSING; nessuna fotografia nuova. (Il trailer AI-Agent manca, come in tutti i commit
+des-developer: l'hook lo mette solo agli agenti OpenCode.) Documenti FATTI (`dab4e470`: Stato, F4 sezione VA, Piano §5).
+NON pushato. **PROSSIMO**: manuale (des-manual-writer Opus medium, punti in Proposta §4.8 n. 4), poi Proposta separata
+dei buchi S34 (des-planner Opus high), poi pulizia dell'interruttore VA.
+
+## (superata) RIPRESA (osboxes 2026-12-03, fine sessione)
 
 **Proposta**: `Analysis/Document/Proposta_VA_Accensione.md` (des-planner Opus 5.5 high, commit `9f0e4f71`), rapporto
 `Rapporti/VA_Esecuzioni_Cambiate.md`, sonde in `Rapporti/Sonde_VA_Accensione/` (uscite in `.ai-run/va/`, fuori git).
