@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e3df6249-abd5-423d-aa26-c0e73655ede9
-  modified: 2026-12-03T20:46:46.645Z
+  modified: 2026-12-03T21:34:57.753Z
 ---
 
 ## RIPRESA (ProArt 2026-12-03 sera) — LEGGERE PER PRIMO
@@ -13,8 +13,16 @@ VA ACCESA: des-developer (Opus 5.5 high) commit `5140d5e8`, merge `08c87ff1` in 
 Verificato da me: diff codice == Appendice A; suite `Ran 4982` `OK (skipped=7)`; confronto `compared 1203 runs:
 IDENTICAL`, 0 righe CHANGED/NEW/MISSING; nessuna fotografia nuova. (Il trailer AI-Agent manca, come in tutti i commit
 des-developer: l'hook lo mette solo agli agenti OpenCode.) Documenti FATTI (`dab4e470`: Stato, F4 sezione VA, Piano §5).
-NON pushato. **PROSSIMO**: manuale (des-manual-writer Opus medium, punti in Proposta §4.8 n. 4), poi Proposta separata
-dei buchi S34 (des-planner Opus high), poi pulizia dell'interruttore VA.
+Sessione CHIUSA e PUSHATA su richiesta dell'utente (2026-12-03 sera).
+**PROSSIMO (in ordine, proporre e attendere conferma prima di ogni lancio)**:
+1. Manuale DES: des-manual-writer Opus medium, punti elencati in `Proposta_VA_Accensione.md` §4.8 n. 4 (righe
+   indicative, da riverificare; anche Guida concettuale e Scaletta). Poi verifica a campione e commit.
+2. Proposta separata dei buchi di copertura di S34 (des-planner Opus high): limite inferiore di quota (sotto 25 m del
+   9M33), fasce delle armi navali, tetto `max_target_z` delle armi d'aereo; esecuzioni NEW e fotografia nuova (solo
+   l'utente la installa). Valutare se includere l'opzione (c) di Q-VA-2 (scenari migrati alla fire control dei registri).
+3. Pulizia dell'interruttore VA (Proposta separata, cfr. Proposta_VA_Accensione §7).
+Modelli: subagenti sempre Opus (v. [[feedback-subagenti-opus-safeguards]]); sessione principale su Opus (`.claude/
+settings.json` fissa ancora Sonnet: chiedere all'utente se portarlo a Opus).
 
 ## (superata) RIPRESA (osboxes 2026-12-03, fine sessione)
 
