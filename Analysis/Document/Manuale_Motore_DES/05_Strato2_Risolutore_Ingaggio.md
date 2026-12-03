@@ -4,7 +4,9 @@ Modulo: `Logic/Engagement_Resolver.py`. È il modulo più esteso del motore (**4
 `a784a9e7`, 3160 a `84a47670`, 2858 a `533cd1f5`, 2063 a `6754bf1c`) e il primo punto in cui entra la casualità, sempre e
 solo attraverso l'RNG di sessione passato dal chiamante (`Logic/Engagement_Resolver.py:9-10`).
 
-> **Aggiornamento 2026-12-01 (regola BI ACCESA di default; codice `b7a76cb2`, fotografia nuova `1b1d8251`).** `Engagement_Resolver.BI_AD_TARGET_RULE` è **`True`** (`:632`; era `False` a `:630`): accensione `b03e611e`, merge `b7a76cb2` (`Proposta_BI_Accensione.md`, opzione A di Q-BA-1), per decisione dell'utente del 2026-12-01 dopo la lettura di `Rapporti/BI_Esecuzioni_Cambiate.md`. **L'interruttore esiste ancora** (la sua eliminazione sarà una Proposta separata): spento riproduce il comportamento di prima, cioè nessun filtro. Nel motore cambia **una sola riga eseguibile** (il default) più commenti e docstring; **nessuna estrazione RNG in più né in ordine diverso**. **La regola, per intero:** una difesa aerea ferma solo i colpi che il **suo dominio** (terrestre o navale) può considerare bersagli. **Maverick** (classe `tactical`, `ad_detectable` fisso `False`, decisione BI-6), **ARM**, **ATGM** e **bombe guidate** non sono bersagli delle difese **terrestri**; i **navali** fermano gli antinave e i missili `ad_detectable`; **cruise** e **balistici** sono bersagli di entrambi; le armi della tabella di test (`test:*`, `intercept_domains = None`) restano **fuori dal filtro** (BI-8 (a)). **Effetto sulla fotografia da 1219 esecuzioni** (sonda e confronto dell'esecutore coincidono): **7 cambiate, 1212 identiche, 0 nuove, 0 mancanti**, tutte `S19AD`: le 6 `tor_rear` (`S19-0..5`: il Tor non ferma più nessun Maverick, 6 intercettazioni per seme → 0, e spara agli A-10C; più colpi Red-Line, meno Maverick lanciati, più A-10C abbattuti; in `S19-1` e `S19-3` l'esito della forza Blue-CAS (gli A-10C) passa da `held` a `destroyed`: letto in `force_outcomes` sui due file della fotografia, `1b1d8251^` e `1b1d8251`) e `S19-4/tor_forward_ifv_only` (i 2 Maverick di `cas1` che il Tor fermava arrivano al danno). S2, S6, S11, S16 usano armi `test:*` (nessun vincolo); S35 non cambia (ogni variante fissa da sé l'interruttore). **Fotografia nuova installata dall'utente** (`1b1d8251`, stesse chiavi, cambiano solo quelle 7 esecuzioni). Suite `Ran 4991`, `OK (skipped=7)`: numero **dichiarato** da `Rapporti/Rapporto_BI_Accensione_des-developer.md` e dal messaggio del merge, **non rieseguito** per questo aggiornamento. **Interruttori del risolutore oggi: D-5, PB e BI `True`, VA `False`** (capitolo 6 §6.21). **Spostamento dei `:riga`:** in `Logic/Engagement_Resolver.py` tutto ciò che sta **dopo `:630` si sposta di +2** (il commento dell'interruttore passa da 3 a 5 righe); `Logic/Fire_Control.py` non cambia. Dove questo capitolo cita una riga del risolutore oltre `:630` per un dato che l'aggiornamento tocca (§4.4, §4.5, §4.24 sottosezioni BI e S19AD), il numero è stato **ricontrollato a `b7a76cb2`**; **gli altri `:riga` restano quelli indicati nelle note precedenti** (applicare il +2). Il testo storico (prima del 2026-12-01: «spento di default», «nessun codice di produzione la accende», la sonda B-1 del 2026-11-08) **resta** e dove serve è annotato come superato.
+> **Aggiornamento 2026-12-03 (regola BI SENZA INTERRUTTORE; codice `a9b0d30a`, merge `93d0967b`, fotografia nuova da 1203 `402da00b`).** L'interruttore `BI_AD_TARGET_RULE` è **eliminato** (`Proposta_BI_Pulizia_Interruttore.md`, decisioni dell'utente Q-BP-1 = A, Q-BP-2 = (a), Q-BP-3 = (a)): la regola BI si applica **sempre**. Nel risolutore spariscono la costante e il campo `self.ad_target_rule` di `_EngagementRun` (`__init__` tiene solo `self.ad_domain_cache`, `Engagement_Resolver.py:2054-2055`); `_admissible` (`:3709-3715`) risponde «ammesso» solo se la `ShotSpec` non dichiara i domini (`intercept_domains is None`), altrimenti se il dominio dell'intercettore è fra quelli dichiarati; il conteggio dei colpi intercettabili di una salva (`:3903-3906`) esclude i colpi con domini dichiarati e vuoti. Con l'interruttore acceso, che era il default, entrambe le espressioni davano già lo stesso valore: **nessuna estrazione cambiata, nessuna esecuzione cambiata**. Nei test: tolte le 4 varianti `_off` di S35-ADTGT (ora 4 varianti `_on` × 4 semi = 16 esecuzioni; i nomi `_on` restano quelli della fotografia), tolte `TestS19AdTargetRule` e `run_variant_with_results` di S19AD; **nuova** `TestS35L1UnseenLauncher` (`Test/Test_Session_Scenarios_S35.py:290`, **fuori dalla fotografia**): il caso L1 «lanciatore dentro la zona ma non rilevato: i suoi colpi si intercettano» con armi che la BI ammette (§4.24, «Regola BI»). Suite `Ran 4981`, `OK (skipped=7)`; confronto 1203 identiche + 16 `MISSING` (le `_off`); fotografia nuova da 1203 installata dall'utente (`402da00b`): numeri **dichiarati** dal messaggio di `a9b0d30a` e dai commit della sessione principale, **non rieseguiti** qui. Il risolutore passa da 4664 a **4653 righe**: i `:riga` dopo `:624` scorrono di −8, dopo `__init__` (`:2054`) di −10; in questo capitolo sono **ricalcolati a `a9b0d30a` solo** quelli che questo aggiornamento scrive. **Interruttori del risolutore oggi: D-5 e PB `True`, VA `False`** (capitolo 6 §6.21). La nota del 2026-12-01 qui sotto è storia: lo stato «spento» non esiste più se non nella storia git.
+>
+> **Aggiornamento 2026-12-01 (regola BI ACCESA di default; codice `b7a76cb2`, fotografia nuova `1b1d8251`).** `Engagement_Resolver.BI_AD_TARGET_RULE` era **`True`** (`:632`; era `False` a `:630`): accensione `b03e611e`, merge `b7a76cb2` (`Proposta_BI_Accensione.md`, opzione A di Q-BA-1), per decisione dell'utente del 2026-12-01 dopo la lettura di `Rapporti/BI_Esecuzioni_Cambiate.md`. **L'interruttore esiste ancora** (la sua eliminazione sarà una Proposta separata): spento riproduce il comportamento di prima, cioè nessun filtro. Nel motore cambia **una sola riga eseguibile** (il default) più commenti e docstring; **nessuna estrazione RNG in più né in ordine diverso**. **La regola, per intero:** una difesa aerea ferma solo i colpi che il **suo dominio** (terrestre o navale) può considerare bersagli. **Maverick** (classe `tactical`, `ad_detectable` fisso `False`, decisione BI-6), **ARM**, **ATGM** e **bombe guidate** non sono bersagli delle difese **terrestri**; i **navali** fermano gli antinave e i missili `ad_detectable`; **cruise** e **balistici** sono bersagli di entrambi; le armi della tabella di test (`test:*`, `intercept_domains = None`) restano **fuori dal filtro** (BI-8 (a)). **Effetto sulla fotografia da 1219 esecuzioni** (sonda e confronto dell'esecutore coincidono): **7 cambiate, 1212 identiche, 0 nuove, 0 mancanti**, tutte `S19AD`: le 6 `tor_rear` (`S19-0..5`: il Tor non ferma più nessun Maverick, 6 intercettazioni per seme → 0, e spara agli A-10C; più colpi Red-Line, meno Maverick lanciati, più A-10C abbattuti; in `S19-1` e `S19-3` l'esito della forza Blue-CAS (gli A-10C) passa da `held` a `destroyed`: letto in `force_outcomes` sui due file della fotografia, `1b1d8251^` e `1b1d8251`) e `S19-4/tor_forward_ifv_only` (i 2 Maverick di `cas1` che il Tor fermava arrivano al danno). S2, S6, S11, S16 usano armi `test:*` (nessun vincolo); S35 non cambia (ogni variante fissa da sé l'interruttore). **Fotografia nuova installata dall'utente** (`1b1d8251`, stesse chiavi, cambiano solo quelle 7 esecuzioni). Suite `Ran 4991`, `OK (skipped=7)`: numero **dichiarato** da `Rapporti/Rapporto_BI_Accensione_des-developer.md` e dal messaggio del merge, **non rieseguito** per questo aggiornamento. **Interruttori del risolutore oggi: D-5, PB e BI `True`, VA `False`** (capitolo 6 §6.21). **Spostamento dei `:riga`:** in `Logic/Engagement_Resolver.py` tutto ciò che sta **dopo `:630` si sposta di +2** (il commento dell'interruttore passa da 3 a 5 righe); `Logic/Fire_Control.py` non cambia. Dove questo capitolo cita una riga del risolutore oltre `:630` per un dato che l'aggiornamento tocca (§4.4, §4.5, §4.24 sottosezioni BI e S19AD), il numero è stato **ricontrollato a `b7a76cb2`**; **gli altri `:riga` restano quelli indicati nelle note precedenti** (applicare il +2). Il testo storico (prima del 2026-12-01: «spento di default», «nessun codice di produzione la accende», la sonda B-1 del 2026-11-08) **resta** e dove serve è annotato come superato.
 
 > **Stato del capitolo dopo l'aggiornamento 2026-11-13.** Il capitolo descrive il codice a `a389cadb` (ultimo commit che tocca un sorgente
 > sotto `Code/`; `3b5edf49` tocca solo la fotografia). Le sezioni **nuove o riscritte** — **§4.35 (FP), §4.36 (D-5), §4.37 (VA)**, §4.2, §4.11, §4.12,
@@ -21,14 +23,14 @@ solo attraverso l'RNG di sessione passato dal chiamante (`Logic/Engagement_Resol
 > **Aggiornamento 2026-11-18 (DW-9 rivista e accensione di `D5_DWELL_TIME`; codice `a99bb3d4`).** Dopo `a389cadb` il codice di questo capitolo cambia in tre modi: (1) i **dati**: `dwell_time_s` e `search_model` entrano nel dizionario del sensore di altri **43 record** (SAM/AAA, TVD e vista, EWR rimasti, navi, AWACS) e 10 EWR sono riallineati, per un totale di **53 modelli con valore** (§4.36); (2) l'interruttore **`D5_DWELL_TIME` è ora `True`** (`Engagement_Resolver.py:596`, commit `ef8f657e`): la D-5 non è più «spenta di default» e la frase «nessun codice di produzione la accende» **non vale più**; (3) solo testo: docstring e commenti. **Nessun'altra regola del risolutore cambia.** Sono **riscritte e verificate sul codice a `a99bb3d4`** la tabella qui sotto, le righe che citano il default della D-5 (§4.2, §4.35, §4.36) e **§4.36 per intero**. **Spostamento dei `:riga`** rispetto a `a389cadb` (confronto `git diff a389cadb a99bb3d4` dei tre file): in `Logic/Engagement_Resolver.py` **+5 righe per tutto ciò che sta dopo `:595`** (sopra, +1..+4 sparse nei docstring di modulo), in `Logic/Session_Simulator.py` **+1 dopo circa `:421`**; `Logic/Air_Route_Manager.py` e `Asset/Mobile.py` (salvo il docstring di `detection_dwell_time`, `:1692`) non spostano nulla di rilevante. **I `:riga` del resto del capitolo sono ancora quelli di `a389cadb`** (non ricalcolati: applicare il +5 al risolutore e il +1 al simulatore, oppure cercare per nome o nella tabella dei simboli dell'atlante).
 
 **Aggiornamento 2026-11-13 (D-5, BI, VA, FP: le quattro funzioni già nel codice e finora non descritte).** Il risolutore ha acquisito, in quest'ordine, quattro funzioni.
-Tre sono **regole di modello** con un **interruttore proprio** letto da `Engagement_Resolver` (D-5, BI, VA; **a `a389cadb` BI e VA erano spente** di default e nessun codice di produzione le accendeva; **dal 2026-12-01 la BI è accesa di default (v. la nota in testa) e solo la VA resta spenta**; **la D-5 è accesa di default dal 2026-11-18**, v. la nota di aggiornamento sopra);
+Tre sono **regole di modello** con un **interruttore proprio** letto da `Engagement_Resolver` (D-5, BI, VA; **a `a389cadb` BI e VA erano spente** di default e nessun codice di produzione le accendeva; **dal 2026-12-01 la BI è accesa di default e dal 2026-12-03 è senza interruttore (v. le note in testa): solo la VA resta spenta**; **la D-5 è accesa di default dal 2026-11-18**, v. la nota di aggiornamento sopra);
 la quarta, la **FP**, è una regola **senza interruttore** (l'interruttore temporaneo `FP_PER_PASS_DETECTION`, acceso il 2026-11-12, è stato **eliminato il 2026-11-13** insieme ai rami
 `pass_rng is None`, `Proposta_FP_Pulizia_Interruttore.md`: la costante non esiste più nel codice). In nessuno dei casi cambia il numero o l'ordine delle estrazioni dello stream `rng` dell'ingaggio.
 
 | Funzione | Cosa cambia | Interruttore (riga a `a389cadb`; **a `fd2af921` fra parentesi quadre**) | Commit | Sezione |
 |---|---|---|---|---|
 | **D-5** permanenza nel volume | Pd moltiplicata per `min(1, permanenza / dwell_time_s)` per i sensori che dichiarano un periodo di rivisita (dalla DW-9: 53 modelli, v. §4.36) | `D5_DWELL_TIME = True` (`:596` a `a99bb3d4` [**`:619`**], **acceso di default dal 2026-11-18**; era `False` a `:591`) | `8943b292` (blocco A), DW-9 `dd93b8c7`-`c075aeef`, accensione `ef8f657e` | §4.36 |
-| **BI** bersagli intercettabili | un intercettore ferma un colpo solo se il suo dominio (`land`/`naval`) è fra gli `intercept_domains` della `ShotSpec` | `BI_AD_TARGET_RULE = False` (`:597` [**`:625`**]); **`True` dal 2026-12-01, `:632`** (accensione `b03e611e`, merge `b7a76cb2`) | `61df9437`, `0f275d55`, `8ac1b0f7` | §4.24 |
+| **BI** bersagli intercettabili | un intercettore ferma un colpo solo se il suo dominio (`land`/`naval`) è fra gli `intercept_domains` della `ShotSpec` | **nessuno dal 2026-12-03** (regola sempre attiva); fu `BI_AD_TARGET_RULE = False` (`:597` [**`:625`**]), `True` dal 2026-12-01 (`:632`, accensione `b03e611e`, merge `b7a76cb2`), eliminato con `a9b0d30a` (merge `93d0967b`) | `61df9437`, `0f275d55`, `8ac1b0f7` | §4.24 |
 | **VA** quota nel volume d'ingaggio | volume d'ingaggio = sfera ∩ fascia di quota, valutato nel tempo; quote all'istante della decisione; rinvio della decisione | `VA_ENGAGEMENT_ALTITUDE_BAND = False` (`:608` [**`:636`**]) | `585dbc65` (blocco 1), `5d87f03d` (blocco 2) | §4.37 |
 | **PB** Pd al bordo della portata (**dal 2026-11-19; acceso il 2026-11-20**) | la Pd sul bordo della portata è `0.2` (stima senza fonte) invece di `0.5`; la metrica del pianificatore segue | `PD_EDGE_RECALIBRATION = True` (non esisteva a `a389cadb` [**`:567`**], **acceso dal 2026-11-20**; nata `False`) | `598af98e` (blocco 1), `fd2af921` (blocco 3, accensione) | §4.2 |
 | **FP** rilevamento per passaggio | un'occasione di rilevamento per ogni passaggio nel volume **proprio** dell'osservatore, non una per finestra | **nessuno** (regola sempre attiva) | `c1f39787`, `fb1dc1f7`, `770cdb2b`, `a22b3930`; interruttore acceso `28df28b8`, eliminato `2c89ca88` | §4.35 |
@@ -130,8 +132,9 @@ indipendente dei riferimenti già scorretti prima dell'allineamento: ne è emers
 vecchia `_capacity`, §4.5) il testo lo dice.
 
 **Aggiornamento BI (2026-11-07/08: bersagli intercettabili dalle difese aeree).** Il risolutore acquisisce un
-**filtro di ammissibilità** nell'allocazione delle intercettazioni, dietro un interruttore (`BI_AD_TARGET_RULE`), **spento
-di default fino al 2026-12-01 e acceso di default da allora** (nota in testa al capitolo): a interruttore spento gli esiti
+**filtro di ammissibilità** nell'allocazione delle intercettazioni. **Stato attuale: regola sempre attiva, senza
+interruttore** (dal 2026-12-03, nota in testa al capitolo). *Storia:* nacque dietro un interruttore (`BI_AD_TARGET_RULE`), **spento
+di default fino al 2026-12-01 e acceso di default dal 2026-12-01 al 2026-12-03**, poi eliminato: a interruttore spento gli esiti
 sono quelli di prima (stesse estrazioni, stessi eventi: le 1009 esecuzioni della fotografia di allora restano identiche; il
 filtro viene chiamato ma risponde sempre «ammesso»), e anche acceso il filtro **non estrae nulla**. *(«1009 esecuzioni identiche» è il conteggio del
 periodo 2026-11-08 / 2026-12-01, a interruttore spento; con la BI accesa cambiano 7 esecuzioni su 1219.)*
@@ -143,7 +146,8 @@ I riferimenti di riga della sottosezione BI di §4.24 e delle righe `intercept_d
 |---|---|---|
 | Dati dei 52 `MISSILES_ASM` (44 aerei, 8 navali): `munition_class`, `ad_detectable`, `diameter_mm`, `mass_kg` (stime [S], non tarate) | `61df9437` (blocco 1, merge `a74d7505`) | §4.24, capitolo 9 |
 | Fire control e risolutore: `munition_class`, `intercept_domains_for`, `ShotSpec.intercept_domains`, `_admissible`, interruttore `BI_AD_TARGET_RULE` | `0f275d55` (blocco 2, merge `4803424b`) | §4.4, §4.5, §4.24 |
-| Scenario S35-ADTGT (8 varianti x 4 semi, 15 test) | `8ac1b0f7` (blocco 3, merge `fa6bc1d8`) | §4.24, `F4_Differenze_Scenari.md` |
+| Scenario S35-ADTGT (8 varianti x 4 semi, 15 test; dal 2026-12-03 4 varianti `_on` x 4 semi, 10 test) | `8ac1b0f7` (blocco 3, merge `fa6bc1d8`) | §4.24, `F4_Differenze_Scenari.md` |
+| Pulizia: interruttore e campo `ad_target_rule` eliminati, varianti `_off` di S35 e `TestS19AdTargetRule` tolte, `TestS35L1UnseenLauncher` nuova (2 test, fuori dalla fotografia) | `a9b0d30a` (merge `93d0967b`), fotografia `402da00b` | §4.24, capitolo 6 §6.21 |
 
 ## 4.1 La catena, per ogni ingaggio
 
@@ -252,7 +256,7 @@ data non cambia comportamento. `ShotSpec` (`:673-763`, riverificata il 2026-11-1
 | `cycle_time` | Intervallo fra due salve del tiratore; `None` = `refire_interval` del profilo di reazione. |
 | `max_range` | Portata massima dell'arma [m] (distanza 3D tiratore-bersaglio); `None` = nessun vincolo di portata (comportamento precedente al 2026-09-24, v. §4.17). |
 | `stock_per_round` | Unità di scorta consumate da UN colpo della salva (decisione A3, 2026-09-26, v. §4.19): 1 per missili/bombe/proietti singoli, i colpi di una raffica per le armi a tiro rapido (il cui "colpo" è una raffica, v. §4.16). |
-| `intercept_domains` | Dalla BI (2026-11-08): i domini di difesa aerea (`'land'` \| `'naval'`) che possono considerare il colpo un **bersaglio** (regola BI, §4.24). `frozenset` (anche **vuoto** = nessun dominio) oppure `None` = non dichiarato, nessun vincolo. Campo con default `None` (`:713`; dopo la VA non è più l'ultimo): ogni `ShotSpec` costruita prima (la tabella `SHOTS` di `Scenario_Fixtures`, `:802-817`, con le armi `test:*`, non lo valorizza) resta valida e non cambia comportamento. `__post_init__` solleva `ValueError` se non è `None` o un `frozenset` incluso in `AD_DOMAINS` (`:611`, `:749-752`): un `set` semplice è rifiutato. Lo valorizza la fire control (`intercept_domains_for`, §4.16), come `interceptable`; il risolutore lo legge **solo** con l'interruttore `BI_AD_TARGET_RULE` acceso (dal 2026-12-01 lo è di default). |
+| `intercept_domains` | Dalla BI (2026-11-08): i domini di difesa aerea (`'land'` \| `'naval'`) che possono considerare il colpo un **bersaglio** (regola BI, §4.24). `frozenset` (anche **vuoto** = nessun dominio) oppure `None` = non dichiarato, nessun vincolo. Campo con default `None` (`:713`; dopo la VA non è più l'ultimo): ogni `ShotSpec` costruita prima (la tabella `SHOTS` di `Scenario_Fixtures`, `:802-817`, con le armi `test:*`, non lo valorizza) resta valida e non cambia comportamento. `__post_init__` solleva `ValueError` se non è `None` o un `frozenset` incluso in `AD_DOMAINS` (`:611`, `:749-752`): un `set` semplice è rifiutato. Lo valorizza la fire control (`intercept_domains_for`, §4.16), come `interceptable`; il risolutore lo legge sempre (`_admissible` e conteggio dei colpi intercettabili: regola BI senza interruttore dal 2026-12-03; fino ad allora lo leggeva solo con `BI_AD_TARGET_RULE` acceso, default dal 2026-12-01). |
 | `min_altitude`, `max_altitude` | Dalla VA (2026-11-10): fascia di quota del bersaglio **relativa al tiratore** [m] (armi di superficie: il registro dichiara `min_altitude`/`max_altitude` «m AGL», cioè sopra il sito, senza terreno). `None` = nessun limite da quel lato. Default `None` (`:714-715`); `ValueError` se non sono numeri (bool escluso) o se `min_altitude > max_altitude` (`:754-763`). Il risolutore li legge **solo** con `VA_ENGAGEMENT_ALTITUDE_BAND` acceso (§4.37). |
 | `max_target_z` | Dalla VA: quota **assoluta** massima del bersaglio [m] (armi d'aereo: `max_height` del registro, in km, convertito in metri; nessuna quota minima nel registro). Default `None` (`:716`). Letto dal risolutore solo con `VA_ENGAGEMENT_ALTITUDE_BAND` acceso (§4.37). |
 
@@ -333,12 +337,13 @@ prima, poi per id, v. §4.24); ogni intercettore può fermare i colpi di una sal
 4. ha una traccia del colpo e il tempo di reagire prima dell'impatto (`_in_time`, `:3871-3896`,
    regola R-INT, §4.26).
 
-**Dalla BI (2026-11-08) c'è una condizione in più, valutata subito dopo (2) e prima di (3)**, ma **solo con
-`BI_AD_TARGET_RULE` acceso** (**acceso di default dal 2026-12-01**; era spento di default fino ad allora; **a interruttore spento la lista sopra è esattamente quella di prima**): il dominio
+**Dalla BI (2026-11-08) c'è una condizione in più, valutata subito dopo (2) e prima di (3)**, **sempre attiva dal
+2026-12-03** (l'interruttore `BI_AD_TARGET_RULE`, spento di default fino al 2026-12-01 e acceso di default fino alla sua
+eliminazione, non esiste più; a interruttore spento la lista sopra era esattamente quella di prima): se la salva dichiara i domini, il dominio
 dell'intercettore (`'land'` | `'naval'`) deve essere fra gli `intercept_domains` della salva (`_admissible`,
-`Logic/Engagement_Resolver.py:3719-3725`, §4.24). Nella condizione del ciclo di allocazione l'ordine è
-`free <= 0 or not _admissible or not _may_intercept or not _in_time` (`:3976-3977`); con la regola accesa anche il
-conteggio di `SalvoResolution.interceptable_rounds` non include le salve a domini vuoti (`:3914-3918`), mentre
+`Logic/Engagement_Resolver.py:3709-3715` a `a9b0d30a`, §4.24; domini non dichiarati, `None`: nessun vincolo). Nella condizione del ciclo di allocazione l'ordine è
+`free <= 0 or not _admissible or not _may_intercept or not _in_time` (`:3965-3966` a `a9b0d30a`); anche il
+conteggio di `SalvoResolution.interceptable_rounds` non include le salve a domini vuoti (`:3903-3906` a `a9b0d30a`), mentre
 `capacity` resta la somma delle disponibilità di **tutti** gli intercettori del dominio, non filtrata per dominio.
 
 I colpi fermati sono quindi `Σ_salve (colpi − residuo)`, mai più di `min(interceptable_rounds,
@@ -854,7 +859,7 @@ sequenceDiagram
     Q->>Run: pop (t_resolve, RISOLUZIONE, force_id)
     Run->>Run: intercettori = domain_interceptors del dominio della forza colpita, e i canali gia' spesi nello stesso istante per altre forze del dominio si sottraggono
     Run->>Run: tetto capacity = somma delle disponibilita' (canali meno spesi, scorta) — §4.5
-    Run->>Run: per salva, per intercettore (ordine F): BI _admissible (filtro per dominio: attivo con BI_AD_TARGET_RULE, True di default dal 2026-12-01), L1 _may_intercept (bersaglio immediato dentro la zona dell'arma) e R-INT _in_time (§4.24, §4.26)
+    Run->>Run: per salva, per intercettore (ordine F): BI _admissible (filtro per dominio, sempre attivo dal 2026-12-03), L1 _may_intercept (bersaglio immediato dentro la zona dell'arma) e R-INT _in_time (§4.24, §4.26)
     Note over Run: colpi fermati per salva, nell'ordine (impatto, salva), con intercepted <= min(interceptable_rounds, capacity)
 
     loop per ogni colpo non intercettato
@@ -1758,10 +1763,10 @@ dall'utente (§7.1): (1) la difesa aerea dà la **massima priorità, di tempo e 
 all'aereo che ha lanciato un'arma aria-superficie, se è entro il suo raggio d'intercettazione; (2) sono
 bersagli legittimi **solo** le armi autonome lanciate a distanza considerevole dalla zona, e solo se il
 sistema che intercetta è in grado di colpirle. **La regola (2) è stata ristretta dalla BI** (2026-11-07/08, v. «Regola
-BI» sotto): quali colpi contano come «armi autonome» lo decide la classe della munizione. La restrizione vale **solo con
-l'interruttore `BI_AD_TARGET_RULE` acceso**, **che è il default dal 2026-12-01**; fino al 2026-12-01 (default `False`) e
-ancora oggi a interruttore spento il comportamento è quello descritto dalle regole di questa sezione senza alcun filtro di
-classe: **ogni** missile e ogni bomba guidata (`ShotSpec.interceptable`) è un bersaglio per ogni intercettore della
+BI» sotto): quali colpi contano come «armi autonome» lo decide la classe della munizione. La restrizione vale **sempre** dal 2026-12-03 (regola senza interruttore). *Storia:* fino al
+2026-12-01 (interruttore `BI_AD_TARGET_RULE`, default `False`; acceso di default dal 2026-12-01, eliminato il 2026-12-03)
+il comportamento era quello descritto dalle regole di questa sezione senza alcun filtro di
+classe: **ogni** missile e ogni bomba guidata (`ShotSpec.interceptable`) era un bersaglio per ogni intercettore della
 regola D, salvo L1 e R-INT.
 
 ### Regola D — capacità dichiarata, per arma (`Anti_Missile`)
@@ -1861,8 +1866,8 @@ restituisce `None` o vuoto o voci malformate, oppure manca una posizione, `_may_
 zona di armi che non intercettano.
 
 **Posizione nel ciclo di allocazione.** L'ordine non cambia: nella condizione di `_on_resolve`
-`free <= 0 or not _admissible or not _may_intercept or not _in_time` (`:3974-3975`) la regola L1 è dopo canali/scorta e
-BI e prima di R-INT; per una coppia già scartata prima, L1 non è nemmeno valutata (con BI acceso e colpo non ammesso
+`free <= 0 or not _admissible or not _may_intercept or not _in_time` (`:3974-3975` a `bbaa61c1`; `:3965-3966` a `a9b0d30a`) la regola L1 è dopo canali/scorta e
+BI e prima di R-INT; per una coppia già scartata prima, L1 non è nemmeno valutata (per un colpo che la BI non ammette
 la regola L1 non cambia nulla). Una coppia esclusa da L1 non consuma né canali né scorta: il colpo passa al
 successivo intercettore nell'ordine F.
 
@@ -1892,7 +1897,7 @@ arma adatta, vietato dalla fire control), i suoi colpi si intercettano. L'alloca
 **Due esempi dalle esecuzioni.** (a) *S19AD, seme `S19-4`, Tor avanzato.* L'A-10C `cas1` lancia due AGM-65D a ~9,7 e ~9,5
 km dal Tor, dentro i 12 km del 9M331 (la zona per arma coincide con il V_I: è l'unica arma antiaerea del Tor), a ~163 s,
 **prima** che il Tor lo rilevi (~184 s): la condizione (1) c'è, la (2) no; con la regola rivista il Tor intercetta 2 colpi
-(0 prima) **[a BI spenta; dal 2026-12-01, con la BI accesa di default, quei 2 Maverick non sono bersagli di una difesa terrestre e il Tor non li ferma: `S19AD/S19-4/tor_forward_ifv_only` cambia, v. «Regola BI»]**. (b) *S35, `naval_maverick_off`, fregata Rezky.* I Maverick partono a 7,1-14,7 km dalla nave; le 7 coppie escluse dalla
+(0 prima) **[a BI spenta; dal 2026-12-01, con la BI accesa di default, quei 2 Maverick non sono bersagli di una difesa terrestre e il Tor non li ferma: `S19AD/S19-4/tor_forward_ifv_only` cambia, v. «Regola BI»; dal 2026-12-03 lo stato a BI spenta non esiste più]**. (b) *S35, `naval_maverick_off` (variante a BI spenta, **tolta il 2026-12-03** con l'interruttore BI: l'esempio è storico), fregata Rezky.* I Maverick partono a 7,1-14,7 km dalla nave; le 7 coppie escluse dalla
 regola precedente avevano lanci a 7,1-11,1 km, dentro i 12 km del V_I della SA-N-4. La Rezky vede e ha a portata
 l'A-10C (la condizione (2) c'è), ma la zona è quella dell'AK-630, 4 km e fascia 0-3000 m: la condizione (1) manca e i
 colpi si intercettano. Nei due casi la direzione è una sola: **più intercettazioni, meno perdite del difensore**.
@@ -1909,9 +1914,12 @@ nuova da 1219 è installata** (`79e500e9`, su autorizzazione esplicita dell'uten
 `IDENTICAL` (1219 identiche), prima e dopo la pulizia dell'interruttore (`85c7b8cc`; suite 4991 test OK). **Limite**: nessuna delle 1219 esecuzioni fotografate esercita il
 ramo «bersaglio immediato dentro la zona = non si intercetta» (la fotografia coincide con «nessuna L1»): è
 provato solo da test unitari (`Test_Engagement_Resolver.TestL1ImmediateTarget`, con zone, rilevamento, portata,
-scorta, ROE, bordo, dato mancante e «nessuna estrazione»; vi sono migrati i casi di `TestLauncherInsideInterceptionZone`) e
-di scenario (**dal 2026-12-01** `TestS19AdTargetRule` con il seme `S19-4` **a BI spenta**, `Test_Session_Scenarios_S19_Air_Defence.py`, già in `TestS19AirDefenceAllocation` fino ad allora; test 13 di
-`TestS35AirDefenceTargets`, `Test_Session_Scenarios_S35.py`); v. capitolo 9 §9.1.
+scorta, ROE, bordo, dato mancante e «nessuna estrazione»; vi sono migrati i casi di `TestLauncherInsideInterceptionZone`).
+Il ramo opposto («lanciatore dentro la zona ma non ancora rilevato: i suoi colpi si intercettano») ha anche un test di
+scenario, **dal 2026-12-03** `TestS35L1UnseenLauncher` (`Test/Test_Session_Scenarios_S35.py:290`, 2 test, fuori dalla
+fotografia; v. «Regola BI» sotto), con armi che la BI ammette. *Storia:* fino al 2026-12-03 quel ramo era provato dal seme
+`S19-4` di S19AD a BI spenta (`TestS19AdTargetRule`, in `TestS19AirDefenceAllocation` fino al 2026-12-01) e dal test 13 di
+`TestS35AirDefenceTargets` (variante `naval_maverick_off`); entrambi sono stati tolti con l'interruttore BI. V. capitolo 9 §9.1.
 
 ### Regola L2 — priorità di bersaglio (`_schedule_next`, pool prioritario `:2930-2932`)
 
@@ -1946,7 +1954,7 @@ stesse difese invece di essere ripartiti (proposta §7.10).
 
 Documenti: `Analysis/Document/Proposta_Bersagli_Intercettabili_Difesa_Aerea.md` (regole R-BI, decisioni BI-1..BI-12 del
 2026-11-07 e P-1..P-7 del 2026-11-08) e, per i dati dei missili, `Proposta_Dati_Bersagli_Intercettabili.md` (decisioni
-D1-D6). Righe di codice riverificate il 2026-11-13 (a `a389cadb`; prima erano quelle del 2026-11-10, spostate dalla VA e dalla FP) e **quelle del risolutore ricontrollate il 2026-12-01 a `b7a76cb2`** (+2 oltre `:630`). **Dal 2026-12-01 la regola è accesa di default** (`Proposta_BI_Accensione.md`, nota in testa al capitolo); il testo che segue descrive la regola, che non cambia, e dove parla dello stato dell'interruttore lo dice.
+D1-D6). Righe di codice riverificate il 2026-11-13 (a `a389cadb`; prima erano quelle del 2026-11-10, spostate dalla VA e dalla FP), quelle del risolutore ricontrollate il 2026-12-01 a `b7a76cb2` e **di nuovo il 2026-12-03 a `a9b0d30a`** (quelle del filtro, del conteggio e dei test); `Logic/Fire_Control.py` non sposta righe con la pulizia (cambia una riga di commento). **Stato attuale: la regola è sempre attiva, senza interruttore** (dal 2026-12-03, `Proposta_BI_Pulizia_Interruttore.md`, nota in testa al capitolo). *Storia:* nata dietro l'interruttore `BI_AD_TARGET_RULE` (2026-11-08, spento di default), accesa di default il 2026-12-01 (`Proposta_BI_Accensione.md`: 7 esecuzioni cambiate, tutte S19AD), interruttore eliminato il 2026-12-03 (nessuna esecuzione cambiata). Il testo che segue descrive la regola, che non è cambiata in nessuno dei tre passaggi.
 
 **La regola dell'utente (2026-11-07, riportata nella sostanza).** Una difesa antiaerea (SAM o AAA) può considerare un
 **missile** bersaglio solo se (1) appartiene alle categorie dei missili **balistici** e/o **cruise**, chiunque li lanci, e/o
@@ -1956,13 +1964,14 @@ aereo, di un cruise o di un balistico). Ne discende che: tutti i missili aria-su
 compatibili; **tutte le bombe e tutti i razzi** sono esclusi da difese terrestri e navali. Questo **restringe** la regola
 (2) del 2026-09-28 (sopra), che dichiarava legittimi «le armi autonome lanciate a distanza considerevole»: prima della BI
 era «arma autonoma» ogni missile e ogni bomba guidata (`kind == 'missile'` o bombe `Guided bombs`,
-`Logic/Fire_Control.py:841-846`). **Lo è solo con l'interruttore acceso**, e **dal 2026-12-01 lo è di default**:
-`BI_AD_TARGET_RULE = True` (`Logic/Engagement_Resolver.py:632`; era `False` fino al 2026-12-01: allora nessun codice di
-produzione lo accendeva, solo i test con `patch.object`, e `S35` lo fa dentro la propria `run_variant`). Con
-`BI_AD_TARGET_RULE = False` (impostazione ancora possibile: l'interruttore esiste) il comportamento è quello precedente, senza
-filtro. Il valore è letto **una volta per run**, in `_EngagementRun.__init__` (`self.ad_target_rule`, `:2064`).
+`Logic/Fire_Control.py:841-846`). **Non lo è più** dal 2026-12-01, e dal 2026-12-03 senza alternativa: non c'è più
+alcuna costante né campo da impostare (`_EngagementRun.__init__` tiene solo la cache del dominio, `ad_domain_cache`,
+`Logic/Engagement_Resolver.py:2055`). *Storia:* fino al 2026-12-03 il filtro dipendeva da `BI_AD_TARGET_RULE` (`False` fino
+al 2026-12-01, poi `True`, a `:632` di `b7a76cb2`), letto una volta per run in `_EngagementRun.__init__` nel campo
+`self.ad_target_rule` (`:2064` di `b7a76cb2`); a interruttore spento il comportamento era quello precedente, senza filtro.
+Lo stato spento oggi si riproduce solo dalla storia git (codice fino a `1b1d8251`, nel checkout principale).
 
-**La regola in sintesi (stato del 2026-12-01).** Una difesa aerea ferma solo i colpi che il **suo dominio** (terrestre o
+**La regola in sintesi (stato attuale, invariato dal 2026-12-01).** Una difesa aerea ferma solo i colpi che il **suo dominio** (terrestre o
 navale) può considerare bersagli. **Maverick, ARM, ATGM e bombe guidate non sono bersagli delle difese terrestri**; i
 **navali** fermano gli **antinave** e i missili `ad_detectable`; **cruise** e **balistici** sono bersagli di **entrambi i
 domini**; AAM, SAM, bombe, razzi, cannoni e siluri non sono bersagli di nessuno; le armi della **tabella di test** (`test:*`,
@@ -2022,22 +2031,22 @@ flowchart TD
     N --> OUT
 ```
 
-4. **Filtro nel risolutore.** `_ad_domain(shadow)` (`Logic/Engagement_Resolver.py:3712`, decisione BI-5) classifica
+4. **Filtro nel risolutore** (righe a `a9b0d30a`). `_ad_domain(shadow)` (`Logic/Engagement_Resolver.py:3702-3707`, decisione BI-5) classifica
    l'**intercettore**: `'naval'` se è una nave (`validate_class(shadow.asset, 'Ship')`), altrimenti `'land'`; il valore è
-   memoizzato per id in `ad_domain_cache` (`:2065`). `_admissible(shadow, salvo)` (`:3719-3725`) è vero se l'interruttore è
-   spento o se `salvo.spec.intercept_domains is None`; altrimenti solo se il dominio dell'intercettore è fra quelli della
-   salva. È chiamata nel ciclo di allocazione di `_on_resolve` **dopo** il controllo di canali e scorta e **prima** di L1 e
-   R-INT (`:3976-3977`): per una coppia (salva, intercettore) esclusa L1 e R-INT non sono nemmeno valutate (nessun effetto
-   sugli esiti: né l'una né l'altra estrae). Nessuna estrazione, in entrambi gli stati dell'interruttore: cambia **chi** ferma
+   memoizzato per id in `ad_domain_cache` (`:2055`). `_admissible(shadow, salvo)` (`:3709-3715`) è vero se
+   `salvo.spec.intercept_domains is None`; altrimenti solo se il dominio dell'intercettore è fra quelli della
+   salva (fino al 2026-12-03 era vero anche a interruttore spento). È chiamata nel ciclo di allocazione di `_on_resolve` **dopo** il controllo di canali e scorta e **prima** di L1 e
+   R-INT (`:3965-3966`): per una coppia (salva, intercettore) esclusa L1 e R-INT non sono nemmeno valutate (nessun effetto
+   sugli esiti: né l'una né l'altra estrae). Nessuna estrazione: cambia **chi** ferma
    un colpo, e dove cambia cambia il numero di colpi che arrivano al danno (e quindi le estrazioni di danno successive, come
    per L1 e R-INT).
 
 **Che cosa non cambia.** La regola D (chi può intercettare), L1 e R-INT (meccanismo), la saturazione di Hughes, le scorte
 (un missile antiaereo non speso su un colpo escluso resta per le salve offensive), L2 e L3 (non leggono `interceptable`).
-Cambia il conteggio `SalvoResolution.interceptable_rounds`, che con la regola accesa non include le salve a domini vuoti
-(`:3914-3918`); `capacity` resta invece la somma delle disponibilità di tutti gli intercettori, non filtrata per dominio.
+Cambia il conteggio `SalvoResolution.interceptable_rounds`, che non include le salve a domini dichiarati e vuoti
+(`:3903-3906` a `a9b0d30a`); `capacity` resta invece la somma delle disponibilità di tutti gli intercettori, non filtrata per dominio.
 
-**Effetti tipici (interruttore acceso, cioè di default dal 2026-12-01).** Un Tor (terrestre) non ferma più i Maverick (`tactical`): era il caso di S19AD
+**Effetti tipici (la regola come è oggi, dal 2026-12-01).** Un Tor (terrestre) non ferma più i Maverick (`tactical`): era il caso di S19AD
 `tor_rear` (la sonda B-1 del blocco 2, 2026-11-08, aveva verificato che, accendendo l'interruttore, cambiano **esattamente** le sei esecuzioni
 `S19AD/S19-0..5/tor_rear`, senza alcuna intercettazione del Tor e con più eventi di danno; la sonda di accensione del 2026-12-01,
 fatta dopo la L1 rivista, ne ha trovata **una in più**, `S19AD/S19-4/tor_forward_ifv_only`: i 2 Maverick che il Tor fermava per la L1 rivista
@@ -2049,26 +2058,52 @@ BI-12 (a), scelta di progetto [S]): per le terrestri contano solo le classi `cru
 Kh-59 (che lo è perché `cruise`): limite dichiarato nel capitolo 9 e nel commento sopra le costanti `AD_*`
 (`Logic/Fire_Control.py:293-297`).
 
-**Verifica: lo scenario S35-ADTGT** (`Test/Test_Session_Scenarios_S35.py`, classe `TestS35AirDefenceTargets`, 16 test: 13
-asserzioni e 3 premesse non vacue; 8 varianti x 4 semi `S35-ADTGT-0..3` = 32 esecuzioni nuove nella fotografia; dettaglio in
-`F4_Differenze_Scenari.md`). Quattro geometrie, ciascuna con interruttore spento (`_off`) e acceso (`_on`) **fissato dalla variante stessa**
-(`run_variant`, `patch.object` attorno alla sessione: **S35 non cambia con l'accensione di default del 2026-12-01**, le 32
-esecuzioni sono identiche alla fotografia), fire control dei registri: `land_tactical` (4 A-10C con AGM-65D contro 3 BMP-2 e un Tor arretrato: acceso 0 intercettazioni del Tor e meno
-Maverick lanciati, per seme), `land_cruise` (2 Su-34 con Kh-59 contro un deposito difeso da un Buk: acceso = spento), `naval`
-(2 F/A-18C con AGM-84A contro la fregata `FF 1135M Rezky`: acceso = spento) e `naval_maverick` (2 A-10C con AGM-65D contro la
-stessa nave: acceso, nessuna intercettazione della nave; spento, la nave ferma Maverick). Due scelte di costruzione da
+**Verifica: lo scenario S35-ADTGT** (`Test/Test_Session_Scenarios_S35.py`, classe `TestS35AirDefenceTargets`, `:204`,
+**10 test**: 3 premesse non vacue, 6 asserzioni e il determinismo; **4 varianti `_on` x 4 semi `S35-ADTGT-0..3` = 16
+esecuzioni** nella fotografia; dettaglio in `F4_Differenze_Scenari.md`). Quattro geometrie, fire control dei registri, la regola
+BI sempre attiva (`VARIANT_SPEC`, `:59-64`): `land_tactical_on` (4 A-10C con AGM-65D contro 3 BMP-2 e un Tor arretrato: 0
+intercettazioni del Tor in ogni seme, nessun `InterceptionEvent`), `land_cruise_on` (2 Su-34 con Kh-59 contro un deposito
+difeso da un Buk: il Buk ferma i Kh-59 in ogni seme), `naval_on` (2 F/A-18C con AGM-84A contro la fregata `FF 1135M Rezky`:
+la nave ferma gli AGM-84A in ogni seme) e `naval_maverick_on` (2 A-10C con AGM-65D contro la stessa nave: nessuna
+intercettazione della nave, almeno un Maverick arriva al danno). *Storia:* fino al 2026-12-03 ogni geometria aveva anche una
+variante `_off` (interruttore spento, fissato dalla variante con `patch.object`): 8 varianti, 32 esecuzioni, 16 test (13
+asserzioni e 3 premesse); S35 non cambiò con l'accensione di default del 2026-12-01. Con l'eliminazione dell'interruttore
+le 4 varianti `_off` e i 6 test che le leggevano (2, 3, 5, 7, 10, 13 della numerazione di prima, commento a `:240-241`) sono
+stati tolti; i nomi `_on` sono rimasti per non cambiare le 16 chiavi della fotografia (il suffisso non distingue più nulla).
+Il commento di `setUpClass` (`:215`) parla ancora di «8 varianti di un seed»: è un residuo del codice di prima. Due scelte di costruzione da
 conoscere (decisioni P-1 e P-2 del 2026-11-08): la nave è la **Rezky** e non l'Arleigh Burke, perché con il V_I di 240 km del
 Burke la regola L1 **del 2026-09-28** (oggi eliminata) vietava ogni intercettazione di un lancio da aereo (con la Rezky, V_I di 12 km, i lanci a
 distanza maggiore restavano intercettabili); e il sensore `sea` di 20 km dell'A-10C
-(`DECLARED_SEA_RANGE_M`, `Test/Test_Session_Scenarios_S35.py:65`) è un **valore di test [S]**, non un dato del registro (che
+(`DECLARED_SEA_RANGE_M`, `Test/Test_Session_Scenarios_S35.py:78`) è un **valore di test [S]**, non un dato del registro (che
 non ha un sensore marittimo per l'A-10C). **S35 dipende ancora da L1** (v. capitolo 9 §9.1), ma con la regola **rivista**
 (accesa il 2026-11-25) per una ragione diversa: la zona della Rezky è quella dell'**AK-630**, 4 km e fascia 0-3000 m (la sua
-unica arma `Anti_Missile`), non i 12 km della SA-N-4, e il Burke resterebbe escluso (zona dell'SM-2, 240 km) solo per i
+unica arma `Anti_Missile`), non i 12 km della SA-N-4: gli AGM-84A di `naval_on` partono fuori zona e la nave li ferma (test
+6); il Burke resterebbe escluso (zona dell'SM-2, 240 km) solo per i
 lanciatori che vede e può già colpire, mentre i colpi di un lanciatore non visto diventano intercettabili. La scelta della Rezky
-resta valida. Dipendono da L1 solo le 4 varianti `naval_maverick_off` (con BI acceso il filtro di classe viene **prima** di L1:
-la nave non considera i Maverick bersagli e la regola L1 non cambia nulla): con la regola rivista (l'unica, dal 2026-11-25) la nave
-intercetta più Maverick e sopravvive in tutti e 4 i semi (`test_naval_maverick_off_the_ship_intercepts_and_holds_in_every_seed`,
-il 13° test di `TestS35AirDefenceTargets`, `Test/Test_Session_Scenarios_S35.py:275`; migrato lì da `TestS35L1Revised`, eliminata).
+resta valida. Nei Maverick il filtro di classe viene **prima** di L1: la nave non li considera bersagli e la regola L1 non
+cambia nulla. *Storia:* fino al 2026-12-03 dalla L1 dipendevano le 4 varianti `naval_maverick_off` (a BI spenta la nave
+intercettava più Maverick e sopravviveva in tutti e 4 i semi: era il 13° test, `test_naval_maverick_off_the_ship_intercepts_and_holds_in_every_seed`,
+migrato da `TestS35L1Revised`), tolte con l'interruttore.
+
+**Verifica della L1 con armi ammesse dalla BI: `TestS35L1UnseenLauncher`** (dal 2026-12-03, `Test/Test_Session_Scenarios_S35.py:290`,
+**2 test, fuori dalla fotografia**: la classe non è in `UNITS`; stessi semi `S35-ADTGT-0..3`). Sostituisce come caso di
+scenario il seme `S19-4` di S19AD a BI spenta (sotto): il lanciatore spara da **dentro** la zona dell'arma intercettrice ma
+l'intercettore **non lo ha rilevato**, quindi non è un suo bersaglio immediato e i suoi colpi si intercettano. Due geometrie
+(`GEOMETRIES`, `:297-300`): `naval_area_blind` (i 2 F/A-18C di `naval` con AGM-84A contro una `Type 054A`, HHQ-16 con task
+`Anti_Missile`, zona L1 di 70 km, `AREA_ZONE_M` `:90`; lanci a circa 23-50 km dalla nave) e `land_layered_blind` (i 2 Su-34
+di `land_cruise` con Kh-59 contro il deposito difeso da un `S-300PS`, 5V55R con task `Anti_Missile`, zona L1 di 75 km,
+`LAYERED_ZONE_M` `:93`, posto 20 km davanti al deposito, `LAYERED_SAM_X = -20_000.0` `:92`; lanci a circa 63-70 km
+dall'S-300). Le distanze sono quelle del docstring del modulo (`:37-40`), non rimisurate qui. L'intercettore non rileva mai gli
+attaccanti: `detection_factor` vale **`BLIND_FACTOR = 0.0`** (`:97`, **valore di test [S]**, non un dato di jamming né di
+bassa osservabilità) sulle coppie intercettore → attaccante (`_blind`, `:100-103`); il colpo lo scopre comunque col proprio
+raggio aereo (R-INT, §4.26). Senza il fattore, dice il docstring (`:41-42`), la nave abbatte gli F/A-18C prima del lancio e
+l'S-300 spende i suoi 4 missili sui Su-34. I risultati del risolutore sono catturati senza alterarli (`run_with_results`,
+`:169`). Test: `test_premise_launches_from_inside_the_zone_by_unseen_launchers` (`:313`: per seme, lanci dell'arma ammessa,
+ognuno a distanza orizzontale minore della zona, nessun rilevamento dei lanciatori da parte dell'intercettore) e
+`test_the_interceptor_stops_rounds_of_launchers_it_had_not_seen` (`:332`: per seme, intercettazioni > 0, e ogni
+intercettazione dell'intercettore contiene una salva dell'arma ammessa di un attaccante). Il ramo opposto («lanciatore
+**rilevato** dentro la zona: colpi non intercettati») resta senza scenario con armi dei registri: lo provano i test unitari
+(`TestL1ImmediateTarget`).
 
 ### Verifica: lo scenario S19AD
 
@@ -2089,37 +2124,35 @@ della vecchia `TestLauncherInsideInterceptionZone`, eliminata con la regola del 
 `TestS19AirDefenceAllocation.test_premise_in_s19_4_the_launcher_fires_before_the_tor_sees_it` e
 `test_in_s19_4_the_tor_intercepts_the_launcher_it_had_not_seen` (`Test/Test_Session_Scenarios_S19_Air_Defence.py:259`,
 `:269`; costanti di classe `L1_SEED` e `L1_LAUNCHER`; qui erano `TestS19AdL1ImmediateTarget`, eliminata). *(Righe e classe di
-questi due test **superate dal 2026-12-01**: v. il paragrafo seguente.)*
+questi due test **superate**: spostati il 2026-12-01 in `TestS19AdTargetRule`, **tolti** il 2026-12-03 con l'interruttore BI;
+v. il paragrafo seguente.)*
 
-**S19AD con la BI accesa (dal 2026-12-01).** Con `BI_AD_TARGET_RULE` acceso di default **un Maverick non è un bersaglio di una
+**S19AD con la regola BI (accesa dal 2026-12-01, senza interruttore dal 2026-12-03).** **Un Maverick non è un bersaglio di una
 difesa terrestre** (classe `tactical`, `ad_detectable` `False`): in nessuno scenario di `TestS19AirDefenceAllocation` il Tor ferma
 un Maverick, e **gli «esiti qualitativi» sopra («Tor arretrato intercetta», «Tor avanzato ferma 2 colpi nel seme `S19-4`»)
-valgono ora solo a BI spenta**. A default acceso: **Tor arretrato** (`tor_rear`, lanci a 15-19 km, fuori dai 12 km) 0
+sono storia**: valevano a BI spenta, uno stato che dal 2026-12-03 non esiste più. Oggi: **Tor arretrato** (`tor_rear`, lanci a 15-19 km, fuori dai 12 km) 0
 intercettazioni in ogni seme, e il Tor spende i missili sugli A-10C (L2/L3: la sola risposta della difesa a un attacco
 aria-superficie), con più colpi Red-Line (da 2 a 6-8), meno Maverick lanciati (da 14 a 8) e più A-10C abbattuti; **Tor avanzato** (`tor_forward_ifv_only`) intercetta 0 anche nel seme `S19-4`
 (i 2 colpi di `cas1` che la L1 rivista lasciava intercettare arrivano al danno: `S19-4/tor_forward_ifv_only`, Red-Line distrutti
 da 1 a 2). **Strela-10**: invariato (non è un intercettore, regola D). Le esecuzioni cambiate sono le 7 di §4.24 («Regola BI»,
-effetto sulla fotografia). **I test.** `TestS19AirDefenceAllocation` (la classe fotografata, a BI di default) ha ora
-`test_rear_tor_does_not_intercept_mavericks` (`:238`: in ogni seme tutti i lanci oltre i 12 km, 0 intercettazioni del Tor,
-colpi del Tor > 0) e un `test_forward_tor_engages_launchers_and_intercepts_only_unseen_ones` (`:249`) la cui parte sulle
-intercettazioni del Tor avanzato è **vera a vuoto** a default acceso (dichiarato nel docstring). I casi in cui il Tor
-**intercetta** i Maverick sono in `TestS19AdTargetRule` (`:319`, **4 test**, **fuori dalla fotografia**: la classe non è in `UNITS`),
-con l'interruttore fissato da `patch.object`: sessione `S19-0` Tor arretrato a BI spenta
-(`test_switch_off_the_tor_intercepts_mavericks`, `:347`: intercettazioni > 0, lanci oltre i 12 km, ogni intercettazione del Tor con il
-`9M331-SAM`) e a BI accesa (`test_switch_on_the_tor_never_intercepts_mavericks`, `:360`); sessione `S19-4` Tor avanzato a BI spenta
-(`cls.forward_off`, prodotta da `run_variant_with_results`, `:109`) con la premessa
-`test_premise_in_s19_4_the_launcher_fires_before_the_tor_sees_it` (`:366`) e
-`test_in_s19_4_the_tor_intercepts_the_launcher_it_had_not_seen` (`:376`; costanti di classe `L1_SEED` e `L1_LAUNCHER`, `:332-333`),
-spostati lì dall'accensione. **Conseguenza per la copertura**: con la BI accesa ogni Maverick è escluso **prima** di L1 (§4.24), quindi
-nelle esecuzioni fotografate di S19AD la L1 rivista non è più valutata sui Maverick; la sua copertura di scenario con armi dei
-registri resta a BI spenta (i due test sopra; S35 `land_tactical_off` e `naval_maverick_off`) e nei test unitari
+effetto sulla fotografia). **I test** (righe a `a9b0d30a`). `TestS19AirDefenceAllocation` (`:130`, la classe fotografata) ha
+`test_rear_tor_does_not_intercept_mavericks` (`:213`: in ogni seme tutti i lanci oltre i 12 km, 0 intercettazioni del Tor,
+nessun `InterceptionEvent`, colpi del Tor > 0; l'asserzione sugli eventi è stata spostata qui il 2026-12-03 dal test a BI
+accesa della classe tolta) e un `test_forward_tor_engages_launchers_and_intercepts_only_unseen_ones` (`:225`) la cui parte sulle
+intercettazioni del Tor avanzato è **vera a vuoto** (dichiarato nel docstring, che rimanda a `TestS35L1UnseenLauncher`). Il
+file di test ha ora 10 test. *Storia:* dal 2026-12-01 al 2026-12-03 i casi in cui il Tor **intercetta** i Maverick (sessione
+`S19-0` Tor arretrato e seme `S19-4` Tor avanzato, a BI spenta con `patch.object`) erano in `TestS19AdTargetRule` (4 test,
+fuori dalla fotografia, con la funzione `run_variant_with_results`); classe e funzione sono state **tolte** con l'interruttore
+(`a9b0d30a`). **Conseguenza per la copertura**: ogni Maverick è escluso **prima** di L1 (§4.24), quindi
+nelle esecuzioni fotografate di S19AD la L1 rivista non è valutata sui Maverick; la sua copertura di scenario con armi dei
+registri è `TestS35L1UnseenLauncher` (sopra, ramo «lanciatore non rilevato»), oltre ai test unitari
 (`TestL1ImmediateTarget`), e S16 usa armi `test:*` (nessun vincolo BI).
 
 **Limite**: il legame C2 fra le unità non è modellato: una batteria integrata assegna più in
 fretta di unità indipendenti, qui ogni tiratore usa il proprio profilo di reazione (da riprendere
 con la Fase 0 della gerarchia C2).
 
-*Diagramma D24 — allocazione delle intercettazioni per salva: ordine F, filtro BI (`_admissible`, attivo con `BI_AD_TARGET_RULE` acceso, cioè di default dal 2026-12-01), regola L1 (la rivista, senza interruttore dal 2026-11-25) e regola R-INT (§4.5, §4.24); dalla F4b++ gli intercettori sono quelli del dominio della forza colpita (§4.29).*
+*Diagramma D24 — allocazione delle intercettazioni per salva: ordine F, filtro BI (`_admissible`, sempre attivo: senza interruttore dal 2026-12-03), regola L1 (la rivista, senza interruttore dal 2026-11-25) e regola R-INT (§4.5, §4.24); dalla F4b++ gli intercettori sono quelli del dominio della forza colpita (§4.29).*
 
 ```mermaid
 flowchart TD
@@ -2128,7 +2161,7 @@ flowchart TD
     I -->|si| L["per ogni intercettore del dominio<br/>della forza colpita, nell'ordine F"]
     L --> F{"canali (meno quelli spesi nello stesso istante<br/>per altre forze del dominio) e scorta liberi?"}
     F -->|no| L
-    F -->|si| B{"BI: dominio dell'intercettore<br/>fra gli intercept_domains di s?<br/>(interruttore acceso di default dal 2026-12-01,<br/>sempre si se spento o domini non dichiarati)"}
+    F -->|si| B{"BI: dominio dell'intercettore<br/>fra gli intercept_domains di s?<br/>(sempre attivo, senza interruttore;<br/>sempre si se domini non dichiarati)"}
     B -->|no| L
     B -->|si| G{"L1: lancio dentro la zona di una sua arma<br/>E lanciatore rilevato e a portata<br/>(bersaglio immediato)?"}
     G -->|"si: il lanciatore e un bersaglio,<br/>le sue salve non si intercettano"| L
@@ -2304,7 +2337,7 @@ Ora, con i tratti delle rotte, la regola ha un **significato legato al passaggio
 
 Un lancio che cade **fuori da ogni passaggio** dell'intercettore sul lanciatore è quindi «non visto», anche se l'intercettore aveva rilevato il lanciatore in un passaggio precedente (traccia persa all'uscita dal volume).
 **Ripiego senza tratti** (chiamate dirette a `resolve_engagement` senza `legs`: i passaggi non sono calcolati, `key not in own_passes_of`, `:3834-3835`): l'ultimo rilevamento in lista, la regola precedente. **Nessuna estrazione**:
-la funzione legge solo `Detection` già prodotte. Con `BI_AD_TARGET_RULE` acceso (di default dal 2026-12-01) R-INT conta solo per i colpi che il filtro BI ammette. Effetto misurato (sonda P-1, 2026-11-11, da `F4_Differenze_Scenari.md`): **0 decisioni R-INT cambiate su 407** nelle esecuzioni
+la funzione legge solo `Detection` già prodotte. Con la regola BI (accesa dal 2026-12-01, senza interruttore dal 2026-12-03) R-INT conta solo per i colpi che il filtro BI ammette. Effetto misurato (sonda P-1, 2026-11-11, da `F4_Differenze_Scenari.md`): **0 decisioni R-INT cambiate su 407** nelle esecuzioni
 della fotografia di allora; FP-5 (d) non è esercitata da nessuno scenario in sessione (nessuno ha un intercettore che rileva un lanciatore in rientro), ma da test unitari (`TestDetectionPerPass`, `Test/Test_Engagement_Resolver.py:4312`).
 
 *Diagramma D134 — la regola R-INT con il rilevamento per passaggio: `_detection_time_of` e `_in_time` (§4.26, livello L4, verificato a `a389cadb`).*

@@ -19,6 +19,16 @@
 > nuova da 1219 esecuzioni è **installata** (`79e500e9`) e il confronto con il codice dà `IDENTICAL` (suite `Ran 4991`, numeri del
 > rapporto della pulizia, non rieseguiti per questa guida). Il resto della guida descrive ancora lo stato del 2026-11-20.
 >
+> **Aggiornamento 2026-12-03 (solo §6.5, il riquadro di §6, §11.2, la riga «Salva e difese» di §12.3 e la tabella dei nomi; nessun'altra sezione riletta).** La
+> regola su quali munizioni una difesa aerea considera bersagli (BI) **non ha più interruttore** (`a9b0d30a`, merge `93d0967b`,
+> per decisione dell'utente): si applica sempre, come la scoperta per passaggio e la L1 rivista. Nessuna esecuzione è cambiata;
+> sono state tolte le varianti di prova a regola spenta (16 esecuzioni) e la fotografia nuova, da **1203** esecuzioni, è installata
+> (`402da00b`). Suite `Ran 4981`: numero del messaggio del commit, non rieseguito per questa guida. Il caso «lanciatore dentro la
+> zona ma non ancora rilevato: i suoi colpi si fermano» ha ora un test di scenario con armi che la regola ammette (un missile
+> antinave contro una fregata, un missile da crociera contro un SAM a lungo raggio), fuori dalla fotografia, in cui
+> l'intercettore non vede mai gli attaccanti per un valore di prova dichiarato. La regola sulla quota nel volume d'ingaggio resta
+> **spenta**. La nota seguente è storia.
+>
 > **Aggiornamento 2026-12-01 (solo §6.5, §11.2, i riepiloghi, il glossario e la tabella dei nomi; nessun'altra sezione riletta).** La
 > regola su **quali munizioni una difesa aerea considera bersagli** (BI) è **accesa di default** dal 2026-12-01 (`b03e611e`, merge
 > `b7a76cb2`), per decisione dell'utente dopo averne letto l'effetto: una difesa ferma solo i colpi che il suo dominio, terrestre o
@@ -1345,8 +1355,8 @@ di ripiego [V]:
 Poi scorre le salve, nell'ordine d'impatto, e per ognuna gli intercettori nell'ordine fissato (prima quelli a soli cannoni, poi
 gli altri; dentro un'unità prima i cannoni, poi i missili). Un intercettore ferma colpi di quella salva solo se [V]:
 
-1. il colpo è **intercettabile**: missili e bombe guidate sì, proiettili d'artiglieria e di carro no. **Dal 2026-12-01** vale in
-   più una regola sui **bersagli** [V]: una difesa aerea ferma solo i colpi che il suo dominio, terrestre o navale, può
+1. il colpo è **intercettabile**: missili e bombe guidate sì, proiettili d'artiglieria e di carro no. **Dal 2026-12-01** (senza
+   interruttore dal 2026-12-03: si applica sempre) vale in più una regola sui **bersagli** [V]: una difesa aerea ferma solo i colpi che il suo dominio, terrestre o navale, può
    considerare bersagli. Per le difese **terrestri** lo sono i missili da crociera e i balistici; **non** lo sono i Maverick e gli
    altri missili aria-superficie tattici, i missili antiradar, i missili anticarro e le bombe guidate. Le difese **navali**
    fermano in più i missili antinave e quelli tattici o antiradar che il registro dichiara abbastanza grandi da essere visti dai
@@ -1378,12 +1388,12 @@ soddisfatte, 4 missili sono fermati e **4 passano**, ciascuno risolto con un'est
 gli otto avesse sparato da dentro la zona di un'arma di A e A lo avesse già rilevato e potesse già colpirlo, A non potrebbe fermarne
 nessuno: ne fermerebbe uno soltanto B, e ne passerebbero 7 (se A non lo avesse ancora rilevato, li fermerebbe come gli altri).
 
-Due regole facoltative hanno un interruttore proprio nel codice [V]. Una limita quali munizioni una difesa considera bersagli
-secondo la classe e la taglia del colpo (condizione 1): era **spenta** fino al 2026-12-01 ed è **accesa di default dal 2026-12-01**,
-per decisione dell'utente dopo averne letto l'effetto (cambiarono 7 esecuzioni sulle 1219 fotografate, tutte dello scenario
-Tor contro A-10C; l'interruttore esiste ancora e la sua eventuale eliminazione sarà una decisione a parte). L'altra aggiunge la
-**fascia di quota** al volume d'ingaggio delle armi, valutata nel tempo: è **spenta** di default e nessun chiamante di produzione
-la accende.
+La regola che limita quali munizioni una difesa considera bersagli secondo la classe e la taglia del colpo (condizione 1) si
+applica **sempre**, senza interruttore [V]: era **spenta** fino al 2026-12-01, fu **accesa** quel giorno per decisione dell'utente
+dopo averne letto l'effetto (cambiarono 7 esecuzioni sulle 1219 fotografate di allora, tutte dello scenario Tor contro A-10C) e
+il suo interruttore è stato **eliminato** il 2026-12-03, senza cambiare nessuna esecuzione. Una sola regola facoltativa di questa
+parte ha ancora un interruttore proprio nel codice [V]: aggiunge la **fascia di quota** al volume d'ingaggio delle armi, valutata
+nel tempo; è **spenta** di default e nessun chiamante di produzione la accende.
 
 *Fig. 14 — Saturazione delle difese (numeri ILLUSTRATIVI, dall'esempio). Deriva da D24 (allocazione per salva) e D33
 (difesa per dominio e canali condivisi).*
@@ -1619,8 +1629,8 @@ flowchart TD
 > - Ripartizione del fuoco locale, non ottima [V]; finestra di raggruppamento delle salve a zero secondi [S].
 > - Ritirata solo della forza intera, nessun contagio [V]; nessuna penetrazione di corazza [V].
 > - Parte degli scenari usa una tabella d'armi di prova senza portate: lì i tiri non hanno vincolo di distanza [V].
-> - Due regole facoltative con interruttore proprio: quella sui colpi che una difesa considera bersagli è **accesa di default dal
->   2026-12-01**; quella sulla fascia di quota del volume d'ingaggio è **spenta** e senza chiamanti [V].
+> - La regola sui colpi che una difesa considera bersagli si applica **sempre** (accesa il 2026-12-01, senza interruttore dal
+>   2026-12-03); l'unica regola facoltativa di questa parte, la fascia di quota del volume d'ingaggio, è **spenta** e senza chiamanti [V].
 >
 > **Nel manuale.** Cap. 4 §4.1 (la catena), §4.3-§4.10 (reazione, arma, salva, danno, ritirata, più forze, carico congelato, stato
 > ombra; D5, D6), §4.16-§4.17 (arma dai registri e portata), §4.19-§4.20 (scorte, bombe), §4.21-§4.26 (soglia di rottura, D22;
@@ -2471,13 +2481,15 @@ un'alternativa pronta. Il principio ha **eccezioni dichiarate**, che il responsa
   stesso giorno, insieme alla regola del 2026-09-28, dopo che l'utente aveva installato la fotografia nuova (`79e500e9`): oggi nel
   codice c'è una sola regola L1, senza interruttore, e il confronto con la fotografia dà `IDENTICAL`. Nessuna esecuzione
   fotografata esercita il caso «lanciatore già colpibile dentro la zona»: lo provano solo i test [V];
-- due regole (una scoperta per ogni passaggio nel volume; la L1 rivista) sono state rese permanenti e il loro interruttore **eliminato**;
-- la regola su **quali armi le difese aeree possono considerare bersagli** (§6.5, condizione 1), costruita spenta il 2026-11-08, è
-  **accesa di default dal 2026-12-01** per decisione dell'utente, dopo averne letto l'effetto: cambiarono 7 esecuzioni sulle 1219
+- tre regole (una scoperta per ogni passaggio nel volume; la L1 rivista; i bersagli delle difese aeree, punto seguente) sono state
+  rese permanenti e il loro interruttore **eliminato**;
+- la regola su **quali armi le difese aeree possono considerare bersagli** (§6.5, condizione 1), costruita spenta il 2026-11-08, fu
+  **accesa di default il 2026-12-01** per decisione dell'utente, dopo averne letto l'effetto: cambiarono 7 esecuzioni sulle 1219
   fotografate, tutte dello scenario Tor contro A-10C (il Tor non ferma più i Maverick e spara agli aerei che li lanciano; in due casi
-  la forza attaccante passa da «tenuta» a «distrutta»). La fotografia nuova è installata (`1b1d8251`). Il suo interruttore **esiste
-  ancora**: se tenerlo come alternativa valida o eliminarlo non è deciso (sarà una proposta a parte). Spegnerla riporta il motore
-  a prima, senza filtro [V];
+  la forza attaccante passa da «tenuta» a «distrutta»), con la fotografia nuova `1b1d8251`. Il **2026-12-03** il suo interruttore è
+  stato **eliminato** (decisione dell'utente: lo stato spento era una soluzione superata, non un'alternativa valida): nessuna
+  esecuzione è cambiata, sono state tolte le 16 esecuzioni di prova a regola spenta e la fotografia nuova, da 1203 esecuzioni, è
+  installata (`402da00b`). Oggi non c'è modo di spegnerla; lo stato di prima si ritrova solo nella storia del codice [V];
 - una regola è costruita e provata ma **spenta di default** (la quota nel volume d'ingaggio): con quell'interruttore spento la
   regola **non** agisce nelle sessioni, e nessun codice di produzione la accende.
 
@@ -2595,7 +2607,7 @@ Un avvertimento sulle etichette: «stima» non vuol dire «inventata a caso» (h
 | **Contatti** | istanti d'incontro calcolati con la geometria, esatti rispetto al moto a tratti rettilinei [V] | nessuna manovra fuori rotta; nessun terreno né orizzonte radar [V]; guadagno della potatura per blocchi non misurato [NV] |
 | **Scoperta** | una legge unica, con una forma che dipende dalla distanza; un'estrazione per passaggio [V] | costante al bordo della portata stimata senza fonte [S]; valore in vigore 0,2 dal 2026-11-20 (prima 0,5), decisione dell'utente [S/D]; forma della legge [S]; fattori di notte e maltempo uguali per radar e ottico [S]; tempi di rivisita in parte stimati [S]; portate di alcuni radar e della vista deboli o contraddittorie [S] |
 | **Reazione e scelta dell'arma** | ritardo come evento futuro; prima arma con scorta in un ordine di preferenza [V] | totali «dal rilevamento al lancio» da fonti citate dal documento di analisi [NV]; scomposizione in quattro fasi [S]; esponente del costo 0,5 [S; l'utente ha confermato solo il principio del compromesso]; efficacia dell'arma non modulata dalla posizione nell'inviluppo [V] |
-| **Salva e difese** | saturazione: colpi contro capacità di intercettazione [V] | finestra di raggruppamento delle salve 0 s di default [S]; intercettazione certa per canale e scoperta dei colpi in arrivo con semplificazioni dichiarate favorevoli alla difesa [S]; regola su quali armi una difesa considera bersagli accesa di default dal 2026-12-01, classi dei missili e indicazione «abbastanza grande per essere visto» stimate [S]; la regola sulla quota nel volume d'ingaggio è costruita ma spenta [V] |
+| **Salva e difese** | saturazione: colpi contro capacità di intercettazione [V] | finestra di raggruppamento delle salve 0 s di default [S]; intercettazione certa per canale e scoperta dei colpi in arrivo con semplificazioni dichiarate favorevoli alla difesa [S]; regola su quali armi una difesa considera bersagli accesa dal 2026-12-01 e senza interruttore dal 2026-12-03, classi dei missili e indicazione «abbastanza grande per essere visto» stimate [S]; la regola sulla quota nel volume d'ingaggio è costruita ma spenta [V] |
 | **Danno** | un'estrazione per colpo, perdite per singola unità [V] | probabilità di colpo e di distruzione lette dai registri, di qualità variabile [V per la lettura, non per i valori] |
 | **Rottura e ritirata** | meccanismo per forza intera, soglia casuale per forza [V] | mediana della soglia 0,30 come ordine di grandezza («regola empirica» non citata); rapporto 0,20/0,30 fra soglia dello shock e soglia dell'erosione, dispersione della tempra e pesi senza fonte [S]; morale e stima del nemico **mai alimentati** da un chiamante: fattore di morale sempre neutro [V] |
 | **Fuoco su posizione** | evento separato, flusso casuale separato della stessa sorgente di sessione [V] | dispersione minima 50 m, raggio letale 0,25 m per mm di calibro, ripiego 25 m [S]; niente intercettazione né fuoco amico [V] |
@@ -3000,7 +3012,7 @@ Queste attività **non** sono fasi del piano della Missione: il cap. 9 §9.5 lo 
 | D-5 | nasce come la decisione numero 5 della serie D-1 … D-8 (nella sua «opzione 2»); nei titoli del manuale dal 2026-11 indica **la regola della permanenza nel volume** (riduzione della scoperta quando il bersaglio resta meno del tempo di rivisita) | §5.7 | cap. 4 §4.36; cap. 7 §7.8; cap. 8 §8.14; cap. 9 §9.1 «Permanenza nel volume» |
 | DW-1 … DW-9, DW9-1 … DW9-10 | le decisioni dell'utente sulla regola della permanenza; **DW-9** è l'estensione dei tempi di rivisita a 53 modelli di sensore (le DW9-n ne sono le sotto-decisioni) | §5.7 | cap. 4 §4.36; cap. 9 §9.1 |
 | FP, FP-1 … FP-10 | la regola **«una scoperta per ogni passaggio nella portata propria»**; FP-10 è l'unione dei passaggi separati da un'uscita più breve del tempo di rivisita; FP-3 (a) la fine del tiro all'uscita dal volume; FP-5 (d) il legame fra intercettazione e passaggio. Il manuale non scioglie la sigla | §5.6 | cap. 4 §4.35, §4.26; cap. 8 §8.14; cap. 9 §9.1 |
-| BI, BI-1 … BI-12, R-BI | la regola su **quali munizioni una difesa aerea considera bersagli** (per classe e taglia del colpo, secondo il suo dominio, terrestre o navale), **accesa di default dal 2026-12-01** (prima spenta; l'interruttore esiste ancora). Il manuale non scioglie la sigla | §6.5 | cap. 4 §4.24 «Regola BI» (D130); cap. 8 §8.14; cap. 9 §9.1 |
+| BI, BI-1 … BI-12, R-BI | la regola su **quali munizioni una difesa aerea considera bersagli** (per classe e taglia del colpo, secondo il suo dominio, terrestre o navale), **accesa dal 2026-12-01** (prima spenta) e **senza interruttore dal 2026-12-03** (si applica sempre). Il manuale non scioglie la sigla | §6.5 | cap. 4 §4.24 «Regola BI» (D130); cap. 8 §8.14; cap. 9 §9.1 |
 | VA, VA-1 … VA-8 | la regola facoltativa, **spenta**, che aggiunge la **fascia di quota** al volume d'ingaggio delle armi, valutata nel tempo. Il manuale non scioglie la sigla | §6.5 | cap. 4 §4.37 (D132); cap. 3 §3.2; cap. 8 §8.14; cap. 9 §9.1 |
 | PB, PB-1 … PB-6 | la **ricalibrazione della probabilità di scoperta al bordo della portata** («Pd al bordo»); valore ricalibrato 0,2 (decisione PB-2); PB-3: la misura del pianificatore di rotta segue la stessa legge; PB-6: i test di orchestrazione e uno scenario di sosta fissano l'interruttore spento. L'interruttore è acceso dal 2026-11-20 per decisione dell'utente (commit `fd2af921`). Il manuale usa la sigla senza scioglierla; il documento di proposta è separato | §5.4, §11.2, §12.4 | cap. 4 §4.2 e tabella delle regole del 2026-11-20 in testa al capitolo; cap. 6 §6.21; cap. 8 §8.7, §8.14 «S36»; cap. 9 §9.1 «Pd sul bordo della portata» |
 
