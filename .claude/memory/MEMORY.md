@@ -96,7 +96,7 @@ Indice compatto (2026-10-23). Descrizioni estese e sessioni precedenti al 2026-1
 ## Feedback (come lavorare qui)
 - [Costi reali oc-developer (2026-10-22)](project_opencode_costi_misurati.md) — F8a 1a sessione = 3,1 $, oc stats sottostima 2x; regole: steps 120, blocchi, verifica fuori dall'agente
 - [F8c: comandi dei 3 blocchi per oc-developer](project_f8c_comandi_blocchi.md) — testi esatti, branch, verifiche attese
-- [Subagenti su Opus 5.5 (Sonnet 5.5 e Fable 5.2 bloccati dai safeguards, 2026-12-03)](feedback_subagenti_opus_safeguards.md) — deroga alla tabella dei modelli; settings resta Sonnet
+- [Subagenti su Opus 5.5 (Sonnet 5.5 e Fable 5.2 bloccati dai safeguards, 2026-12-03)](feedback_subagenti_opus_safeguards.md) — deroga alla tabella dei modelli; settings resta Sonnet; contiene il TESTO /feedback da inviare (su richiesta, dopo prova ProArt)
 - [Modelli e sforzi](feedback_model_effort_delegation.md) — principale Sonnet high, des-planner Opus high; esecuzione: des-developer (Claude) o oc-developer (OpenCode), a scelta; proporre e attendere conferma
 - [Agenti paralleli + verifica pre-commit](feedback_parallel_agents_verification.md) — verificare sempre di persona
 - [Core indifferente al simulatore](feedback_core_simulator_agnostic.md) — VINCOLO: la campagna gira senza adapter DCS

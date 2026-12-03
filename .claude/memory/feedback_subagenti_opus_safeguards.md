@@ -18,3 +18,38 @@ req_011Chf1GcVpCaL4QJFAgV5kM, req_011Chf4geeohht4zr4DCPNLu. Scopo del progetto s
 **How to apply:** passare `model: "opus"` a ogni Agent di questo progetto; rivalutare con l'utente se Sonnet/Fable
 tornano utilizzabili (dopo una sua segnalazione via /feedback). Deroga alla tabella di
 [[feedback-model-effort-delegation]] (che indica Sonnet high per des-developer e des-manual-writer).
+
+## Testo per /feedback (NON ancora inviato; l'utente lo invia dopo una prova sul ProArt)
+Da riproporre all'utente solo su sua richiesta diretta. Se la prova sul ProArt da' nuovi request ID, aggiungerli.
+
+```
+Title: False positives from safeguards (general_harms) on Sonnet 5.5 and Fable 5.2 subagents – hobby flight-sim campaign project; Opus 5.5 unaffected
+
+What happened:
+On 2026-12-03, three Claude Code subagent runs were terminated at the start with
+"API Error: <model>'s safeguards flagged this message ... Details: [general_harms]":
+- Sonnet 5.5, agent "des-developer" (apply a code-cleanup plan to a Python test suite) – req_011Chec5BCK4LXUdL9mfXw1w
+- Sonnet 5.5, agent "des-manual-writer" (update Markdown documentation) – req_011Chf1GcVpCaL4QJFAgV5kM
+- Fable 5.2, agent "des-planner" (write a Markdown implementation plan) – req_011Chf4geeohht4zr4DCPNLu
+The exact same tasks, re-run with Opus 5.5 (effort high / medium), completed normally.
+No status-page incident was reported at the time.
+
+Project context:
+The repository is a dynamic campaign manager for PC flight simulators, first of all
+DCS World (Eagle Dynamics): hobby/gaming use. It is a deliberately simplified
+discrete-event model with declared estimates and no calibration on real data, clearly
+unsuitable for professional use. Aircraft, weapon and system names (e.g. AGM-84, Kh-59,
+S-300PS, Maverick) are those of the game's modules. The tasks were ordinary software
+work: editing Python unit tests and scenarios, writing plans and documentation.
+
+Why it matters:
+The block is model-dependent, not capability-dependent: Opus 5.5 works, while both
+the newer Fable 5.2 and Sonnet 5.5 refuse the same content. This forces us to pin
+all subagents to Opus and makes Sonnet (the project's default main model) unreliable
+for this codebase.
+
+Repro:
+In a Claude Code session on this repository, delegate to a subagent (Sonnet 5.5 or
+Fable 5.2) the execution, documentation or planning of a change to the simulation
+engine's air-defence interception rules (Markdown plan + Python tests).
+```
