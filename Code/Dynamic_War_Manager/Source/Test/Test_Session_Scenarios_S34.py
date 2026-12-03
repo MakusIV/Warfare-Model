@@ -7,7 +7,8 @@ QUALITATIVO o STRUTTURALE (relazioni fra varianti), mai un numero calibrato. Nel
 SFERA di portata 3D ∩ FASCIA di quota relativa al tiratore, valutata nel tempo, e la fire control sceglie
 l'arma con le quote dell'istante della decisione (VA-2 (d)); un bersaglio fuori fascia all'istante ma che vi
 entrera' piu' tardi non esaurisce il candidato: la decisione si rinvia (VA-2.1 (i)). Spento, il filtro di
-quota resta STATICO sulla posizione di partenza degli asset.
+quota resta STATICO sulla posizione di partenza degli asset. L'interruttore e' acceso di default dal 2026-12-03
+(Proposta_VA_Accensione.md); ogni variante lo fissa da se' (`run_variant`), quindi il default non cambia S34.
 
 ## S34-BAND (`TestS34AltitudeBand`)
 

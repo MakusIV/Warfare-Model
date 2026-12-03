@@ -150,7 +150,8 @@ LANCIO: la salva parte solo quando la distanza 3D tiratore-bersaglio e' <= max_r
 
 ## Quota nel volume d'ingaggio (VA, 2026-11-10)
 
-`Proposta_Allineamento_Volumi_DES_Pianificatore.md`, interruttore `VA_ENGAGEMENT_ALTITUDE_BAND` (SPENTO). Acceso:
+`Proposta_Allineamento_Volumi_DES_Pianificatore.md`, interruttore `VA_ENGAGEMENT_ALTITUDE_BAND` (ACCESO di default dal
+2026-12-03, prima spento: `Proposta_VA_Accensione.md`). Acceso:
 
 1. la fire control che dichiara la keyword `altitudes` (introspezione, come `target_grounded`)
    riceve le quote di tiratore e bersaglio ALL'ISTANTE della decisione, ricavate dai tratti
@@ -624,15 +625,17 @@ RECON_EFFICIENCY_FOG_RELIEF = 0.5
 D5_DWELL_TIME = True
 
 # Quota nel volume d'ingaggio (Proposta_Allineamento_Volumi_DES_Pianificatore.md, VA), interruttore dedicato:
-#   * `VA_ENGAGEMENT_ALTITUDE_BAND` (SPENTO). Acceso: (1) la fire control che dichiara la keyword `altitudes`
-#     (introspezione, come `target_grounded`) riceve le quote di tiratore e bersaglio ALL'ISTANTE della decisione,
-#     ricavate dai tratti, invece di leggere la posizione di partenza degli asset (VA-2 (d)); (2) il controllo di portata
-#     vale nel tempo su sfera (max_range) ∩ fascia della ShotSpec: `min_altitude`/`max_altitude` RELATIVE al tiratore,
-#     `max_target_z` ASSOLUTA (VA-1, VA-3 (b)); (3) un bersaglio aereo fuori fascia all'istante della decisione non
-#     esaurisce il candidato se un'arma adatta entrera' in sfera ∩ fascia piu' tardi nella finestra d'ingaggio: la
-#     decisione e' rinviata a quell'istante (VA-2.1 (i)). Spento: chiamate, chiavi e istanti di prima. Nessuna
-#     estrazione nuova ne' spostata in nessuno dei due stati.
-VA_ENGAGEMENT_ALTITUDE_BAND = False
+#   * `VA_ENGAGEMENT_ALTITUDE_BAND` (ACCESO dalla decisione dell'utente del 2026-12-03; prima spento). Acceso: (1) la
+#     fire control che dichiara la keyword `altitudes` (introspezione, come `target_grounded`) riceve le quote di
+#     tiratore e bersaglio ALL'ISTANTE della decisione, ricavate dai tratti, invece di leggere la posizione di partenza
+#     degli asset (VA-2 (d)); (2) il controllo di portata vale nel tempo su sfera (max_range) ∩ fascia della ShotSpec:
+#     `min_altitude`/`max_altitude` RELATIVE al tiratore, `max_target_z` ASSOLUTA (VA-1, VA-3 (b)); (3) un bersaglio
+#     aereo fuori fascia all'istante della decisione non esaurisce il candidato se un'arma adatta entrera' in sfera ∩
+#     fascia piu' tardi nella finestra d'ingaggio: la decisione e' rinviata a quell'istante (VA-2.1 (i)). Spento:
+#     chiamate, chiavi e istanti di prima. Nessuna estrazione nuova ne' spostata in nessuno dei due stati. Acceso di
+#     default dopo la sonda di accensione (1203 esecuzioni identiche alla fotografia: la regola agisce solo nelle
+#     varianti `_on` di S34-BAND, che la accendono da sole; v. Rapporti/VA_Esecuzioni_Cambiate.md).
+VA_ENGAGEMENT_ALTITUDE_BAND = True
 
 # Domini di difesa aerea ammessi in `ShotSpec.intercept_domains` ('land' = intercettore non navale, 'naval' = nave).
 AD_DOMAINS = frozenset({'land', 'naval'})
