@@ -8,7 +8,20 @@ metadata:
   modified: 2026-12-01T14:35:56.106Z
 ---
 
-## RIPRESA (osboxes 2026-12-01, sera) — BI ACCESA e MERGIATA (`b7a76cb2`), fotografia nuova DA INSTALLARE (solo l'utente)
+## RIPRESA (osboxes 2026-12-03) — PULIZIA BI FATTA e MERGIATA (`93d0967b`), fotografia nuova da 1203 DA INSTALLARE (solo l'utente)
+
+Decisioni: Q-BP-1 = A (interruttore eliminato), Q-BP-2 = (a) (varianti `_off` di S35 tolte, nomi `_on` invariati),
+Q-BP-3 = (a) `TestS35L1UnseenLauncher` fuori fotografia con `BLIND_FACTOR = 0.0`, Q-BP-4 = des-developer.
+Esecuzione: primo tentativo des-developer Sonnet 5.5 fermato da errore API (safeguards, nessuna modifica); rieseguito
+con des-developer Opus 5.5 high su richiesta dell'utente: commit `a9b0d30a` su `ai/des-bi-pulizia`, nessuno scostamento.
+Verificato da me: codice == diff Appendice A (numstat identici, 8 file); suite `Ran 4981` OK (skipped=7, 1333 s);
+confronto UNCHANGED 1203 + `--against` = esattamente 16 MISSING `_off` di S35 (seed 0-3), 0 NEW/DIFF/ERROR; cattura in
+`.ai-run/confronto_capture.json`. Merge `93d0967b` nel branch di lavoro, NON pushato. Diagrammi D24/D5/D85 in Obsidian: OK.
+PROSSIMO: (1) l'utente installa la fotografia da 1203 (`.ai-run/confronto_capture.json`); (2) §4.9 punti 3-4 della
+Proposta: documenti di stato (Stato_Progetto_DES, F4, Piano §5), LEGGIMI sonde storiche, manuale DES (des-manual-writer);
+(3) push su richiesta. Settings del progetto: l'utente vuole Sonnet in `.claude/settings.json` (non cambiarlo).
+
+## (superata) RIPRESA (osboxes 2026-12-01, sera) — BI ACCESA e MERGIATA (`b7a76cb2`), fotografia nuova DA INSTALLARE (solo l'utente)
 
 Utente: accendere (dopo la sonda), due passi come L1 (accensione ora, pulizia dopo). `Proposta_BI_Accensione.md`
 (des-planner Opus high, `3d365041`): Q-BA-1 = A (test L1/S19 col Maverick spostati in `TestS19AdTargetRule` a BI spenta
