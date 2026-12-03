@@ -2920,4 +2920,27 @@ Proposta: `Proposta_BI_Pulizia_Interruttore.md` (Q-BP-1 = A, Q-BP-2 = (a), Q-BP-
 - Fotografia nuova da 1203 installata dall'utente il 2026-12-03 (`402da00b`), confronto con la cattura di verifica `IDENTICAL` (1203).
 
 ### Stato
-BI ACCESA e SENZA INTERRUTTORE dal 2026-12-03. Resta aperta VA.
+BI ACCESA e SENZA INTERRUTTORE dal 2026-12-03. Resta aperta VA (accesa il 2026-12-03, v. sotto).
+
+## VA — quota nel volume d'ingaggio (blocchi 2026-11-10; accesa il 2026-12-03)
+
+Regola (`Proposta_Allineamento_Volumi_DES_Pianificatore.md`, decisioni dell'utente del 2026-11-07 VA-1..VA-8, VA-2.1, VA-8r): un'arma contraerea ingaggia solo se il bersaglio e' dentro sfera (`max_range`) ∩ fascia di quota della `ShotSpec` (`min_altitude`/`max_altitude` relative al tiratore, `max_target_z` assoluta per le armi d'aereo), con le quote dell'istante della decisione (non quelle di partenza); se il bersaglio entrera' nella fascia piu' tardi nella finestra, la decisione e' rinviata. Il pianificatore resta conservativo (sfera ∩ fascia ⊆ cilindro, VA-4 (a)). Questa sezione recupera anche i blocchi del 2026-11-10, mai riportati qui.
+
+### Blocchi a interruttore spento (2026-11-10)
+- **Blocco 1** (merge `6070fd33`, `oc-developer`): fascia nel tempo, quota all'istante di tiro, tetto delle armi d'aereo, interruttore `Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND` (default `False`). Fotografia di allora: **0 esecuzioni cambiate** (1009 identiche; le 52 righe di differenza del confronto c'erano gia' prima del blocco: esecuzioni nuove della BI, blocco 3). Suite `Ran 4867`.
+- **Blocco 2** (merge `2e4203fe`, `oc-developer`): scenario **S34-BAND**, **32 esecuzioni nuove** (8 varianti x 4 semi: `level`, `climb`, `descend`, `late_descend`, ciascuna `_on` e `_off`, con l'interruttore fissato da ogni variante), 9 test. Suite `Ran 4876`.
+- Sonde V-0/V-1/V-2 del 2026-11-07 (piano VA §1.7, sola lettura): misura del disallineamento fra sfera del DES e cilindro del pianificatore.
+
+### Accensione (2026-12-03, `5140d5e8`, merge `08c87ff1`)
+Proposta: `Proposta_VA_Accensione.md` (Q-VA-1 = A, Q-VA-2 = (a), Q-VA-3 = (a), Q-VA-4 = des-developer, eseguita con Opus 5.5 high); sonda V-3 in `Rapporti/VA_Esecuzioni_Cambiate.md`, rapporto `Rapporti/Rapporto_VA_Accensione_des-developer.md`.
+- `VA_ENGAGEMENT_ALTITUDE_BAND = True`; nessuna altra riga eseguibile, nessuna estrazione nuova ne' in ordine diverso.
+- Fotografia di 1203 esecuzioni: **0 cambiate**, 0 NEW, 0 MISSING (`compared 1203 runs: IDENTICAL`). Motivo: fuori da S34 la fire control e' quella di test (non dichiara le quote, la regola non agisce) oppure gli aerei restano alla quota di partenza; le varianti di S34 fissano da se' l'interruttore.
+- Test: `TestEngagementAltitude.test_switch_is_on_by_default` (guardia del default). Suite `Ran 4982`, `OK (skipped=7)`, rieseguita dalla sessione principale. **Nessuna fotografia nuova**.
+
+### Limiti noti
+- La fire control di test (`Test/Scenario_Fixtures.py`, tabella per ruolo senza `max_range` ne' fascia) non e' allineata: la regola non agisce negli scenari che la usano (es. ZSU-23-4 con l'arma `aaa` sopra il proprio tetto, sonda V-0). Decisione Q-VA-2 (a): nessun intervento per ora; eventualmente, in futuro, scenari migrati alla fire control dei registri.
+- Buchi di copertura di S34 (decisione dell'utente del 2026-12-03: Proposta separata, esecuzioni NEW e fotografia nuova): limite INFERIORE di quota (sotto i 25 m del 9M33) non provato in scenario; nessuno scenario per le fasce delle armi navali ne' per il tetto assoluto `max_target_z` delle armi d'aereo.
+- In campagna la memoizzazione della fire control usa chiavi con le quote: il costo con rotte a quota variabile non e' misurato (Proposta, R-3).
+
+### Stato
+VA ACCESA dal 2026-12-03, interruttore ancora presente (varianti `_off` di S34 e test a regola spenta da togliere con la pulizia, dopo la Proposta sui buchi di S34).

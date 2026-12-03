@@ -1,7 +1,7 @@
 # Stato del progetto DES — decisioni aperte e tarature da fare
 
 > **Istantanea del 2026-11-24** (aggiornata il 2026-12-01 per la BI accesa e il 2026-12-03 per la pulizia
-> dell'interruttore BI: §1, §2, §3 n. 1), branch
+> dell'interruttore BI e per la VA accesa: §1, §2, §3 n. 1, 2 e 7), branch
 > `analysis/dce-dcs-persistence`, commit `ed29b263`. Questo documento **invecchia in pochi
 > giorni**: va riletto con la data in testa e aggiornato quando una decisione viene presa. Non fa parte della
 > [Guida concettuale](Manuale_Motore_DES/Guida_Concettuale_DES.md), che lo cita soltanto (sezione 12.9).
@@ -28,7 +28,10 @@
   (`1b1d8251`), suite 4991 OK; resta spenta la sola VA fra le regole nuove.
 - **Aggiornamento 2026-12-03**: interruttore della BI eliminato (regola sempre attiva, merge `93d0967b`); suite **4981**
   OK (7 saltati), fotografia nuova da **1203** esecuzioni (`402da00b`, tolte le 16 varianti `_off` di S35).
-- **Che cosa serve da te**: le decisioni della sezione 3 (accendere o no la regola VA, fonte per lo 0,2, passaggio del
+- **Aggiornamento 2026-12-03 (sera)**: regola VA (quota nel volume d'ingaggio) **accesa di default**
+  (`Proposta_VA_Accensione.md`, merge `08c87ff1`): suite **4982** OK (7 saltati), confronto con la fotografia
+  `IDENTICAL` (1203), nessuna fotografia nuova. Tutte le regole nuove sono ora accese.
+- **Che cosa serve da te**: le decisioni della sezione 3 (fonte per lo 0,2, passaggio del
   rilevamento fra sessioni, ordine di priorità del lavoro dati) e la prova dei diagrammi in Obsidian (sezione 5).
 
 ## 2. Interruttori delle regole: chi è acceso e chi no
@@ -40,7 +43,7 @@ precedente come default e si accende solo con una decisione esplicita (accenderl
 |---|---|---|---|
 | `D5_DWELL_TIME` | permanenza nel volume (D-5): un bersaglio che attraversa il volume per troppo poco tempo non viene scoperto | **ACCESO** dal 2026-11-18 | dati `dwell_time_s` per 53 modelli, 24 stime [S] |
 | `PD_EDGE_RECALIBRATION` | probabilità di scoperta al bordo della portata a **0,2** (prima 0,5) | **ACCESO** dal 2026-11-20 | 0,2 è una **stima senza fonte** [S], scelta dell'utente; cambiate 716 esecuzioni su 1219 |
-| `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **SPENTO** | accenderlo cambia la fotografia **[D]** |
+| `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **ACCESO** dal 2026-12-03 | 0 esecuzioni cambiate su 1203 (la regola agisce solo nelle varianti `_on` di S34, che la accendono da sole, e in campagna con la fire control dei registri); eliminazione dell'interruttore da decidere, dopo la Proposta sui buchi di copertura di S34 **[D]** |
 | `F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS` | politica d'armi per missione, regole di bersaglio, fuoco su posizione, stato «in corso» | **ACCESI** | decisioni delle fasi F7/F8, 2026-10 |
 
 Il rilevamento per passaggio nella portata propria (FP) non ha più interruttore dal 2026-11-13: è una regola sempre attiva.
@@ -57,12 +60,12 @@ un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in
 | # | Decisione | Perché conta | Effetto | Prerequisito |
 |---|---|---|---|---|
 | 1 | ~~**Accendere BI**~~ | | **CHIUSA (2026-12-01)**: regola ACCESA (`Proposta_BI_Accensione.md`, merge `b7a76cb2`); 7 esecuzioni cambiate (le 6 S19AD `tor_rear`: il Tor non ferma più i Maverick e spara agli A-10C; `S19-4/tor_forward_ifv_only`), fotografia nuova da 1219 installata (`1b1d8251`), suite 4991 OK. **Pulizia FATTA il 2026-12-03** (`Proposta_BI_Pulizia_Interruttore.md`, merge `93d0967b`): interruttore eliminato, varianti `_off` di S35 tolte, L1 rivista provata con armi ammesse in `TestS35L1UnseenLauncher` (fuori dalla fotografia); suite 4981 OK, confronto 1203 identiche + 16 mancanti, fotografia nuova da 1203 (`402da00b`) | nessuno |
-| 2 | **Accendere VA** | senza, la fascia di quota dell'arma è ignorata | cambia la fotografia | dare portata e fascia alle armi di test (attività separata) |
+| 2 | ~~**Accendere VA**~~ | | **CHIUSA (2026-12-03)**: regola ACCESA (`Proposta_VA_Accensione.md`, Q-VA-1 = A, Q-VA-2 = (a), Q-VA-3 = (a); `5140d5e8`, merge `08c87ff1`); 0 esecuzioni cambiate (1203 identiche), suite 4982 OK, nessuna fotografia nuova. **Correzione**: dare portata e fascia alle armi di test **non era un prerequisito** (la regola non agisce sulla fire control di test, che non dichiara le quote); per ora nessun intervento (Q-VA-2 (a)). Aperti: Proposta separata sui buchi di copertura di S34 (limite inferiore di quota, fasce delle armi navali, tetto `max_target_z` delle armi d'aereo), poi pulizia dell'interruttore | nessuno |
 | 3 | ~~**Rivedere L1**~~ | | **CHIUSA (2026-11-25)**: regola rivista ACCESA e senza interruttore (`Proposta_L1_Pulizia_Interruttore.md`, merge `bbaa61c1`); 6 esecuzioni cambiate all'accensione, fotografia nuova da 1219 installata (`79e500e9`), pulizia a confronto `IDENTICAL`, suite 4991 OK | nessuno |
 | 4 | **Fonte per la Pd al bordo (0,2)** | oggi è il centro dell'intervallo che ti aspettavi, non un dato | restare a 0,2 con stima dichiarata, oppure una costante per sensore o la dipendenza dalla sezione radar del bersaglio (ipotesi rinviate) | una fonte (letteratura o prove) |
 | 5 | **Passaggio del rilevamento fra sessioni** | oggi un bersaglio che attraversa due sessioni consecutive ha due estrazioni indipendenti: la legge non è additiva [V, sonde del 2026-11-19] | una memoria del passaggio sarebbe una Proposta separata con interruttore | nessuna regola proposta oggi |
 | 6 | **D-5 nella scelta della rotta** | il pianificatore di rotta non «vede» la permanenza: la legge non accorcia le rotte | Proposta separata (attraversamento a corda limitata) | Proposta da scrivere |
-| 7 | **Eliminare o tenere gli interruttori** `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION` | stato precedente valido come alternativa? | rimozione con fotografia nuova, decisa da te | criterio degli interruttori |
+| 7 | **Eliminare o tenere gli interruttori** `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`, `VA_ENGAGEMENT_ALTITUDE_BAND` | stato precedente valido come alternativa? | rimozione con fotografia nuova, decisa da te | criterio degli interruttori |
 | 8 | **Chiamante di produzione del ciclo di campagna** (pianificatore / C2) | senza, il validatore e il conduttore di campagna girano solo nei test | Proposta di perimetro | gerarchia C2 (Fase 0 mai iniziata) |
 
 ## 4. Tarature e dati da fare (non sono decisioni di design)
