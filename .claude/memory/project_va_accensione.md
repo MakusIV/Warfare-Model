@@ -1,8 +1,11 @@
 ---
 name: project-va-accensione
-description: Accensione della regola VA (quota nel volume d'ingaggio): Proposta scritta (9f0e4f71), Q-VA-1 = A decisa il 2026-12-03, restano Q-VA-2..4; buchi di copertura S34 in Proposta separata
+description: "Accensione della regola VA (quota nel volume d'ingaggio): Proposta scritta (9f0e4f71), Q-VA-1 = A decisa il 2026-12-03, restano Q-VA-2..4; buchi di copertura S34 in Proposta separata"
 metadata:
+  node_type: memory
   type: project
+  originSessionId: e3df6249-abd5-423d-aa26-c0e73655ede9
+  modified: 2026-12-03T19:45:29.482Z
 ---
 
 ## RIPRESA (osboxes 2026-12-03, fine sessione) — LEGGERE PER PRIMO
@@ -21,7 +24,10 @@ dei limiti di quota: risposto che S34-BAND (32 esecuzioni, 16 `_on` a interrutto
 late_descend) li copre gia' per il TETTO del 9M33 (Osa); **buchi**: limite INFERIORE (sotto 25 m) non provato in
 scenario; nessuno scenario per le fasce delle armi NAVALI ne' per il tetto assoluto `max_target_z` delle armi d'AEREO.
 Utente: i buchi vanno in una **Proposta SEPARATA** (estensione di S34, esecuzioni NEW + fotografia nuova dell'utente),
-non nella pulizia dell'interruttore.
+non nella pulizia dell'interruttore. **Q-VA-2 = (a)** (utente 2026-12-03, sessione Opus 5.5): nessun intervento sulle
+armi di test; correggere `Stato_Progetto_DES.md` §3 n. 2 (non e' un prerequisito); (c) eventualmente in futuro, magari
+nella Proposta dei buchi S34. **Q-VA-3 = (a)** (utente 2026-12-03): solo `test_switch_is_on_by_default` (gia' nel
+diff dell'Appendice A).
 
 **PROSSIMO (in ordine)**:
 1. Presentare UNA PER VOLTA Q-VA-2 (armi di test: racc. (a) nessun intervento, correggere `Stato_Progetto_DES.md` §3

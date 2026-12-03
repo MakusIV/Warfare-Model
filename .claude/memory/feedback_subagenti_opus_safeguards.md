@@ -1,8 +1,11 @@
 ---
 name: feedback-subagenti-opus-safeguards
-description: Subagenti di questo progetto su Opus 5.5 (high esecutore/planner, medium manuale): Sonnet 5.5 e Fable 5.2 bloccati dai safeguards general_harms il 2026-12-03
+description: "Subagenti di questo progetto su Opus 5.5 (high esecutore/planner, medium manuale): Sonnet 5.5 e Fable 5.2 bloccati dai safeguards general_harms il 2026-12-03"
 metadata:
+  node_type: memory
   type: feedback
+  originSessionId: e3df6249-abd5-423d-aa26-c0e73655ede9
+  modified: 2026-12-03T19:39:32.474Z
 ---
 
 Dal 2026-12-03 i subagenti di Warfare-Model (des-developer, des-planner, des-manual-writer) si lanciano con il modello
@@ -19,8 +22,13 @@ req_011Chf1GcVpCaL4QJFAgV5kM, req_011Chf4geeohht4zr4DCPNLu. Scopo del progetto s
 tornano utilizzabili (dopo una sua segnalazione via /feedback). Deroga alla tabella di
 [[feedback-model-effort-delegation]] (che indica Sonnet high per des-developer e des-manual-writer).
 
-## Testo per /feedback (NON ancora inviato; l'utente lo invia dopo una prova sul ProArt)
-Da riproporre all'utente solo su sua richiesta diretta. Se la prova sul ProArt da' nuovi request ID, aggiungerli.
+Aggiornamento 2026-12-03 (sera): bloccata anche la SESSIONE PRINCIPALE su Sonnet 5.5 (req_011ChfMPm6GMWxkNB9WgfFLb);
+l'utente e' passato a Opus 5.5 con `/model opus` (salvato come predefinito, ma `.claude/settings.json` fissa ancora Sonnet).
+
+**/feedback INVIATO dall'utente il 2026-12-03** (testo sotto, con i 4 request ID). Confermato dall'utente lo stesso
+giorno: des-developer e des-planner su Opus high, des-manual-writer su Opus medium.
+
+## Testo inviato con /feedback (2026-12-03)
 
 ```
 Title: False positives from safeguards (general_harms) on Sonnet 5.5 and Fable 5.2 subagents – hobby flight-sim campaign project; Opus 5.5 unaffected
@@ -32,6 +40,10 @@ On 2026-12-03, three Claude Code subagent runs were terminated at the start with
 - Sonnet 5.5, agent "des-manual-writer" (update Markdown documentation) – req_011Chf1GcVpCaL4QJFAgV5kM
 - Fable 5.2, agent "des-planner" (write a Markdown implementation plan) – req_011Chf4geeohht4zr4DCPNLu
 The exact same tasks, re-run with Opus 5.5 (effort high / medium), completed normally.
+Later the same day the main Claude Code session on Sonnet 5.5 was also blocked
+("Claude Code can't respond to this message with Sonnet 5.5", [general_harms]) –
+req_011ChfMPm6GMWxkNB9WgfFLb (msg_011ChfMPmCDYqNydqz7fFhsL); after /model opus the
+session continued normally.
 No status-page incident was reported at the time.
 
 Project context:
@@ -45,8 +57,8 @@ work: editing Python unit tests and scenarios, writing plans and documentation.
 Why it matters:
 The block is model-dependent, not capability-dependent: Opus 5.5 works, while both
 the newer Fable 5.2 and Sonnet 5.5 refuse the same content. This forces us to pin
-all subagents to Opus and makes Sonnet (the project's default main model) unreliable
-for this codebase.
+all subagents and the main session to Opus: Sonnet (the project's default main model)
+is unreliable for this codebase, both as subagent and as main session.
 
 Repro:
 In a Claude Code session on this repository, delegate to a subagent (Sonnet 5.5 or
