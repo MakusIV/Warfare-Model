@@ -2340,6 +2340,10 @@ class TestEngagementAltitude(unittest.TestCase):
                 return ER.resolve_engagement(blue, red, windows, fire_control, _ScriptedRng([0.0] * 10),
                                              legs=legs, reaction_profile_for=_profiles({}, default=(2.0, 1.0)))
 
+    def test_switch_is_on_by_default(self):
+        """Acceso di default dal 2026-12-03 (Proposta_VA_Accensione.md); gli altri test fissano lo stato con `switch`."""
+        self.assertIs(ER.VA_ENGAGEMENT_ALTITUDE_BAND, True)
+
     def test_shotspec_altitude_validation(self):
         """min_altitude > max_altitude o un campo non numerico -> ValueError; default None accettati."""
         with self.assertRaises(ValueError):

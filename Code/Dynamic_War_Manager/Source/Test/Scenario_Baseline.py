@@ -196,9 +196,12 @@ L'eliminazione dell'interruttore (`Proposta_BI_Pulizia_Interruttore.md`) toglie 
 
 ## Quota nel volume d'ingaggio (VA)
 
-La quota nel volume d'ingaggio (`Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND`, SPENTO;
-`Proposta_Allineamento_Volumi_DES_Pianificatore.md`) non cambia le esecuzioni esistenti (interruttore spento).
-Aggiunge in coda l'unita' S34-BAND (8 varianti, 4 seed): 32 esecuzioni nuove; nessuna voce nuova nel riassunto.
+La quota nel volume d'ingaggio (`Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND`, ora ACCESO di default, prima
+spento; `Proposta_Allineamento_Volumi_DES_Pianificatore.md`) aggiunge in coda l'unita' S34-BAND (8 varianti, 4 seed;
+ogni variante fissa da se' l'interruttore): 32 esecuzioni nuove; nessuna voce nuova nel riassunto. A interruttore spento
+non cambiava le esecuzioni esistenti; l'accensione del 2026-12-03 (`Proposta_VA_Accensione.md`, sonda in
+`Rapporti/VA_Esecuzioni_Cambiate.md`) non ne cambia nessuna: nelle altre unita' con la fire control dei registri gli
+aerei restano alla quota di partenza, e nessuna scelta d'arma, nessun istante di tiro e nessun rinvio cambia.
 
 ## Rilevamento per passaggio dopo la FP
 

@@ -92,7 +92,8 @@ applicato (dichiarato: meglio un'arma forse fuori inviluppo che un asset reso in
 mancanza di dato, stessa politica "None = non modellato" di munizioni e carburante).
 
 Il "la quota letta e' quindi quella di partenza" resta vero a VA SPENTO. Con
-`VA_ENGAGEMENT_ALTITUDE_BAND` acceso il risolutore passa le quote all'istante della decisione
+`VA_ENGAGEMENT_ALTITUDE_BAND` acceso (default dal 2026-12-03, prima spento: Proposta_VA_Accensione.md)
+il risolutore passa le quote all'istante della decisione
 (`altitudes`), e copia nella `ShotSpec` la fascia (armi di superficie) o il tetto (armi d'aereo)
 che verifica poi nel tempo (`Engagement_Resolver.engagement_intervals`).
 
