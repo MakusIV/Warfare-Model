@@ -17,7 +17,7 @@ con des-developer Opus 5.5 high su richiesta dell'utente: commit `a9b0d30a` su `
 Verificato da me: codice == diff Appendice A (numstat identici, 8 file); suite `Ran 4981` OK (skipped=7, 1333 s);
 confronto UNCHANGED 1203 + `--against` = esattamente 16 MISSING `_off` di S35 (seed 0-3), 0 NEW/DIFF/ERROR; cattura in
 `.ai-run/confronto_capture.json`. Merge `93d0967b` nel branch di lavoro, NON pushato. Diagrammi D24/D5/D85 in Obsidian: OK.
-PROSSIMO: (1) l'utente installa la fotografia da 1203 (`.ai-run/confronto_capture.json`); (2) §4.9 punti 3-4 della
+FOTOGRAFIA DA 1203 INSTALLATA dall'utente (IDENTICAL 1203). PROSSIMO: (2) §4.9 punti 3-4 della
 Proposta: documenti di stato (Stato_Progetto_DES, F4, Piano §5), LEGGIMI sonde storiche, manuale DES (des-manual-writer);
 (3) push su richiesta. Settings del progetto: l'utente vuole Sonnet in `.claude/settings.json` (non cambiarlo).
 
