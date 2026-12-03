@@ -3,6 +3,7 @@
 Indice compatto (2026-10-23). Descrizioni estese e sessioni precedenti al 2026-10-13: [archivio_indice_dettagliato.md](archivio_indice_dettagliato.md).
 
 ## Start here
+- [RIPRESA osboxes 2026-12-03 fine sessione: VA — Proposta di accensione scritta (`9f0e4f71`, sonda IDENTICAL 1203), Q-VA-1 = A decisa; PROSSIMO: Q-VA-2..4 una per volta, poi esecutore (Opus se des-developer), documenti, manuale; buchi S34 (quota minima, armi navali/aeree) in Proposta separata](project_va_accensione.md) — LEGGERE PER PRIMO
 - [RIPRESA osboxes 2026-12-03: BI CHIUSA — pulizia mergiata (`93d0967b`), fotografia 1203 (`402da00b`), documenti (`e386fe24`) e manuale (`81131f57`) fatti, PUSHATO; Sonnet subagenti bloccati dai safeguards -> Opus; PROSSIMO: VA o altri pendenti](project_bi_blocco3_punti_aperti.md) — LEGGERE PER PRIMO: sezione 'RIPRESA (osboxes 2026-12-03)'
 - [Agente remoto = ripiego locale in worktree (non usarlo); sonde e suite parallele per unita'/modulo sulla VM](feedback_agente_remoto_e_sonde_parallele.md)
 - [RIPRESA ProArt 2026-11-25 notte: L1 rivista CHIUSA (accesa, fotografia 1219 nuova `79e500e9`, pulizia FATTA e mergiata `bbaa61c1`, manuale e documenti `34d4fda8`, interruttore eliminato; suite 4991 OK, confronto IDENTICAL 1219; PUSHATO a fine sessione); PROSSIMO: BI, VA, pendenti (bozze guida, cartelle RAW)](project_l1_revisione_decisioni.md) — LEGGERE PER PRIMO: sezione 'RIPRESA (ProArt 2026-11-25 notte)'

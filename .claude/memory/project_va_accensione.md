@@ -1,0 +1,40 @@
+---
+name: project-va-accensione
+description: Accensione della regola VA (quota nel volume d'ingaggio): Proposta scritta (9f0e4f71), Q-VA-1 = A decisa il 2026-12-03, restano Q-VA-2..4; buchi di copertura S34 in Proposta separata
+metadata:
+  type: project
+---
+
+## RIPRESA (osboxes 2026-12-03, fine sessione) — LEGGERE PER PRIMO
+
+**Proposta**: `Analysis/Document/Proposta_VA_Accensione.md` (des-planner Opus 5.5 high, commit `9f0e4f71`), rapporto
+`Rapporti/VA_Esecuzioni_Cambiate.md`, sonde in `Rapporti/Sonde_VA_Accensione/` (uscite in `.ai-run/va/`, fuori git).
+Dichiarato dal planner (NON rieseguito da me): VA accesa in memoria -> confronto `IDENTICAL` 1203 (0 cambiate: fuori da
+S34 gli aerei restano alla quota di partenza, 0 scelte d'arma/ingressi/rinvii diversi); suite accesa `Ran 4981` 0
+falliti; su copia con il diff: suite `Ran 4982` OK, cattura IDENTICAL. Prerequisito "armi di test" NON necessario
+(fire control di test `Scenario_Fixtures.py:924` senza keyword `altitudes`, verificato da me). Verificato da me:
+`git apply --check` dell'Appendice A OK (5 file +27/-15; unica riga eseguibile `VA_ENGAGEMENT_ALTITUDE_BAND = True`
++ `test_switch_is_on_by_default`).
+
+**Decisioni**: **Q-VA-1 = A** (accendere ora), utente 2026-12-03. Prima ha chiesto se mancano nella fotografia i test
+dei limiti di quota: risposto che S34-BAND (32 esecuzioni, 16 `_on` a interruttore forzato: level/climb/descend/
+late_descend) li copre gia' per il TETTO del 9M33 (Osa); **buchi**: limite INFERIORE (sotto 25 m) non provato in
+scenario; nessuno scenario per le fasce delle armi NAVALI ne' per il tetto assoluto `max_target_z` delle armi d'AEREO.
+Utente: i buchi vanno in una **Proposta SEPARATA** (estensione di S34, esecuzioni NEW + fotografia nuova dell'utente),
+non nella pulizia dell'interruttore.
+
+**PROSSIMO (in ordine)**:
+1. Presentare UNA PER VOLTA Q-VA-2 (armi di test: racc. (a) nessun intervento, correggere `Stato_Progetto_DES.md` §3
+   n. 2 sul prerequisito), Q-VA-3 (protezione del default: racc. (a) `test_switch_is_on_by_default`; (b) scenario fuori
+   fotografia; (c) variante in fotografia, 4 NEW), Q-VA-4 (esecutore: planner racc. oc-developer; ATTENZIONE: se
+   des-developer, usare Opus, v. [[feedback-subagenti-opus-safeguards]]). Leggere prima §2-§3 della Proposta.
+2. Il diff dell'Appendice A ha la data "2026-12-03" nei commenti (SP-1): se la delega parte un altro giorno, chiedere
+   all'esecutore di sostituirla (o lasciarla: e' la data della decisione Q-VA-1).
+3. Branch `ai/des-va-accensione` o `ai/oc-va-accensione`; verifica come per la BI (diff == appendice, suite 4982,
+   confronto IDENTICAL 1203, nessuna fotografia nuova). Poi documenti (§4.8 della Proposta: Stato, F4 con sezione VA/S34
+   mai scritta, Piano §5 riga VA mai scritta) e manuale (des-manual-writer su Opus medium).
+4. Dopo: Proposta separata dei buchi S34 (des-planner Opus high), poi pulizia dell'interruttore VA.
+
+Altri pendenti: prova dei safeguards sul ProArt e invio del testo /feedback (in [[feedback-subagenti-opus-safeguards]]);
+diagramma D76 del manuale da riprovare in Obsidian; commento stantio `Test_Session_Scenarios_S35.py:215` ("8 varianti");
+`Analysis/Document/Untitled 1.odt` non tracciato (dell'utente, non toccato). Contesto BI: [[project-bi-blocco3-punti-aperti]].
