@@ -8,6 +8,12 @@
 > **A chi serve questa scaletta**: all'utente, per decidere struttura, livello di dettaglio e punti aperti prima della
 > stesura (fase B); all'agente che prepara la bibliografia, per sapere quali argomenti hanno bisogno di una fonte.
 >
+> **Aggiornamento 2026-12-04 (solo le voci sulla regola VA).** La regola sulla quota nel volume d'ingaggio (VA) è **accesa di
+> default dal 2026-12-03** (`5140d5e8`, merge `08c87ff1`; `Proposta_VA_Accensione.md`): nessuna esecuzione cambiata (1203
+> identiche), nessuna fotografia nuova. L'interruttore esiste ancora (eliminazione: proposta a parte). Le voci che la davano
+> «spenta» (limiti, riepilogo delle regole opzionali, decisioni aperte) sono aggiornate qui sotto con la data. Il resto della
+> scaletta non è stato riletto.
+>
 > **Aggiornamento 2026-12-03 (solo le voci sulla regola BI).** La regola BI **non ha più interruttore** (`a9b0d30a`, merge
 > `93d0967b`; fotografia nuova da 1203 `402da00b`): si applica sempre e non è più una «regola opzionale». Le stesse voci della nota
 > seguente (difesa dai missili, limiti, riepilogo delle regole opzionali, decisioni aperte) sono aggiornate qui sotto con la data;
@@ -556,7 +562,8 @@ colpi su bersagli già condannati); fuoco su posizione; relitto.
 - Disimpegno solo per forza intera, nessun contagio fra forze [V].
 - Difesa dai missili: nessun legame C2 fra batterie; tempo di volo dell'intercettore e sezione radar del colpo ignorati
   (ottimistico per la difesa) [V]; classificazione delle armi per la regola BI (sempre attiva dal 2026-12-03): 52 voci **stimate [S]**.
-- Regole opzionali (stato al 2026-12-03): quota nel volume d'ingaggio (VA) **spenta** e non usata da nessun codice di produzione [V];
+- Regole opzionali (stato al 2026-12-04): quota nel volume d'ingaggio (VA) **accesa di default dal 2026-12-03** (prima spenta e
+  non usata da nessun codice di produzione), interruttore ancora presente; nessuna esecuzione fotografata cambiata [V];
   i **bersagli intercettabili (BI)**, accesi di default il 2026-12-01 (prima spenti), **non sono più opzionali**: interruttore
   eliminato il 2026-12-03.
 - Fuoco su posizione: dispersione 50 m, raggio letale 0,25 m/mm di calibro, ripiego 25 m — **stime [S]**; niente aerei,
@@ -874,7 +881,7 @@ previsioni assolute — affermazione confermata dall'utente (Q8, 2026-11-20).
   contraddittorie, classificazioni stimate).
 - Come leggere un'etichetta [V]/[S]/[D]/[NV].
 - Dove stanno le stime: tabella riassuntiva per tema.
-- Regole opzionali (VA spenta; la BI, accesa il 2026-12-01, è senza interruttore dal 2026-12-03) e loro significato.
+- Regole opzionali (VA accesa di default dal 2026-12-03, prima spenta; la BI, accesa il 2026-12-01, è senza interruttore dal 2026-12-03) e loro significato.
 - Incoerenze dichiarate fra motore e pianificatore di rotta (orizzonte, volumi cilindro/sfera, metrica di scoperta).
 
 **Mappa verso il manuale.**
@@ -929,7 +936,10 @@ codice.
 - Accendere o no le regole BI e VA (ognuna cambierebbe la fotografia). **Aggiornamento 2026-12-01: la BI è stata accesa**
   (7 esecuzioni cambiate, fotografia nuova `1b1d8251`); resta la VA, e la decisione sull'eliminazione dell'interruttore BI.
   **Aggiornamento 2026-12-03: l'interruttore BI è stato eliminato** (`a9b0d30a`, 0 esecuzioni cambiate, fotografia nuova da 1203
-  `402da00b`); resta aperta solo la VA.
+  `402da00b`); resta aperta solo la VA. **Aggiornamento 2026-12-04: la VA è stata accesa il 2026-12-03** (`5140d5e8`, merge
+  `08c87ff1`; 0 esecuzioni cambiate, contrariamente all'attesa «cambierebbe la fotografia»: fuori dal suo scenario gli aerei
+  volano alla quota di partenza); restano l'eliminazione del suo interruttore e la copertura del suo scenario (limite inferiore di
+  quota, armi navali e d'aereo), ciascuna in una proposta a parte.
 - Rivedere la regola sui colpi lanciati da dentro il volume del difensore (L1): da essa dipendono S35 e S19AD.
 - Logistica (F8d) e dipendenza di riarmo/riparazione dalle risorse della base.
 - Orizzonte radar nel motore e curva portata-quota (attività separate).

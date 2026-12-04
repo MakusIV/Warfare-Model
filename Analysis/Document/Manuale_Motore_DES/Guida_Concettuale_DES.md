@@ -19,6 +19,16 @@
 > nuova da 1219 esecuzioni è **installata** (`79e500e9`) e il confronto con il codice dà `IDENTICAL` (suite `Ran 4991`, numeri del
 > rapporto della pulizia, non rieseguiti per questa guida). Il resto della guida descrive ancora lo stato del 2026-11-20.
 >
+> **Aggiornamento 2026-12-04 (solo §6.5, il riquadro di §6, §11.2, la riga «Salva e difese» di §12.3 e la tabella dei nomi; nessun'altra sezione riletta).** La
+> regola sulla **quota nel volume d'ingaggio** (VA) è **accesa di default** dal 2026-12-03 (`5140d5e8`, merge `08c87ff1`), per
+> decisione dell'utente: il volume in cui un'arma può colpire è la sfera di portata intersecata con la fascia di quota dell'arma,
+> valutata nel tempo sulle rotte, e la scelta dell'arma usa le quote all'istante della decisione invece di quelle di partenza.
+> **Nessuna esecuzione è cambiata** (1203 identiche alla fotografia installata, `402da00b`, che resta quella): negli scenari
+> fotografati, fuori da quello costruito apposta per questa regola, gli aerei volano alla quota di partenza, e quello scenario
+> fissa da sé lo stato della regola. Suite `Ran 4982`: numero del messaggio del commit, non rieseguito per questa guida.
+> L'interruttore **esiste ancora** (la sua eliminazione sarà una proposta a parte); i tre interruttori rimasti nel risolutore
+> sono tutti accesi. La nota seguente è storia.
+>
 > **Aggiornamento 2026-12-03 (solo §6.5, il riquadro di §6, §11.2, la riga «Salva e difese» di §12.3 e la tabella dei nomi; nessun'altra sezione riletta).** La
 > regola su quali munizioni una difesa aerea considera bersagli (BI) **non ha più interruttore** (`a9b0d30a`, merge `93d0967b`,
 > per decisione dell'utente): si applica sempre, come la scoperta per passaggio e la L1 rivista. Nessuna esecuzione è cambiata;
@@ -1391,9 +1401,12 @@ nessuno: ne fermerebbe uno soltanto B, e ne passerebbero 7 (se A non lo avesse a
 La regola che limita quali munizioni una difesa considera bersagli secondo la classe e la taglia del colpo (condizione 1) si
 applica **sempre**, senza interruttore [V]: era **spenta** fino al 2026-12-01, fu **accesa** quel giorno per decisione dell'utente
 dopo averne letto l'effetto (cambiarono 7 esecuzioni sulle 1219 fotografate di allora, tutte dello scenario Tor contro A-10C) e
-il suo interruttore è stato **eliminato** il 2026-12-03, senza cambiare nessuna esecuzione. Una sola regola facoltativa di questa
+il suo interruttore è stato **eliminato** il 2026-12-03, senza cambiare nessuna esecuzione. Una sola regola di questa
 parte ha ancora un interruttore proprio nel codice [V]: aggiunge la **fascia di quota** al volume d'ingaggio delle armi, valutata
-nel tempo; è **spenta** di default e nessun chiamante di produzione la accende.
+nel tempo, e fa scegliere l'arma con le quote all'istante della decisione. Era **spenta** fino al 2026-12-03 ed è **accesa di
+default** da quel giorno, per decisione dell'utente: nessuna delle 1203 esecuzioni fotografate è cambiata, perché lì gli aerei
+volano alla quota di partenza [V]. I suoi effetti sono attesi nelle sessioni con rotte a quota variabile (decolli, salite, discese
+d'attacco). L'interruttore resta; la sua eliminazione è da pianificare.
 
 *Fig. 14 — Saturazione delle difese (numeri ILLUSTRATIVI, dall'esempio). Deriva da D24 (allocazione per salva) e D33
 (difesa per dominio e canali condivisi).*
@@ -1630,7 +1643,9 @@ flowchart TD
 > - Ritirata solo della forza intera, nessun contagio [V]; nessuna penetrazione di corazza [V].
 > - Parte degli scenari usa una tabella d'armi di prova senza portate: lì i tiri non hanno vincolo di distanza [V].
 > - La regola sui colpi che una difesa considera bersagli si applica **sempre** (accesa il 2026-12-01, senza interruttore dal
->   2026-12-03); l'unica regola facoltativa di questa parte, la fascia di quota del volume d'ingaggio, è **spenta** e senza chiamanti [V].
+>   2026-12-03); la fascia di quota del volume d'ingaggio, l'unica regola di questa parte con un interruttore, è **accesa** di default dal
+>   2026-12-03 (prima spenta) e non ha cambiato nessuna esecuzione fotografata [V]; lo scenario costruito per lei non prova il limite
+>   inferiore di quota né le armi navali e d'aereo [V].
 >
 > **Nel manuale.** Cap. 4 §4.1 (la catena), §4.3-§4.10 (reazione, arma, salva, danno, ritirata, più forze, carico congelato, stato
 > ombra; D5, D6), §4.16-§4.17 (arma dai registri e portata), §4.19-§4.20 (scorte, bombe), §4.21-§4.26 (soglia di rottura, D22;
@@ -2490,8 +2505,10 @@ un'alternativa pronta. Il principio ha **eccezioni dichiarate**, che il responsa
   stato **eliminato** (decisione dell'utente: lo stato spento era una soluzione superata, non un'alternativa valida): nessuna
   esecuzione è cambiata, sono state tolte le 16 esecuzioni di prova a regola spenta e la fotografia nuova, da 1203 esecuzioni, è
   installata (`402da00b`). Oggi non c'è modo di spegnerla; lo stato di prima si ritrova solo nella storia del codice [V];
-- una regola è costruita e provata ma **spenta di default** (la quota nel volume d'ingaggio): con quell'interruttore spento la
-  regola **non** agisce nelle sessioni, e nessun codice di produzione la accende.
+- la regola sulla **quota nel volume d'ingaggio**, costruita spenta il 2026-11-10, è **accesa di default dal 2026-12-03** per
+  decisione dell'utente, dopo una prova di accensione: nessuna delle 1203 esecuzioni fotografate è cambiata e la fotografia è
+  rimasta quella (`402da00b`); un test nuovo verifica che l'interruttore resti acceso, perché né la suite né la fotografia si
+  accorgerebbero di un ritorno allo stato spento. L'interruttore esiste ancora: la sua eliminazione sarà una proposta a parte [V].
 
 *Fig. 28 — Gli strumenti di verifica. Nessun diagramma tecnico corrispondente.*
 
@@ -2607,7 +2624,7 @@ Un avvertimento sulle etichette: «stima» non vuol dire «inventata a caso» (h
 | **Contatti** | istanti d'incontro calcolati con la geometria, esatti rispetto al moto a tratti rettilinei [V] | nessuna manovra fuori rotta; nessun terreno né orizzonte radar [V]; guadagno della potatura per blocchi non misurato [NV] |
 | **Scoperta** | una legge unica, con una forma che dipende dalla distanza; un'estrazione per passaggio [V] | costante al bordo della portata stimata senza fonte [S]; valore in vigore 0,2 dal 2026-11-20 (prima 0,5), decisione dell'utente [S/D]; forma della legge [S]; fattori di notte e maltempo uguali per radar e ottico [S]; tempi di rivisita in parte stimati [S]; portate di alcuni radar e della vista deboli o contraddittorie [S] |
 | **Reazione e scelta dell'arma** | ritardo come evento futuro; prima arma con scorta in un ordine di preferenza [V] | totali «dal rilevamento al lancio» da fonti citate dal documento di analisi [NV]; scomposizione in quattro fasi [S]; esponente del costo 0,5 [S; l'utente ha confermato solo il principio del compromesso]; efficacia dell'arma non modulata dalla posizione nell'inviluppo [V] |
-| **Salva e difese** | saturazione: colpi contro capacità di intercettazione [V] | finestra di raggruppamento delle salve 0 s di default [S]; intercettazione certa per canale e scoperta dei colpi in arrivo con semplificazioni dichiarate favorevoli alla difesa [S]; regola su quali armi una difesa considera bersagli accesa dal 2026-12-01 e senza interruttore dal 2026-12-03, classi dei missili e indicazione «abbastanza grande per essere visto» stimate [S]; la regola sulla quota nel volume d'ingaggio è costruita ma spenta [V] |
+| **Salva e difese** | saturazione: colpi contro capacità di intercettazione [V] | finestra di raggruppamento delle salve 0 s di default [S]; intercettazione certa per canale e scoperta dei colpi in arrivo con semplificazioni dichiarate favorevoli alla difesa [S]; regola su quali armi una difesa considera bersagli accesa dal 2026-12-01 e senza interruttore dal 2026-12-03, classi dei missili e indicazione «abbastanza grande per essere visto» stimate [S]; la regola sulla quota nel volume d'ingaggio è accesa dal 2026-12-03 ma messa alla prova da un solo scenario, che non copre il limite inferiore di quota né le armi navali e d'aereo [V] |
 | **Danno** | un'estrazione per colpo, perdite per singola unità [V] | probabilità di colpo e di distruzione lette dai registri, di qualità variabile [V per la lettura, non per i valori] |
 | **Rottura e ritirata** | meccanismo per forza intera, soglia casuale per forza [V] | mediana della soglia 0,30 come ordine di grandezza («regola empirica» non citata); rapporto 0,20/0,30 fra soglia dello shock e soglia dell'erosione, dispersione della tempra e pesi senza fonte [S]; morale e stima del nemico **mai alimentati** da un chiamante: fattore di morale sempre neutro [V] |
 | **Fuoco su posizione** | evento separato, flusso casuale separato della stessa sorgente di sessione [V] | dispersione minima 50 m, raggio letale 0,25 m per mm di calibro, ripiego 25 m [S]; niente intercettazione né fuoco amico [V] |
@@ -3013,7 +3030,7 @@ Queste attività **non** sono fasi del piano della Missione: il cap. 9 §9.5 lo 
 | DW-1 … DW-9, DW9-1 … DW9-10 | le decisioni dell'utente sulla regola della permanenza; **DW-9** è l'estensione dei tempi di rivisita a 53 modelli di sensore (le DW9-n ne sono le sotto-decisioni) | §5.7 | cap. 4 §4.36; cap. 9 §9.1 |
 | FP, FP-1 … FP-10 | la regola **«una scoperta per ogni passaggio nella portata propria»**; FP-10 è l'unione dei passaggi separati da un'uscita più breve del tempo di rivisita; FP-3 (a) la fine del tiro all'uscita dal volume; FP-5 (d) il legame fra intercettazione e passaggio. Il manuale non scioglie la sigla | §5.6 | cap. 4 §4.35, §4.26; cap. 8 §8.14; cap. 9 §9.1 |
 | BI, BI-1 … BI-12, R-BI | la regola su **quali munizioni una difesa aerea considera bersagli** (per classe e taglia del colpo, secondo il suo dominio, terrestre o navale), **accesa dal 2026-12-01** (prima spenta) e **senza interruttore dal 2026-12-03** (si applica sempre). Il manuale non scioglie la sigla | §6.5 | cap. 4 §4.24 «Regola BI» (D130); cap. 8 §8.14; cap. 9 §9.1 |
-| VA, VA-1 … VA-8 | la regola facoltativa, **spenta**, che aggiunge la **fascia di quota** al volume d'ingaggio delle armi, valutata nel tempo. Il manuale non scioglie la sigla | §6.5 | cap. 4 §4.37 (D132); cap. 3 §3.2; cap. 8 §8.14; cap. 9 §9.1 |
+| VA, VA-1 … VA-8 | la regola che aggiunge la **fascia di quota** al volume d'ingaggio delle armi, valutata nel tempo, **accesa di default dal 2026-12-03** (prima spenta; l'interruttore esiste ancora). Il manuale non scioglie la sigla | §6.5 | cap. 4 §4.37 (D132); cap. 3 §3.2; cap. 8 §8.14; cap. 9 §9.1 |
 | PB, PB-1 … PB-6 | la **ricalibrazione della probabilità di scoperta al bordo della portata** («Pd al bordo»); valore ricalibrato 0,2 (decisione PB-2); PB-3: la misura del pianificatore di rotta segue la stessa legge; PB-6: i test di orchestrazione e uno scenario di sosta fissano l'interruttore spento. L'interruttore è acceso dal 2026-11-20 per decisione dell'utente (commit `fd2af921`). Il manuale usa la sigla senza scioglierla; il documento di proposta è separato | §5.4, §11.2, §12.4 | cap. 4 §4.2 e tabella delle regole del 2026-11-20 in testa al capitolo; cap. 6 §6.21; cap. 8 §8.7, §8.14 «S36»; cap. 9 §9.1 «Pd sul bordo della portata» |
 
 #### 14.3.3 Le regole del risolutore del settembre 2026

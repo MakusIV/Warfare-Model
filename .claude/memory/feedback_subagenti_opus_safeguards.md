@@ -65,3 +65,7 @@ In a Claude Code session on this repository, delegate to a subagent (Sonnet 5.5 
 Fable 5.2) the execution, documentation or planning of a change to the simulation
 engine's air-defence interception rules (Markdown plan + Python tests).
 ```
+
+**2026-12-04 (ProArt)**: l'utente ha deciso di NON portare `.claude/settings.json` a `opus` (resta `"model": "sonnet"`;
+la sessione principale gira su Opus per scelta `/model` dell'utente). Sua posizione: se il blocco dei safeguards
+persiste, va rivalutato l'intero sistema basato su Anthropic. Non riproporre il cambio di settings.json.
