@@ -8,7 +8,25 @@ metadata:
   modified: 2026-12-03T21:34:57.753Z
 ---
 
-## RIPRESA (ProArt 2026-12-03 sera) — LEGGERE PER PRIMO
+## AGGIORNAMENTO ProArt 2026-12-04
+Punto 1 FATTO: manuale DES aggiornato per la VA accesa (des-manual-writer Opus medium), commit `a657e8b9`, NON pushato.
+Verificato a campione da me: diff di 05 (§4.37), righe `:638`, `:2098`, `:3469`, `:3479`, `:3510`, `:1935`,
+`Fire_Control.py:650`, `TestEngagementAltitude` 15, `Test_Engagement_Resolver.py` 382 `test_`. L'agente ha usato
+sed/python3 su 05 (regola infranta, esito nel diff, pulito). Divergenze segnalate NON corrette: 09 dice
+`TestAirDefenceTargetRule` 12 (sono 9) e Test_Engagement_Resolver 376 definiti (sono 382); commento stantio
+`Engagement_Resolver.py:1928` ("Oggi c'e' solo la SFERA"). Punto 2: Proposta SCRITTA (des-planner Opus high), file
+`Analysis/Document/Proposta_Scenari_S34_Copertura_Quota.md` (non committato; sonde in `Rapporti/Sonde_S34_Copertura/`,
+uscite `.ai-run/s34cov/`). Racc.: S34-FLOOR/NAVAL/CEIL, 9 varianti x 4 semi = 36 NEW, 0 CHANGED, suite 4993, S34 20 test;
+unita' dopo S34-BAND (S36 deve restare in coda, `Test_Session_Scenarios_S36.py:857`); opzione (c) di Q-VA-2 NON qui.
+Verificato da me: `git apply --check` dell'Appendice A OK (2 file +395/-1, solo test), `git diff -- Code` vuoto, valori
+dei registri (9M33 25-5000, RIM-7M 15-6000, Mk-15 0-1500, AIM-9M 18 km, AIM-54A-MK47 24,8 km). Decisioni Q-S34C-1..6
+da presentare UNA PER VOLTA (**Q-S34C-6 = des-developer Opus high**, branch `ai/des-s34-copertura`; **Q-S34C-1 = A** tre unita' nuove, **Q-S34C-2 = completa** 9 varianti/36 NEW, **Q-S34C-3 = default** (nessun patch), **Q-S34C-4 = no qui**, **Q-S34C-5 = SP-1..SP-7 confermate**
+(utente: i dati inventati per le armi FITTIZIE di test non violano la regola sulle stime, che vale per le armi reali;
+basta dichiararli valori fittizi. LAVORO FUTURO deciso: Proposta separata per dare portate/fasce fittizie dichiarate a
+`test:sam/aaa/aam` di `Scenario_Fixtures.py:804-813` (fino a 263 cambiate anche a VA spenta, fotografia nuova, a blocchi);
+NON migrare gli scenari vecchi ai registri (perderebbero l'isolamento motore/dati); nuovi scenari con armi reali man mano), utente 2026-12-04).
+
+## RIPRESA (ProArt 2026-12-03 sera) — superata in parte dall'aggiornamento sopra
 VA ACCESA: des-developer (Opus 5.5 high) commit `5140d5e8`, merge `08c87ff1` in `analysis/dce-dcs-persistence`.
 Verificato da me: diff codice == Appendice A; suite `Ran 4982` `OK (skipped=7)`; confronto `compared 1203 runs:
 IDENTICAL`, 0 righe CHANGED/NEW/MISSING; nessuna fotografia nuova. (Il trailer AI-Agent manca, come in tutti i commit
