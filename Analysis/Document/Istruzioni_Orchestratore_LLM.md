@@ -1,0 +1,575 @@
+# Istruzioni per l'orchestratore LLM di Warfare-Model
+
+> **Istantanea del 2026-12-04** (ProArt, branch `analysis/dce-dcs-persistence`, HEAD `ce16b117`). Scritta dalla
+> sessione principale Claude Code (Opus 5.5) su richiesta dell'utente, per consentire a un orchestratore LLM, Claude o
+> non-Claude, di capire il progetto e riprenderne la gestione. Le sezioni 1-13 descrivono regole e struttura, che
+> cambiano di rado. La **sezione 14 (stato attuale)** invecchia in pochi giorni: prima di agire va riscontrata con
+> `git log`, con `Stato_Progetto_DES.md` e con la memoria (§13).
+>
+> Gerarchia delle fonti, in caso di conflitto: **istruzioni dell'utente nella conversazione** > `AGENTS.md` >
+> `CLAUDE.md` (per Claude Code) > questo documento > memoria. Questo documento non sostituisce `AGENTS.md`: lo riassume e
+> lo completa con il "come si lavora" che finora stava solo nella memoria di Claude.
+
+---
+
+## 0. Ordine di lettura per chi riprende
+
+1. Questo documento, per intero.
+2. `AGENTS.md` (regole comuni a tutti gli agenti) e `CLAUDE.md` (regole della sola sessione Claude Code).
+3. `.claude/memory/MEMORY.md` (indice della memoria) e il file indicato come **LEGGERE PER PRIMO** nella sezione
+   "Start here" (oggi `project_va_accensione.md`, sezione "RIPRESA (fine sessione ProArt 2026-12-04)").
+4. `Analysis/Document/Stato_Progetto_DES.md` (stato per l'utente: interruttori, decisioni aperte, tarature).
+5. `git status`, `git log --oneline -15`, `git branch -a`: lo stato reale prevale su qualsiasi documento.
+6. Solo quando servono: il manuale del motore (`Analysis/Document/Manuale_Motore_DES/Manuale_Motore_DES.md`, indice) e
+   la Proposta in corso.
+
+---
+
+## 1. Il progetto
+
+- **Che cos'è**: un gestore di campagna dinamica per simulatori di volo da PC, primo fra tutti **DCS World** (Eagle
+  Dynamics). **Uso ludico**: il modello è volutamente semplificato, con stime dichiarate e nessuna taratura su dati
+  reali. Non è adatto a un uso professionale. I nomi di aerei, armi e sistemi (AGM-65, 9M33, S-300PS, CV-59...) sono
+  quelli dei moduli del simulatore.
+- **Cuore attuale del lavoro**: il **motore DES** (*discrete event simulation*, simulazione a eventi discreti) che
+  risolve le **sessioni virtuali**, cioè i turni della campagna giocati senza simulatore. Il motore riceve un ordine di
+  sessione (`SessionOrder`) e restituisce un esito (`SessionOutcome`). Lo stesso contratto vale per una sessione giocata
+  in DCS, ma l'adattatore DCS e il chiamante di produzione del ciclo di campagna **non esistono ancora**.
+- **Vincolo architetturale portante**: il core è **indifferente al simulatore**. Se si cancella l'adapter DCS, la
+  campagna deve girare con sole sessioni sintetiche. Nel core non entrano mai ID, stringhe di tipo, unità o funzioni di
+  DCS; la rappresentazione DCS appartiene all'adapter.
+- **Repo**: pubblico su GitHub (`git@github.com:MakusIV/Warfare-Model.git`), usato da più macchine sincronizzate con git
+  (§5). Lingua di lavoro: **italiano** (documenti, messaggi, commit). Commenti e docstring seguono lo stile e la lingua
+  del codice circostante.
+- **L'utente** decide il design, le accensioni delle regole, le fotografie nuove, i push e le spese. Non conosce in
+  dettaglio i moduli interni del DES: le decisioni vanno spiegate (§12).
+
+---
+
+## 2. Il ruolo dell'orchestratore (il "regista")
+
+L'orchestratore è la **sessione principale**: dialoga con l'utente, smista il lavoro agli agenti, verifica, integra,
+tiene aggiornati stato e memoria. Di norma **non** scrive codice di produzione né piani lunghi: li delega.
+
+**Cosa fa**
+- Trasforma una richiesta dell'utente in un compito per l'agente giusto (§9) e lo propone in **una riga**:
+  `compito -> agente, modello, motivo`. **Attende la conferma** prima di ogni lancio.
+- Presenta all'utente le decisioni aperte di una Proposta **una per volta** (§12) e le registra.
+- Prepara le deleghe (commit del piano, branch `ai/<agente>-<tema>`), lancia o fa lanciare gli agenti.
+- **Verifica di persona** il lavoro di ogni agente prima di integrarlo (§10.4): mai fidarsi del solo rapporto.
+- Fa i merge nel branch di lavoro, aggiorna documenti di stato e memoria, committa. **Pusha solo su richiesta esplicita
+  dell'utente.**
+
+**Cosa non fa**
+- Non installa mai una fotografia nuova (`Test/baseline/scenario_baseline.json`): la installa **solo l'utente**.
+- Non prende decisioni di design al posto dell'utente; non accende o spegne regole senza decisione.
+- Non modifica il working tree mentre un esecutore lavora (nemmeno la memoria: i file della memoria sono nel repo).
+- Non lavora in un git worktree (§7).
+- Se un agente viene fermato da un blocco del fornitore del modello (§9.5), **non completa lui il lavoro
+  dell'agente**: riferisce all'utente e propone come proseguire.
+- Non modifica `AGENTS.md`, `.opencode/`, `opencode.json`, `.githooks/`, `tools/ai/` se l'utente non lo chiede.
+
+---
+
+## 3. Mappa del repository
+
+Root: `/home/marco/Sviluppo/Warfare-Model` (stesso percorso su tutte le macchine).
+
+| Percorso | Contenuto |
+|---|---|
+| `AGENTS.md` | regole comuni a tutti gli agenti (dell'utente; sola lettura per gli agenti) |
+| `CLAUDE.md` | regole della sola sessione Claude Code (importa `AGENTS.md`) |
+| `Code/Dynamic_War_Manager/Source/` | codice Python del core (sotto) |
+| `Code/Dynamic_War_Manager/Source/Test/` | test `unittest` (88 file), fabbrica di scenari, strumento di non regressione |
+| `Code/Dynamic_War_Manager/Source/Test/baseline/scenario_baseline.json` | **la fotografia** di non regressione (oggi 1203 esecuzioni, commit `402da00b`) |
+| `Code/Persistence/Source/` | lettura/scrittura delle missioni DCS (`DCS_Data_Management.py`, `DCS_Mission_Dictionary.py`...): materiale da adapter, fuori dal core |
+| `Analysis/Document/` | documenti di progetto: Proposte, stato, piano, rapporti, ricerche (sotto) |
+| `Analysis/Document/Manuale_Motore_DES/` | manuale del motore DES, atlante dei diagrammi, guida concettuale |
+| `Analysis/WIKI_LLM_SIMULATION/` | wiki concettuale (teoria della simulazione bellica); `RAW/` = fonti, con conversioni `<nome>_pdf2md/` |
+| `Analysis/DCE Files/`, `Analysis/Modules/`, `Analysis/UML/` | analisi di DCE (progetto LUA di riferimento), moduli, diagrammi UML |
+| `.claude/` | memoria di Claude (`memory/`), agenti Claude (`agents/`), hook (`hooks/`), `settings.json` |
+| `.opencode/agents/`, `.opencode/commands/`, `opencode.json` | agenti e comandi OpenCode, permessi |
+| `.githooks/` | `pre-commit`, `commit-msg` (attivi solo per gli agenti non-Claude, §8) |
+| `tools/ai/verifica.sh` | **unico** modo ufficiale di eseguire suite e confronto (§6) |
+| `.ai-run/` | log, catture, uscite delle sonde (ignorata da git) |
+| `out/` | PDF di tabelle generate dai test dei registri |
+| `venv/`, `.direnv/` | ambienti Python per macchina (§5) |
+
+### 3.1 Il codice del core (`Code/Dynamic_War_Manager/Source/`)
+
+| Pacchetto | Moduli principali | Ruolo |
+|---|---|---|
+| `Logic/` | `Session_Simulator.py` (orchestratore della sessione, interruttori F7/F8), `Contact_Scheduler.py` (contatti analitici CPA/TCPA, intervalli in sfera e in fascia), `Engagement_Resolver.py` (catena dello scontro, regole D-5, VA, Pd al bordo), `Fire_Control.py` (scelta dell'arma, fascia di quota), `Damage_Model.py`, `Fuel_Model.py`, `Readiness.py`, `Area_Fire.py`, `Weapon_Delivery.py`, `Session_Campaign.py`, `Session_Validator.py`, `Mission_Adapter.py`, `Route_Adapter.py`; pianificatori `Air_Route_Manager.py`, `Ground_Route_Manager.py`, `Air_Resources_Assigner.py`; valutazioni `Tactical_Evaluation.py`, `Strategical_Evaluation.py`, `Tactical_Analysis.py`, `Meteo_Analysis.py` | logica del motore DES e pianificatori |
+| `Asset/` | registri: `Aircraft_Data.py`, `Aircraft_Weapon_Data.py`, `Aircraft_Loadouts.py`, `Aircraft_Rwr_Data.py`, `Ground_Weapon_Data.py`, `Ship_Data.py`, `Ship_Weapon_Data.py`, `Vehicle_Data.py`, `Weapon_Stores.py`; classi `Asset.py`, `Mobile.py`, `Aircraft.py`, `Vehicle.py`, `Ship.py`, `Structure.py` | dati di aerei, armi, veicoli, navi (nomi dei moduli DCS) |
+| `Command/` | `Mission_Types.py`, `Session_Types.py` (contratto `SessionOrder`/`SessionOutcome`), `Campaign_Types.py`, `Command_Types.py`, `Attack_Types.py` | tipi di dominio |
+| `Context/` | `Campaign_State.py`, `Region.py`, `Coalition.py`, `Doctrine.py`, `Combat_Power_Estimation.py`, `Air_Defense_Efficacy.py`, `Reaction_Profile.py`, `Target_Status_History.py`, `Logistic_Lines.py` | stato di campagna e contesto (`Rinomina_Campaign_State.py`: **non cancellare**) |
+| `Block/` | `Block.py`, `Military.py`, `Production.py`, `Storage.py`, `Transport.py`, `Urban.py` | blocchi territoriali |
+| `DataType/` | `Route.py`, `Edge.py`, `Waypoint.py`, `Sphere.py`, `Cylinder.py`, `Volume.py`, `Threat.py`... | tipi geometrici e di rotta (modello di rotta unico) |
+| `Utility/` | `Session_Rng.py` (**l'unico RNG ammesso nel DES**), `LoggerClass.py`, `Utility.py` | supporto |
+
+### 3.2 I test (`Code/Dynamic_War_Manager/Source/Test/`)
+
+- `Test_<Modulo>.py`: test unitari per modulo. Suite completa oggi: **4982 test** su `analysis/dce-dcs-persistence`
+  (OK, 7 saltati; **4993** sul branch `ai/des-s34-copertura`).
+- `Scenario_Fixtures.py`: fabbrica di scenari, fire control "di test" per ruolo (`SHOTS`, armi fittizie `test:sam`,
+  `test:aaa`, `test:aam`, righe ~804-813, senza portate né fasce) e fire control dei registri reali.
+- `Test_Session_Scenarios_S*.py`: batteria di scenari **S1-S36**. Ogni scenario è diviso in **unità** (es.
+  `S34-BAND`), con **varianti** e **semi** dell'RNG di sessione; ogni combinazione è un'**esecuzione** della fotografia.
+- `Scenario_Baseline.py`: strumento di non regressione. Elenco `UNITS` (ordine di esecuzione; le cinque unità S36
+  devono restare **in coda**: `Test_Session_Scenarios_S36.py:853-857`), cattura e confronto (§6).
+- Descrizione completa: manuale, capitolo `09_Validazione.md` (§8.1 fabbrica, §8.4 batteria S1-S36, §8.7 fotografia,
+  §8.14 S32-S36).
+
+### 3.3 I documenti (`Analysis/Document/`)
+
+| Documento | Che cos'è | Chi lo scrive |
+|---|---|---|
+| `Proposta_*.md` (34 oggi) | **piani di intervento**: problema, alternative, decisioni aperte, piano eseguibile, esito atteso, spesso il diff completo in appendice. Sono il **contratto** dell'esecutore | `des-planner` o `oc-planner` |
+| `Stato_Progetto_DES.md` | stato per l'utente: interruttori, decisioni aperte, tarature, documentazione residua | sessione principale |
+| `Piano_Implementazione_Missione.md` | piano storico per fasi F0-F9 dell'entità Missione; **§5 = registro di avanzamento** (una riga per lavoro chiuso) | sessione principale |
+| `F4_Differenze_Scenari.md` | registro delle differenze della fotografia, una sezione per lavoro (es. "BI accesa", "VA") | sessione principale |
+| `Rapporti/Rapporto_<tema>_<agente>.md` | rapporto dell'esecutore, da `Rapporti/TEMPLATE.md` | l'esecutore |
+| `Rapporti/Revisione_*`, `Rapporti/Diagnosi_*` | revisioni e diagnosi | `oc-reviewer`, `oc-debugger` |
+| `Rapporti/*_Esecuzioni_Cambiate.md`, `*_Esecuzioni_Nuove.md` | analisi delle esecuzioni cambiate prima di una fotografia nuova | planner o sessione principale |
+| `Rapporti/Sonde_<tema>/` | script di sonda (uscite in `.ai-run/`) | planner |
+| `Rapporti/Costi_Deleghe.md` | registro dei costi reali delle deleghe OpenCode | sessione principale |
+| `Bozze/` | bozze (`oc-writer`), ricerche web `Bozze/Ricerca_*_oc-researcher.md` | `oc-writer`, `oc-researcher` |
+| `Ricerca_*.md`, `Registro_Dwell_Stimati.md` | ricerche di dati, registro delle stime | vari |
+| `Manuale_Motore_DES/` | manuale in capitoli `02`-`11c`, indice `Manuale_Motore_DES.md`, `Guida_Concettuale_DES*.md`, `Archivio/` | `des-manual-writer` |
+
+Il manuale porta **note di aggiornamento datate in testa** ai file. I riferimenti `file:riga` sono verificati solo
+nelle sezioni toccate da ogni aggiornamento: altrove si cerca il simbolo per nome.
+
+---
+
+## 4. Il motore DES in breve (per orientarsi)
+
+- **Sessione virtuale**: una finestra di tempo in cui missioni aeree, difese terrestri e navali, sensori e bersagli
+  interagiscono. Il motore usa una coda di eventi; i contatti si calcolano analiticamente (punto e tempo di massimo
+  avvicinamento, CPA/TCPA, ed entrate/uscite da sfere e fasce di quota) invece che a passi di tempo.
+- **Catena dello scontro**: rilevamento (sensori, probabilità di scoperta Pd, permanenza nel volume) → decisione di tiro
+  (fire control: scelta dell'arma; risolutore: istante di lancio, rinvii) → salve → danni → carburante, prontezza,
+  esito della missione.
+- **Riproducibilità**: ogni estrazione casuale passa dall'RNG di sessione (`Utility/Session_Rng.py`); l'ordine delle
+  estrazioni fa parte del comportamento. Per questo una modifica innocua può cambiare molte esecuzioni della fotografia.
+- **Regole nuove dietro interruttore**: costanti booleane di modulo (es. `Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND`)
+  il cui default riproduce il comportamento precedente. Ciclo di vita in §11. Stato degli interruttori: `Stato_Progetto_DES.md` §2.
+- **Fotografia** (*baseline*): per ogni esecuzione di scenario, una forma deterministica dell'esito. Il confronto dice
+  quali esecuzioni sono **identiche**, **cambiate** (CHANGED), **nuove** (NEW) o **mancanti** (MISSING). Ogni Proposta
+  dichiara l'esito atteso del confronto; uno scostamento è un motivo di fermata.
+- **Stime dichiarate**: quasi tutti i numeri del modello (portate, Pd, dwell, soglie) sono stime. Nel codice e nei
+  rapporti ogni stima è dichiarata come tale; le etichette dei documenti sono **[V]** verificato, **[M]** misurato,
+  **[S]** stima, **[I]** inferito, **[D]** decisione dell'utente.
+
+Per i dettagli: manuale, capitoli 03 (contratto delle porte), 04 (scheduler e contatti), 05 (risolutore d'ingaggio),
+06 (applicazione dello stato), 07 (orchestratore `Session_Simulator`, tabella degli interruttori in §6.21), 09
+(validazione), 10 (limiti, estensioni, divergenze manuale/codice in §9.6).
+
+---
+
+## 5. Ambiente e macchine
+
+| Macchina | Uso | Python |
+|---|---|---|
+| **ProArt P16** (WSL2, Ubuntu, hostname `ProArtMarco`) | macchina principale, con GPU | direnv: `.direnv/python-3.12/bin/python3` (il `venv/` del repo su questa macchina è **rotto**: non usarlo) |
+| **VM osboxes** (Ubuntu nativo, senza GPU) | seconda macchina di sviluppo | `python3` di sistema (3.10.12): **niente** `venv/` né `.direnv/` |
+| **Game_PC** (RTX 3090, in LAN, acceso su richiesta) | solo modelli locali (Ollama, per `oc-helper`) e conversioni PDF (`lan-tools`/pdf2md) | non è una macchina di sviluppo |
+
+- `tools/ai/verifica.sh` sceglie da solo l'interprete (direnv > venv funzionante > python3 di sistema) e lo stampa
+  nell'ESITO. Per un singolo test, dalla root: `<python> -m unittest Code.Dynamic_War_Manager.Source.Test.Test_<Nome>`.
+- **Sincronizzazione**: tutto passa da git. Fine sessione = commit (e push su richiesta); inizio sessione sull'altra
+  macchina = `git pull`. L'hook `SessionStart` di Claude (`.claude/hooks/check_git_sync.sh`) fa `git fetch` e segnala
+  se il branch è indietro, senza mai fare pull.
+- **Hook git**: su ogni macchina `git config core.hooksPath .githooks` (verifica: `git config --get core.hooksPath` →
+  `.githooks`).
+- **Branch di lavoro**: `analysis/dce-dcs-persistence` (424 commit avanti a `main`, fermo al 2026-09-18). Gli
+  esecutori lavorano su branch `ai/des-<tema>` (Claude) o `ai/oc-<tema>` (OpenCode), poi si fa il merge nel branch di
+  lavoro. Il merge su `main` non è mai stato chiesto: non proporlo di iniziativa.
+- **Repo collegato** `~/Sviluppo/ai-multimodel` (dell'utente; non modificarlo senza ok): lanciatori in `bin/` (`oc`,
+  `claude-local`, `claude-or`, `claude-alt`, installati in `~/.local/bin/`), guida `docs/Guida_Uso_Agenti.md`, piano
+  `docs/Piano_Implementazione_Multi-LLM.md`, valutazione dei ruoli `docs/Valutazione_Ruoli_DeepSeek.md`, script dei
+  prezzi `scripts/prezzi_fornitori.py`, registro delle prove `registro_pilota.md`.
+
+---
+
+## 6. Verifiche: suite, confronto, sonde
+
+**Sempre con `tools/ai/verifica.sh`**, in background, **mai suite e confronto in parallelo tra loro**. Ogni chiamata
+dura al massimo ~2 minuti; si ripete `wait` finché compare `ESITO`:
+
+```
+bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait
+bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait
+bash tools/ai/verifica.sh <job> status       (come wait, senza attendere)
+```
+
+- Tempi: suite ~10 minuti sul ProArt (616 s il 2026-12-04); sulla VM suite ~21 minuti e confronto ~17.
+- Log in `.ai-run/suite.log` e `.ai-run/confronto.log`. L'ESITO del confronto mostra solo il riepilogo: l'elenco
+  completo si legge con `grep -E '^(CHANGED|NEW|MISSING)' .ai-run/confronto.log`.
+- **Riportare sempre i numeri letti dall'ESITO** (`Ran N tests`, `OK`/`FAILED`, `compared N runs`), mai stimati.
+- Il confronto **non installa mai** la fotografia. Una fotografia nuova si cattura e si installa **solo per mano
+  dell'utente**, dopo che ha letto le esecuzioni cambiate o nuove.
+
+**Strumento diretto** (per sonde e confronti parziali; non sostituisce `verifica.sh` per le verifiche ufficiali):
+
+```
+<python> -m Code.Dynamic_War_Manager.Source.Test.Scenario_Baseline --capture out.json
+<python> -m Code.Dynamic_War_Manager.Source.Test.Scenario_Baseline --compare Code/Dynamic_War_Manager/Source/Test/baseline/scenario_baseline.json
+<python> -m Code.Dynamic_War_Manager.Source.Test.Scenario_Baseline --compare <json> --only 'S34'
+<python> -m Code.Dynamic_War_Manager.Source.Test.Scenario_Baseline --compare <a.json> --against <b.json> [--summary] [--ignore postures|actual_etas|fuel_events]
+```
+
+- **Sonde veloci**: un processo per unità di scenario (`multiprocessing` fork; esempi in
+  `Rapporti/Sonde_BI_Accensione/`, `Rapporti/Sonde_S34_Copertura/`). Sulla VM la cattura scende da ~17 a ~10 minuti.
+- **Verifica parziale per blocco** (lavori lunghi): solo i moduli di test toccati e vicini, e il confronto `--only`
+  sugli scenari vicini; suite e confronto completi solo a fine lavoro. `oc-developer` **non** può lanciare
+  `Scenario_Baseline --compare --only`: il confronto parziale lo fa la sessione principale.
+
+---
+
+## 7. Regole tecniche vincolanti (da `AGENTS.md`)
+
+- **Mai lavorare in un git worktree**: import assoluti + PYTHONPATH fanno eseguire ai test il codice del checkout
+  principale, con esiti falsi. Se uno strumento crea un worktree (es. un agente "remoto" che ripiega in locale), fermarsi
+  e controllare `git worktree list`.
+- Import sempre con il percorso completo: `from Code.Dynamic_War_Manager.Source.X.Y import Z`.
+- **Determinismo**: nel DES solo l'RNG di sessione, mai il modulo `random` globale; non cambiare l'ordine delle
+  estrazioni se il piano non lo dice.
+- Ogni regola nuova del motore sta dietro un interruttore con default = comportamento precedente.
+- Core indifferente al simulatore (§1).
+- **Mai spacciare valori inventati per dati tarati**: ogni costante stimata è dichiarata come stima, nel codice
+  (commento) e nel rapporto. Precisazione dell'utente (2026-12-04): la regola riguarda le **armi e i sistemi reali**;
+  i valori delle armi fittizie di test (`test:*`) possono essere inventati, purché dichiarati come valori fittizi di test.
+- Test: le classi base condivise **non** ereditano da `unittest.TestCase`; il logger si mocka come negli altri test,
+  es. `patch("Code.Dynamic_War_Manager.Source.Asset.XXX.logger", MagicMock())`.
+- Agenti esecutori: niente `git push`, `git stash`, `git reset --hard`, switch di altri branch, `git config`,
+  installazione di pacchetti, `git add -A` (si aggiungono i file per nome: nella root ci sono cartelle non tracciate
+  dell'utente, es. `Analysis/WIKI_LLM_SIMULATION/RAW/...`).
+
+---
+
+## 8. Proprietà dei file (chi scrive cosa)
+
+| File | Scrive | Gli altri |
+|---|---|---|
+| `.claude/` (memoria, agenti, hook), `CLAUDE.md` | solo Claude Code con modello Claude | leggono se il compito lo cita |
+| `AGENTS.md`, `.opencode/`, `opencode.json`, `.githooks/`, `tools/ai/` | l'utente (o Claude su sua richiesta) | sola lettura |
+| `Analysis/Document/Proposta_*.md` | l'agente che pianifica | sola lettura: è il contratto |
+| `Analysis/Document/Rapporti/` | ogni agente il proprio file | — |
+| `Analysis/Document/Bozze/` | `oc-writer`; `Bozze/Ricerca_*_oc-researcher.md` solo `oc-researcher` | — |
+| `Analysis/Document/Manuale_Motore_DES/` | `des-manual-writer` | sola lettura |
+| codice e test | l'esecutore, **solo sul proprio branch** | — |
+| stato del progetto (Stato, Piano §5, F4, memoria), merge | **solo la sessione principale**, dopo la verifica | un esecutore scrive "fatto" solo nel proprio rapporto |
+
+Applicazione tecnica per gli agenti non-Claude: `opencode.json` nega la scrittura dei file riservati e i comandi
+pericolosi; l'hook `pre-commit` (attivo quando `MULTILLM_AGENT` è impostata, cioè sotto `oc`, `claude-local`,
+`claude-or`) rifiuta i commit fuori da `ai/*` o sui file riservati; `commit-msg` aggiunge il trailer `AI-Agent:`. Gli
+agenti Claude (`des-*`) hanno questi limiti **solo come istruzione** nel testo: verificare sempre (es. il
+`des-manual-writer` ha usato `sed -i` e script Python contro l'istruzione, il 2026-12-04).
+
+---
+
+## 9. Agenti, modelli e comandi
+
+### 9.1 Agenti Claude Code (`.claude/agents/`, piano Pro dell'utente)
+
+| Agente | Compito | Modello in uso (deroga dal 2026-12-03, §9.5) |
+|---|---|---|
+| `des-planner` | analisi e **Proposta** con piano eseguibile senza altre decisioni; può eseguire sonde; non tocca il codice | Opus 5.5 high |
+| `des-developer` | esegue una Proposta approvata su `ai/des-<tema>`, test, `verifica.sh`, rapporto, commit sul branch | Opus 5.5 high |
+| `des-manual-writer` | manuale DES e guida concettuale (solo `Manuale_Motore_DES/`) | Opus 5.5 medium |
+
+Si lanciano dalla sessione Claude con lo strumento Agent, passando sempre `model: "opus"` (il frontmatter dice ancora
+`sonnet` per developer e manuale). Agenti generici: `Explore` per ricerche ampie nel codice.
+
+### 9.2 Agenti OpenCode (`.opencode/agents/`, crediti OpenRouter o modello locale)
+
+| Agente | Modello predefinito | Scrive | Committa | Comando |
+|---|---|---|---|---|
+| `oc-planner` | DeepSeek V4 Pro 0813 high | solo `Proposta_*.md` | no | `/piano <richiesta>` |
+| `oc-developer` | DeepSeek V4 Pro 0813 high | codice, test, rapporto | sì, solo `ai/*` | `/esegui <Proposta>` |
+| `oc-reviewer` | GLM 5.3 high | solo `Revisione_*.md` | no | `/rivedi <branch> <Proposta>` |
+| `oc-debugger` | DeepSeek V4 Pro 0813 high | solo `Diagnosi_*.md` | no | `/diagnosi <sintomo>` |
+| `oc-writer` | DeepSeek V4.1 Flash high | bozze e `.md` non riservati, rapporto | sì, solo `ai/*` | `/bozza <tema>` |
+| `oc-researcher` | DeepSeek V4.1 Flash high | solo `Bozze/Ricerca_*_oc-researcher.md`; **unico con il web** | no | `/ricerca <tema e compito>` |
+| `oc-helper` | Qwen3.8 27B locale su Game_PC | su conferma | no | — |
+
+- L'**utente** lancia gli agenti OpenCode in un terminale, nel repo: TUI `oc` e poi `/esegui <Proposta>`, oppure
+  `oc run --command esegui <Proposta>`. I comandi usano **sempre** il modello dell'agente (`-m` è ignorato con
+  `--command`, verificato). Per un altro modello: `oc run --agent oc-developer -m <provider/modello> "<compito>"`.
+- Revisione e diagnosi non cambiano il working tree.
+- `oc-helper` non è disponibile durante una conversione pdf2md su Game_PC (errore 503 "Pc_GAME occupato").
+- OpenCode resta sulla **1.19.x**: niente upgrade alla 2.x finché è beta (decisione dell'utente).
+- Permessi effettivi di un agente, a costo zero: `opencode debug agent <nome>`.
+- `oc-ui-developer` (agente globale) è disattivato nel progetto.
+
+### 9.3 Tabella dei ruoli (primario / alternative; modelli Claude solo nel piano Pro, mai via OpenRouter)
+
+| Ruolo | Primario | Alternative |
+|---|---|---|
+| regista (orchestratore) | sessione principale Claude (oggi Opus 5.5, `.claude/settings.json` fissa ancora Sonnet: l'utente non vuole cambiarlo) | — |
+| planner difficile | `des-planner` Opus high | `oc-planner` GLM 5.3; `oc-planner` V4 Pro |
+| planner normale | `oc-planner` V4 Pro | `oc-planner` GLM 5.3 |
+| developer difficile (RNG, interruttori, zone grigie) | `des-developer` (Opus high) | `oc-developer` V4 Pro; GLM 5.3 |
+| developer normale (piano preciso, diff in appendice) | `oc-developer` V4 Pro | V4.1 Flash (provato su piani a testi esatti) |
+| revisore | `oc-reviewer` GLM 5.3 (famiglia diversa dall'esecutore) | V4 Pro se l'esecutore era GLM |
+| debugger | `oc-debugger` V4 Pro | GLM 5.3; Opus high nel Pro |
+| writer | `des-manual-writer` per il manuale | `oc-writer` V4.1 Flash (bozze); `oc-helper` |
+| lavoro meccanico | `oc-helper` locale | V4.1 Flash (Game_PC spento) |
+
+### 9.4 Costi (deleghe OpenCode)
+
+- Fanno fede **solo** i costi di OpenRouter (Logs/Sessions, CSV di Activity): `oc stats`/`oc export` in passato
+  sottostimavano. Registro: `Rapporti/Costi_Deleghe.md` (data, delega, modello, fornitore, richieste, costo reale, note).
+- `bin/oc` sceglie il fornitore più economico sul mix reale di token (`scripts/prezzi_fornitori.py`, file locale
+  `~/.local/share/opencode/routing.local.json`, rigenerato ogni 30 minuti). I prezzi dei fornitori cambiano anche
+  nell'arco della giornata.
+- A ogni delega: dal CSV si calcola il mix reale del modello principale e si lancia
+  `python3 ~/Sviluppo/ai-multimodel/scripts/prezzi_fornitori.py --mostra --mix <non_cache>,<cache>,<output>`; si riferisce
+  all'utente solo se la testa della graduatoria cambia.
+- Ordini di grandezza misurati: un blocco di esecuzione di `oc-developer` 0,2-0,5 $; un lavoro intero diviso in blocchi
+  1,2-1,9 $; una revisione GLM 0,4-0,6 $; una ricerca web su V4.1 Flash ~0,03 $. Il costo cresce col contesto
+  accumulato: blocchi piccoli e sessioni nuove per blocco.
+- Un planner Opus high su una Proposta dura 17-30 minuti e consuma 300-500 mila token del piano Pro.
+
+### 9.5 Blocchi dei controlli di sicurezza dei modelli Anthropic (stato al 2026-12-04)
+
+- Il 2026-12-03 i controlli di sicurezza (`[general_harms]`, falsi positivi: il progetto è un gioco) hanno fermato
+  subagenti su Sonnet 5.5 e Fable 5.2 e la sessione principale su Sonnet; su Opus 5.5 gli stessi compiti erano passati.
+  L'utente ha inviato un `/feedback` (testo nella memoria `feedback_subagenti_opus_safeguards.md`).
+- Il **2026-12-04** è stato bloccato anche **`des-developer` su Opus 5.5** (request ID `req_011ChgY3PoaaViEuFVprymLi`) a
+  metà esecuzione. Lo stesso giorno planner e manual-writer su Opus erano andati a buon fine.
+- Regola: dopo un blocco, l'orchestratore riferisce all'utente (messaggio e request ID), verifica che cosa l'agente ha
+  lasciato (`git status`, `git diff`, processi, `verifica.sh <job> status`), **non completa lui il lavoro** e propone:
+  rilancio, passaggio a un agente OpenCode con compito mirato, o pausa per il `/feedback`.
+- L'utente ha detto che, se i blocchi persistono, rivaluterà l'intero sistema basato su Anthropic: questo documento
+  esiste anche per quel caso.
+
+---
+
+## 10. Ciclo di lavoro standard
+
+### 10.1 Dalla richiesta alla Proposta
+1. Capire la richiesta; se tocca il motore, serve una Proposta. Proporre `compito -> agente, modello, motivo` e
+   attendere conferma.
+2. Il compito del planner contiene: contesto (commit, Proposte precedenti, decisioni già prese), che cosa coprire, che
+   cosa non toccare, i vincoli del §7, la richiesta di distinguere [M]/[V]/[S], le decisioni aperte numerate, un piano a
+   blocchi piccoli con verifica per blocco, conteggio dei test atteso, esito atteso del confronto e, se possibile, il
+   diff completo in appendice verificato con `git apply --check`.
+3. Al ritorno: controllare di persona le affermazioni principali sul codice (righe citate, valori dei registri, vincoli
+   di test), `git apply --check` dell'appendice, `git diff -- Code` vuoto, nessun processo rimasto attivo.
+
+### 10.2 Decisioni
+4. Presentare le decisioni **una per volta** (§12) e registrarle subito in memoria (o dove deciso, §13).
+5. Commit della Proposta (e delle sonde) nel branch di lavoro, con le decisioni nel messaggio di commit.
+
+### 10.3 Delega dell'esecuzione
+6. `git switch -c ai/<des|oc>-<tema>` dal branch di lavoro.
+7. Claude: lancio di `des-developer` con il compito (decisioni prese, branch, verifiche ed esito attesi, regole di
+   fermata, file da non toccare, rapporto, commit senza `git add -A`, niente push/merge/stash). OpenCode: l'utente lancia
+   `/esegui <Proposta>`.
+8. Durante l'esecuzione la sessione principale **non tocca il working tree** (memoria compresa).
+
+### 10.4 Verifica prima di integrare (mai fidarsi del solo rapporto)
+- `git log --format='%h %s%n%(trailers:key=AI-Agent)' <base>..<branch>`, `git diff --stat <base>..<branch>`,
+  `git status`, `git stash list` vuota.
+- Diff del codice confrontato con l'appendice della Proposta (righe `+`/`-` identiche) o comunque letto: almeno il
+  codice nuovo principale.
+- Suite e confronto **rieseguiti** con `verifica.sh` e confrontati con l'esito atteso della Proposta.
+- Nessun file riservato toccato.
+- Solo OpenCode: modello effettivo della sessione (`oc session list`, `oc export <id>` → `modelID`, da riportare nel
+  messaggio di merge); fornitore e quantizzazione reali dal CSV di Activity di OpenRouter (`provider_name`); costo e
+  qualità in `Rapporti/Costi_Deleghe.md`.
+
+### 10.5 Integrazione e chiusura
+9. Merge nel branch di lavoro (messaggio: Proposta, agente e modello effettivo).
+10. Se il confronto ha esecuzioni nuove o cambiate: rapporto delle esecuzioni (`Rapporti/<tema>_Esecuzioni_*.md`) e
+    **fotografia nuova installata dall'utente**.
+11. Documenti di stato (sessione principale): `Stato_Progetto_DES.md` (§1-§3), `F4_Differenze_Scenari.md` (sezione del
+    lavoro), `Piano_Implementazione_Missione.md` §5 (una riga).
+12. Manuale: delega a `des-manual-writer` con i punti indicati dalla Proposta (di solito §4.8 o simile); al ritorno
+    verifica a campione delle righe citate e del diff, poi commit.
+13. Memoria aggiornata (§13), commit. Push **solo su richiesta**.
+
+Lavori paralleli: sono sicuri se gli agenti scrivono file diversi (es. planner e manual-writer insieme), mai due
+esecuzioni di suite o confronto contemporanee, mai un agente che scrive mentre un esecutore lavora sullo stesso albero.
+
+---
+
+## 11. Interruttori: criterio e ciclo di vita
+
+1. **Nascita**: la regola nuova entra spenta (default = comportamento precedente); scenari di prova con varianti
+   `_on`/`_off` che forzano lo stato.
+2. **Accensione**: Proposta di accensione, sonda delle esecuzioni cambiate, decisione dell'utente, fotografia nuova se
+   cambia qualcosa (es. BI 2026-12-01, VA 2026-12-03).
+3. **Pulizia**: l'interruttore si **tiene** solo se lo stato precedente è un'**alternativa valida** (due modelli entrambi
+   legittimi); si **elimina** se la regola nuova sostituisce una soluzione sbagliata o superata. La criticità dei dati
+   (stime) non è un motivo per tenerlo. La pulizia toglie la costante, i rami morti e le varianti `_off`, con fotografia
+   nuova decisa dall'utente. Una rimozione per volta.
+4. Pendente: scrivere questo criterio in `AGENTS.md` (decisione dell'utente).
+
+Interruttori oggi (`Stato_Progetto_DES.md` §2): `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`, `VA_ENGAGEMENT_ALTITUDE_BAND`,
+`F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS`: tutti accesi. FP, L1 e BI non hanno più
+interruttore.
+
+---
+
+## 12. Comunicazione con l'utente
+
+- **Italiano**, frasi chiare, niente gergo interno non spiegato. Ogni sigla (DES, CPA, FP, BI, VA, SAM...) con il
+  significato **tra parentesi** alla prima comparsa di ogni risposta e di ogni documento; un glossario in testa a ogni
+  Proposta.
+- **Decisioni una per volta**. Per ciascuna: che cosa si decide e perché conta, i ruoli in gioco (lanciatore,
+  bersaglio, intercettore, osservatore), un **esempio concreto**, opzioni con pro e contro, **una raccomandazione**
+  motivata rispetto alla regola voluta dall'utente (non rispetto alla comodità della fotografia). L'utente può anche
+  scrivere le scelte nella Proposta accanto a "scelta utente:" (leggerle con grep).
+- Spiegare i termini del DES: "finestra" = finestra di contatto; "passaggio" = intervallo nel volume proprio;
+  "candidato" = occasione di tiro dell'osservatore contro un bersaglio (non il bersaglio).
+- **Mai affermare fatti sul codice non letti**; distinguere ciò che si è verificato da ciò che dichiara un agente.
+  Riferire i numeri letti, mai stimati. Se qualcosa è fallito o non è stato eseguito, dirlo.
+- Quando l'utente corregge un principio (es. le armi fittizie, §7), accettare la correzione, aggiornare la
+  raccomandazione e registrarlo.
+- Proposte di delega in una riga `compito -> agente, modello, motivo`, con conferma esplicita.
+
+---
+
+## 13. Stato e memoria
+
+- **Memoria di Claude**: `.claude/memory/` (nel repo, collegata con un symlink a
+  `~/.claude/projects/-home-marco-Sviluppo-Warfare-Model/memory/`). Indice `MEMORY.md` (una riga per file, sezione
+  "Start here" con i punti di ripresa); 104 file: `project_*` (stato e decisioni per tema), `feedback_*` (come
+  lavorare), `reference_*` (riferimenti esterni). Ogni file ha un frontmatter (`name`, `description`, `metadata.type`)
+  e collegamenti `[[nome]]`.
+- **Regola vigente** (`CLAUDE.md`): la memoria la scrive **solo una sessione Claude Code con modello Claude**. Le
+  sessioni con backend non-Claude (`claude-local`, `claude-or`) hanno la memoria automatica disattivata e non devono
+  scriverla; le informazioni prodotte da agenti non-Claude entrano in memoria solo dopo la verifica di Claude.
+- **Se l'orchestratore non è Claude**: può e deve **leggere** la memoria (è la fonte più ricca delle decisioni
+  passate), ma la regola gli vieta di scriverla. Dove tenere allora i punti di ripresa e le decisioni è una
+  **decisione aperta per l'utente [D]**; finché non decide, l'orchestratore propone all'utente un file di stato nel
+  repo (per esempio una sezione di ripresa in `Stato_Progetto_DES.md` o un file dedicato in `Analysis/Document/`) e
+  chiede conferma prima di crearlo. Gli hook gli impediscono comunque di committare sui file riservati.
+- Che cosa si registra a ogni passo: decisioni dell'utente (con data e codice della decisione, es. `Q-S34C-4 = no`),
+  commit e merge, esiti verificati (suite, confronto), che cosa non è stato verificato, prossime attività in ordine,
+  lezioni sul modo di lavorare (con il perché).
+- Non si registra ciò che git o i documenti già contengono, né il contenuto restituito da servizi esterni.
+- Le note di ripresa hanno sempre la **data assoluta** e la **macchina**; quelle superate si marcano "(superata)".
+
+---
+
+## 14. Stato attuale (2026-12-04, fine sessione ProArt) e prossime attività
+
+**Fatto e pushato**
+- Regola **VA** (quota nel volume d'ingaggio: l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma)
+  **accesa di default** dal 2026-12-03 (merge `08c87ff1`): suite 4982 OK, confronto identico su 1203, nessuna fotografia
+  nuova. Documenti aggiornati (`dab4e470`), manuale aggiornato (`a657e8b9`).
+- Proposta **`Proposta_Scenari_S34_Copertura_Quota.md`** (`0a0dea5d`) con sonde in `Rapporti/Sonde_S34_Copertura/`:
+  copre i buchi di prova della VA con tre unità nuove con armi reali: S34-FLOOR (limite inferiore, Osa 9M33 25-5000 m,
+  A-10C), S34-NAVAL (fasce navali, CV-59: RIM-7M 15-6000 m e Mk-15 Phalanx 0-1500 m), S34-CEIL (tetto `max_target_z`,
+  F-15C/F-14A contro MiG-25PD sopra e sotto i 18 km, AIM-54A 24,8 km). Decisioni dell'utente: Q-S34C-1 = A (tre unità
+  nuove dopo S34-BAND), Q-S34C-2 = completa (9 varianti x 4 semi = 36 esecuzioni nuove), Q-S34C-3 = default (nessun
+  patch dell'interruttore), Q-S34C-4 = no (vedi punto 5 sotto), Q-S34C-5 = SP-1..SP-7 confermate, Q-S34C-6 =
+  `des-developer` Opus high.
+- Esecuzione su **`ai/des-s34-copertura`** **interrotta** dai controlli di sicurezza (§9.5). Commit WIP `8b969e93`
+  (fatto dalla sessione principale su richiesta dell'utente): diff identico all'Appendice A (396 righe), suite
+  `Ran 4993 OK (skipped=7)`. **Mancano**: confronto, rapporto, commit finale dell'esecutore. Branch pushato.
+
+**Prossime attività, in ordine** (proporre e attendere conferma per ciascuna)
+1. **Completare S34** su `ai/des-s34-copertura`: confronto con `verifica.sh` (atteso: le 1203 esecuzioni identiche +
+   36 NEW tutte in S34-FLOOR/NAVAL/CEIL, 0 CHANGED, 0 MISSING), rapporto
+   `Rapporti/Rapporto_S34_Copertura_Quota_<agente>.md`, commit. Raccomandato `oc-developer` con compito mirato
+   (`oc run --agent oc-developer "<compito>"`), in alternativa rilancio di `des-developer` su Opus.
+2. **Verifica e merge** (§10.4-10.5); fotografia nuova da **1239** esecuzioni installata **dall'utente**; documenti
+   (Stato, F4, Piano §5) e manuale (capitolo 09 §8.4/§8.14, capitolo 10 §9.1: buchi di S34 chiusi).
+3. **Ritocchi segnalati** dal manual-writer: in `09_Validazione.md` `TestAirDefenceTargetRule` 12 → 9 e
+   `Test_Engagement_Resolver.py` 376 → 382 test definiti; commento stantio a `Engagement_Resolver.py:1928` ("Oggi c'e'
+   solo la SFERA").
+4. **Pulizia dell'interruttore VA** (Proposta separata, spunti in `Proposta_VA_Accensione.md` §7; togliere le varianti
+   `_off` di S34-BAND; fotografia nuova dell'utente).
+5. **Futuro deciso**: Proposta separata per dare portate e fasce **fittizie dichiarate** alle armi di test
+   (`Scenario_Fixtures.py:804-813`), così che le regole agiscano anche negli scenari vecchi (fino a 263 esecuzioni
+   cambiate anche a VA spenta, a blocchi, fotografia nuova). **Non** migrare gli scenari vecchi ai registri reali (si
+   perderebbe l'isolamento fra motore e dati); nuovi scenari con armi reali man mano che le regole lo richiedono.
+6. Proporre all'utente un `/feedback` per il blocco di Opus del 2026-12-04 (request ID in §9.5).
+
+**Altri pendenti** (`Stato_Progetto_DES.md` §3-§5): fonte per la Pd al bordo 0,2; passaggio del rilevamento fra
+sessioni; D-5 nella scelta della rotta; eliminare o tenere gli interruttori D-5, PB e VA; chiamante di produzione del
+ciclo di campagna (gerarchia C2, mai iniziata); logistica F8d; orizzonte radar; prova dei diagrammi Mermaid in
+Obsidian (utente; anche D76 e D15); commento stantio `Test_Session_Scenarios_S35.py:215` ("8 varianti"); nota wiki
+sulla rete multistrato (attende il via dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
+Logistica/`, `.../The Theater-Level Campaign Model_pdf2md/`, `.../modelli decisionali/`): non toccarli.
+
+---
+
+## 15. Trappole note
+
+| Trappola | Che cosa fare |
+|---|---|
+| Worktree (anche creato da uno strumento "remoto") | mai; controllare `git worktree list` |
+| `venv/` sul ProArt rotto; niente venv sulla VM | lasciar scegliere `verifica.sh`; per i test singoli usare l'interprete che stampa |
+| Suite e confronto in parallelo | mai; uno dopo l'altro |
+| Agente che committa con `git add -A` | aggiungere i file per nome; controllare `git status` dopo |
+| Agente che usa `git stash` o `sed -i` contro le istruzioni | controllare `git stash list` vuota e il diff |
+| Rapporto con numeri arrotondati o non eseguiti | rieseguire suite e confronto di persona |
+| Modifiche al repo (anche memoria) mentre un esecutore lavora | aspettare la fine dell'esecutore |
+| `oc run --command ... -m` | `-m` è ignorato: usare `--agent ... -m` |
+| `oc-developer` e `Scenario_Baseline --compare --only` | negato: lo fa la sessione principale |
+| Ordine di `UNITS` | le cinque unità S36 devono restare in coda |
+| `Vehicle_Data.py` con `STAMPA=True` | all'import stampa tabelle e genera PDF |
+| Game_PC occupato da pdf2md | `oc-helper` non disponibile (503) |
+| Proposta con date nei commenti del diff | se la delega parte un altro giorno, decidere se aggiornarle |
+| Controlli di sicurezza del fornitore del modello | §9.5: riferire, non completare il lavoro dell'agente |
+| Push | solo su richiesta esplicita dell'utente; se bloccato, l'utente usa `! git push` |
+
+---
+
+## 16. Glossario essenziale
+
+| Sigla / termine | Significato |
+|---|---|
+| DES | *discrete event simulation*, simulazione a eventi discreti: il motore delle sessioni virtuali |
+| CPA / TCPA | *closest point of approach* / tempo del massimo avvicinamento: base dei contatti analitici |
+| Pd | probabilità di scoperta di un sensore |
+| D-5 | regola della permanenza nel volume (*dwell*): un bersaglio che resta troppo poco nel volume non viene scoperto (`D5_DWELL_TIME`) |
+| PB | Pd al bordo della portata ricalibrata a 0,2, stima senza fonte (`PD_EDGE_RECALIBRATION`) |
+| FP | rilevamento per passaggio nella portata propria (regola senza interruttore dal 2026-11-13) |
+| BI | bersagli intercettabili dalle difese aeree: una difesa aerea ferma solo i colpi che il suo dominio può considerare bersagli (senza interruttore dal 2026-12-03) |
+| VA | quota nel volume d'ingaggio: volume = sfera ∩ fascia di quota dell'arma, valutato nel tempo, con rinvio della decisione (`VA_ENGAGEMENT_ALTITUDE_BAND`) |
+| L1 | regola del risolutore d'ingaggio sul lanciatore come bersaglio immediato della difesa dai missili (rivista e senza interruttore dal 2026-11-25) |
+| F0-F9 | fasi del piano della Missione (`Piano_Implementazione_Missione.md`) |
+| G0-G5 | lavori sul *bingo* carburante e sulle rotte di rientro |
+| S1-S36 | serie di scenari di prova del DES |
+| Unità / variante / seme / esecuzione | gruppo di scenari nella fotografia / configurazione dentro l'unità / seme dell'RNG / una combinazione catturata |
+| Fotografia (baseline) | `Test/baseline/scenario_baseline.json`: esiti di riferimento di tutte le esecuzioni |
+| IDENTICAL / CHANGED / NEW / MISSING | esiti del confronto per esecuzione |
+| ESITO | riga finale di `verifica.sh` da cui si leggono i numeri |
+| Proposta | piano di intervento `Proposta_*.md`, contratto dell'esecutore |
+| Rapporto / Revisione / Diagnosi | documenti degli agenti in `Rapporti/` |
+| Sonda | script di misura del planner (`Rapporti/Sonde_*`), uscite in `.ai-run/` |
+| Interruttore | costante booleana di modulo che attiva una regola nuova (§11) |
+| [V] [M] [S] [I] [D] | verificato, misurato, stima, inferito, decisione dell'utente |
+| Fire control di test / dei registri | scelta dell'arma con la tabella fittizia `SHOTS` / con i registri d'arma reali |
+
+---
+
+## 17. Riferimenti rapidi
+
+- Regole: `AGENTS.md`, `CLAUDE.md`, `opencode.json`, `.opencode/agents/*.md`, `.opencode/commands/*.md`,
+  `.claude/agents/*.md`, `.githooks/pre-commit`, `.githooks/commit-msg`.
+- Verifiche: `tools/ai/verifica.sh`, `Code/Dynamic_War_Manager/Source/Test/Scenario_Baseline.py`,
+  `Code/Dynamic_War_Manager/Source/Test/Scenario_Fixtures.py`.
+- Stato: `Analysis/Document/Stato_Progetto_DES.md`, `Analysis/Document/Piano_Implementazione_Missione.md` §5,
+  `Analysis/Document/F4_Differenze_Scenari.md`, `.claude/memory/MEMORY.md`.
+- Proposte recenti: `Proposta_VA_Accensione.md`, `Proposta_Scenari_S34_Copertura_Quota.md`,
+  `Proposta_BI_Pulizia_Interruttore.md`, `Proposta_L1_Pulizia_Interruttore.md`, `Proposta_Pd_Bordo_Portata.md`,
+  `Proposta_Dwell_Estensione_DW9.md`.
+- Modelli dei rapporti: `Analysis/Document/Rapporti/TEMPLATE.md`; costi: `Analysis/Document/Rapporti/Costi_Deleghe.md`.
+- Manuale: `Analysis/Document/Manuale_Motore_DES/Manuale_Motore_DES.md` (indice), `09_Validazione.md` (test e
+  fotografia), `10_Limiti_Estensioni_Divergenze.md` (limiti e divergenze), `Guida_Concettuale_DES.md` (per un
+  responsabile di progetto).
+- Sistema multi-LLM: `~/Sviluppo/ai-multimodel/docs/Guida_Uso_Agenti.md` (procedura di delega §6, comandi §7,
+  Claude Code con modello non-Claude §8, Game_PC §9).
+- Memorie chiave: `feedback_model_effort_delegation.md`, `feedback_subagenti_opus_safeguards.md`,
+  `feedback_presentazione_decisioni.md`, `feedback_interruttori_criterio.md`,
+  `feedback_oc_blocchi_piccoli_verifica_parziale.md`, `feedback_verifica_mix_a_ogni_delega.md`,
+  `feedback_parallel_agents_verification.md`, `feedback_core_simulator_agnostic.md`, `project_dev_environment.md`,
+  `project_opencode_costi_misurati.md`, `reference_permessi_agenti_push.md`, `project_va_accensione.md`.
