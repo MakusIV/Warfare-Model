@@ -11,4 +11,4 @@ stato attuale e prossime attivita' (§14), trappole, glossario. Scritto in vista
 sistema basato su Anthropic (v. [[feedback-subagenti-opus-safeguards]]).
 
 **How to apply:** a ogni chiusura di lavoro importante aggiornare il §14 (stato) e, se cambiano regole/agenti/modelli,
-le sezioni 9-11. Il documento NON sostituisce `AGENTS.md`; un rimando da `AGENTS.md` va chiesto all'utente (file suo).
+le sezioni 9-11. Il documento NON sostituisce `AGENTS.md`; rimando da `AGENTS.md` (sezione 'Il progetto') AGGIUNTO su richiesta dell'utente il 2026-12-04.

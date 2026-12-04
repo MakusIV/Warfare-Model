@@ -12,6 +12,9 @@ nella lingua del codice circostante.
   asset, logica tattica/strategica, pianificatori); test in `Code/Dynamic_War_Manager/Source/Test/`.
 - Documenti in `Analysis/Document/`: i piani di intervento sono i file `Proposta_*.md`.
 - Repo pubblico su GitHub, usato da piu' macchine (ProArt P16, VM osboxes) sincronizzate con git.
+- **Orchestratore** (sessione principale che dialoga con l'utente, delega e verifica, con qualunque modello): prima di
+  riprendere la gestione legge `Analysis/Document/Istruzioni_Orchestratore_LLM.md` (struttura del progetto, ciclo di
+  lavoro, agenti, stato e prossime attivita'). Gli agenti esecutori non ne hanno bisogno: per loro valgono queste regole.
 
 ## Verifiche: sempre con `tools/ai/verifica.sh`
 Suite completa e confronto con la "fotografia" girano in background, **mai in parallelo tra loro**
