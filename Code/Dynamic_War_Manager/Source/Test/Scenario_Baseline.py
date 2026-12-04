@@ -202,6 +202,10 @@ ogni variante fissa da se' l'interruttore): 32 esecuzioni nuove; nessuna voce nu
 non cambiava le esecuzioni esistenti; l'accensione del 2026-12-03 (`Proposta_VA_Accensione.md`, sonda in
 `Rapporti/VA_Esecuzioni_Cambiate.md`) non ne cambia nessuna: nelle altre unita' con la fire control dei registri gli
 aerei restano alla quota di partenza, e nessuna scelta d'arma, nessun istante di tiro e nessun rinvio cambia.
+La copertura della quota (`Proposta_Scenari_S34_Copertura_Quota.md`) non cambia le esecuzioni esistenti; aggiunge le
+unita' S34-FLOOR (limite inferiore del 9M33), S34-NAVAL (fasce di RIM-7M e Mk-15 della CV-59) e S34-CEIL (tetto
+`max_target_z` degli AAM), 3 varianti e 4 seed ciascuna, con l'interruttore al default: 36 esecuzioni nuove; nessuna
+voce nuova nel riassunto. Stanno prima del blocco S36, che resta in coda.
 
 ## Rilevamento per passaggio dopo la FP
 
@@ -443,6 +447,14 @@ UNITS: Sequence[Tuple[str, str, str, Optional[Tuple[str, ...]], Callable]] = (
     ('S34-BAND', 'Test_Session_Scenarios_S34', 'TestS34AltitudeBand', None,
      _by_occurrence('level_off', 'level_on', 'climb_off', 'climb_on', 'descend_off', 'descend_on',
                     'late_descend_off', 'late_descend_on')),
+    # ── S34 (VA: copertura della quota, Proposta_Scenari_S34_Copertura_Quota.md; interruttore al default) — nomi stabili.
+    # Prima del blocco S36, che deve restare in coda (TestS36BaselineDetections) ──
+    ('S34-FLOOR', 'Test_Session_Scenarios_S34', 'TestS34AltitudeFloor', None,
+     _by_occurrence('low', 'sink', 'popup')),
+    ('S34-NAVAL', 'Test_Session_Scenarios_S34', 'TestS34NavalBand', None,
+     _by_occurrence('skim', 'high', 'dive')),
+    ('S34-CEIL', 'Test_Session_Scenarios_S34', 'TestS34AircraftCeiling', None,
+     _by_occurrence('above', 'descend', 'phoenix')),
     # ── S33 (FP: un'occasione di rilevamento per passaggio nel volume proprio; dal blocco di pulizia FP solo le
     # varianti accese) — in coda, nomi stabili ──
     ('S33-PASSES', 'Test_Session_Scenarios_S33', 'TestS33DetectionPerPass', None,
