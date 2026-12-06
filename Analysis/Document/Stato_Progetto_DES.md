@@ -1,8 +1,9 @@
 # Stato del progetto DES — decisioni aperte e tarature da fare
 
 > **Istantanea del 2026-11-24** (aggiornata il 2026-12-01 per la BI accesa e il 2026-12-03 per la pulizia
-> dell'interruttore BI e per la VA accesa: §1, §2, §3 n. 1, 2 e 7), branch
-> `analysis/dce-dcs-persistence`, commit `ed29b263`. Questo documento **invecchia in pochi
+> dell'interruttore BI e per la VA accesa: §1, §2, §3 n. 1, 2 e 7; il 2026-12-06 per la S34 copertura
+> quota: §1 e §2), branch
+> `analysis/dce-dcs-persistence`. Questo documento **invecchia in pochi
 > giorni**: va riletto con la data in testa e aggiornato quando una decisione viene presa. Non fa parte della
 > [Guida concettuale](Manuale_Motore_DES/Guida_Concettuale_DES.md), che lo cita soltanto (sezione 12.9).
 > Fonte dei contenuti: Manuale DES, capitolo 9 (§9.1, §9.3, §9.4, §9.6) e memoria di progetto; nessun numero di questo
@@ -31,6 +32,13 @@
 - **Aggiornamento 2026-12-03 (sera)**: regola VA (quota nel volume d'ingaggio) **accesa di default**
   (`Proposta_VA_Accensione.md`, merge `08c87ff1`): suite **4982** OK (7 saltati), confronto con la fotografia
   `IDENTICAL` (1203), nessuna fotografia nuova. Tutte le regole nuove sono ora accese.
+- **Aggiornamento 2026-12-06**: **S34 copertura quota** (`Proposta_Scenari_S34_Copertura_Quota.md`, decisioni
+  Q-S34C-1..6): tre unita' di test con armi reali dei registri (S34-FLOOR limite inferiore, S34-NAVAL fasce
+  navali, S34-CEIL tetto `max_target_z`) che chiudono i buchi di prova della VA. Suite **4993** OK (7 saltati),
+  confronto **1203 identiche + 36 NEW** nelle sole tre unita' (0 cambiate, 0 mancanti), come atteso. Esecuzione
+  pilota completa con agenti OpenCode (`oc-developer` GLM-5.3 high + QA `oc-qa` DeepSeek V4 Pro high, COMPLETO).
+  **Resta da parte tua l'installazione della fotografia nuova da 1239 esecuzioni** (fino ad allora il confronto
+  dà exit code 1 con 36 differenze attese).
 - **Che cosa serve da te**: le decisioni della sezione 3 (fonte per lo 0,2, passaggio del
   rilevamento fra sessioni, ordine di priorità del lavoro dati) e la prova dei diagrammi in Obsidian (sezione 5).
 
@@ -43,7 +51,7 @@ precedente come default e si accende solo con una decisione esplicita (accenderl
 |---|---|---|---|
 | `D5_DWELL_TIME` | permanenza nel volume (D-5): un bersaglio che attraversa il volume per troppo poco tempo non viene scoperto | **ACCESO** dal 2026-11-18 | dati `dwell_time_s` per 53 modelli, 24 stime [S] |
 | `PD_EDGE_RECALIBRATION` | probabilità di scoperta al bordo della portata a **0,2** (prima 0,5) | **ACCESO** dal 2026-11-20 | 0,2 è una **stima senza fonte** [S], scelta dell'utente; cambiate 716 esecuzioni su 1219 |
-| `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **ACCESO** dal 2026-12-03 | 0 esecuzioni cambiate su 1203 (la regola agisce solo nelle varianti `_on` di S34, che la accendono da sole, e in campagna con la fire control dei registri); eliminazione dell'interruttore da decidere, dopo la Proposta sui buchi di copertura di S34 **[D]** |
+| `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **ACCESO** dal 2026-12-03 | 0 esecuzioni cambiate su 1203 (la regola agisce solo nelle varianti `_on` di S34, che la accendono da sole, e in campagna con la fire control dei registri); buchi di copertura chiusi il 2026-12-06 con le unità S34-FLOOR/NAVAL/CEIL (36 NEW, 0 cambiate; fotografia nuova da 1239 da installare); eliminazione dell'interruttore da decidere **[D]** |
 | `F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS` | politica d'armi per missione, regole di bersaglio, fuoco su posizione, stato «in corso» | **ACCESI** | decisioni delle fasi F7/F8, 2026-10 |
 
 Il rilevamento per passaggio nella portata propria (FP) non ha più interruttore dal 2026-11-13: è una regola sempre attiva.

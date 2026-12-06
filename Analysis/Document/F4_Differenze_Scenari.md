@@ -2944,3 +2944,48 @@ Proposta: `Proposta_VA_Accensione.md` (Q-VA-1 = A, Q-VA-2 = (a), Q-VA-3 = (a), Q
 
 ### Stato
 VA ACCESA dal 2026-12-03, interruttore ancora presente (varianti `_off` di S34 e test a regola spenta da togliere con la pulizia, dopo la Proposta sui buchi di S34).
+
+---
+
+## S34 copertura quota (2026-12-06)
+
+**Base del confronto**: fotografia di 1203 esecuzioni (`402da00b`, VA accesa). **Dopo**: nessuna riga del
+motore cambia; tre unita' nuove di test con armi REALI dei registri che coprono i buchi di prova della VA
+(`Proposta_Scenari_S34_Copertura_Quota.md`, decisioni Q-S34C-1..6 dell'utente del 2026-12-04:
+Q-S34C-1 = A tre unita' dopo S34-BAND, Q-S34C-2 = completa 9 varianti x 4 semi, Q-S34C-3 = default
+nessun patch, Q-S34C-4 = no fire control di test invariata, Q-S34C-5 = SP-1..SP-7, Q-S34C-6 =
+`oc-developer`).
+
+### Le unita' nuove (36 esecuzioni, tutte NEW)
+
+- **S34-FLOOR** (12): limite INFERIORE di quota; Osa 9M33 (fascia 25-5000 m [S, registro]) contro A-10C;
+  varianti `low` (sotto la fascia), `sink` (scende sotto), `popup` (sale dentro la fascia e spara sopra i 25 m),
+  x semi 0-3. L'Osa rileva ma non spara finche' il bersaglio e' sotto il limite.
+- **S34-NAVAL** (12): fasce delle armi navali; CV-59 USS Forrestal, copie dei registri RIM-7M Sea Sparrow
+  (15-6000 m) e Mk-15 Phalanx (0-1500 m) [S, copie dichiarate]; varianti `skim` (raso mare: solo il Phalanx),
+  `high` (sopra le fasce: la nave vede ma non spara), `dive` (in picchiata dentro la fascia della Sea Sparrow),
+  x semi 0-3.
+- **S34-CEIL** (12): tetto assoluto `max_target_z` delle armi d'aereo; F-15C con AIM-9M (tetto 18 000 m) e
+  F-14A con AIM-54A Phoenix (24 800 m) contro un MiG-25PD a 19 000/17 000 m; varianti `above` (sopra i 18 km:
+  l'F-15C vede ma non spara), `descend` (il MiG scende dentro la sfera dell'AIM-9M), `phoenix` (solo l'F-14A
+  spara l'AIM-54), x semi 0-3.
+
+### Verifica (2026-12-06, tutti i numeri letti dagli ESITI)
+
+- Confronto: `UNCHANGED (1203)`, `compared 1239 runs: 36 difference lines` → **36 NEW nelle sole tre unita',
+  0 CHANGED, 0 MISSING**, come l'esito atteso della Proposta (§5.6/§5.8). Exit code 1: resta finché l'utente
+  non installa la fotografia nuova da **1239** esecuzioni.
+- Suite: `Ran 4993 tests in 611.164s`, `OK (skipped=7)` (rieseguita dalla sessione principale prima del merge).
+- Test mirati (QA): `Test_Session_Scenarios_S34` `Ran 20 tests OK` (9 esistenti + 11 nuovi), guardia
+  `TestS36BaselineDetections` `Ran 2 tests OK`.
+- Codice: diff **+395/-1** identico all'Appendice A della Proposta (WIP `8b969e93`, `des-developer` Opus
+  interrotto; completamento confronto/rapporto/commit `fc04f411` di `oc-developer` GLM-5.3 high). QA di
+  completezza: `QA_S34_Copertura_Quota_oc-qa.md` (GLM-5.3 low, fuori tabella ruoli) e
+  `QA_S34_Copertura_Quota_oc-qa_v4pro.md` (DeepSeek V4 Pro high, verifica indipendente), entrambe COMPLETO e
+  convergenti.
+
+### Stato
+Merge del 2026-12-06 nel branch di lavoro. Fotografia nuova da 1239: da installare da parte dell'UTENTE.
+Restano aperti: pulizia dell'interruttore VA (varianti `_off` di S34-BAND) e, in futuro, portate/fasce fittizie
+dichiarate alle armi di test (`Scenario_Fixtures.py:804-813`, decisione Q-VA-2 (a) del 2026-12-03, ripresa
+`Proposta_Scenari_S34_Copertura_Quota.md` §5.10/futuro deciso).

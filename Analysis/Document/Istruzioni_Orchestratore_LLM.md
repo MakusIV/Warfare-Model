@@ -482,54 +482,52 @@ interruttore.
 
 ---
 
-## 14. Stato attuale (2026-12-04, fine sessione ProArt) e prossime attività
-
-**Configurazione degli agenti (2026-12-06, ProArt; F3 del piano OpenCode)**: `oc-orchestratore`, `oc-explorer`, `oc-qa`
-e i comandi `/qa`, `/esplora`; modelli dai livelli `.opencode/livelli/`. Prova reale: `oc run` senza agente apre
-l'orchestratore, che delega a `oc-explorer` in background e riferisce l'esito. Prossimo passo del piano: **F4**, un
-ciclo pilota completo guidato da `oc-orchestratore` su un compito vero e piccolo (`/piano` → `/esegui` → `/qa` →
-`/rivedi` → integrazione), preceduto dal controllo dell'effort `low` dell'orchestratore (piano OpenCode §4.5).
-Le attività del motore sotto restano valide.
+## 14. Stato attuale (2026-12-06, ProArt, pilota F4-V5 completato) e prossime attività
 
 **Fatto e pushato**
-- Regola **VA** (quota nel volume d'ingaggio: l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma)
-  **accesa di default** dal 2026-12-03 (merge `08c87ff1`): suite 4982 OK, confronto identico su 1203, nessuna fotografia
-  nuova. Documenti aggiornati (`dab4e470`), manuale aggiornato (`a657e8b9`).
-- Proposta **`Proposta_Scenari_S34_Copertura_Quota.md`** (`0a0dea5d`) con sonde in `Rapporti/Sonde_S34_Copertura/`:
-  copre i buchi di prova della VA con tre unità nuove con armi reali: S34-FLOOR (limite inferiore, Osa 9M33 25-5000 m,
-  A-10C), S34-NAVAL (fasce navali, CV-59: RIM-7M 15-6000 m e Mk-15 Phalanx 0-1500 m), S34-CEIL (tetto `max_target_z`,
-  F-15C/F-14A contro MiG-25PD sopra e sotto i 18 km, AIM-54A 24,8 km). Decisioni dell'utente: Q-S34C-1 = A (tre unità
-  nuove dopo S34-BAND), Q-S34C-2 = completa (9 varianti x 4 semi = 36 esecuzioni nuove), Q-S34C-3 = default (nessun
-  patch dell'interruttore), Q-S34C-4 = no (vedi punto 5 sotto), Q-S34C-5 = SP-1..SP-7 confermate, Q-S34C-6 =
-  `des-developer` Opus high.
-- Esecuzione su **`ai/des-s34-copertura`** **interrotta** dai controlli di sicurezza (§9.5). Commit WIP `8b969e93`
-  (fatto dalla sessione principale su richiesta dell'utente): diff identico all'Appendice A (396 righe), suite
-  `Ran 4993 OK (skipped=7)`. **Mancano**: confronto, rapporto, commit finale dell'esecutore. Branch pushato.
+- **Pilota S34 copertura quota COMPLETATO e MERGIATO** (2026-12-06, merge nel branch di lavoro
+  `analysis/dce-dcs-persistence`): tre unita' di test con armi reali (S34-FLOOR/NAVAL/CEIL, 36 esecuzioni NEW)
+  che chiudono i buchi di prova della VA, da `Proposta_Scenari_S34_Copertura_Quota.md` (decisioni Q-S34C-1..6).
+  Codice nel WIP `8b969e93` (Appendice A applicata da `des-developer` Opus, interrotto dai safeguards il
+  2026-12-04); completamento (confronto, rapporto `Rapporto_S34_Copertura_Quota_oc-developer.md`, commit
+  `fc04f411`) da `oc-developer` GLM-5.3 high (Go); QA di completezza doppia (`QA_S34_Copertura_Quota_oc-qa.md`
+  GLM-5.3 low, fuori tabella ruoli perche' la TUI era aperta senza livello, e `QA_S34_Copertura_Quota_oc-qa_v4pro.md`
+  DeepSeek V4 Pro high, verifica indipendente), entrambe COMPLETO. Verifica del principale: suite `Ran 4993
+  OK (skipped=7)` e confronto `UNCHANGED (1203)` + `compared 1239 runs: 36 difference lines` (36 NEW nelle
+  tre unita', 0 CHANGED, 0 MISSING) **rieseguiti di persona** prima del merge. Documenti aggiornati
+  (Stato §1-§2, F4 sezione "S34 copertura quota", Piano §5 riga, Costi_Deleghe).
+- **RESTA ALL'UTENTE**: installare la fotografia nuova da **1239** esecuzioni (fino ad allora il confronto
+  dà exit code 1 con le 36 differenze attese). Il manuale NON e' stato aggiornato (decisione dell'utente
+  2026-12-06: in Warfare-Model non si usano agenti Claude; il manuale si decide dopo).
+
+**Lezioni del pilota** (F4-V5): verificare il modello effettivo della sessione DELL'ESEUTTORE con
+`oc session export` (il campo `model` va letto dalla sessione del sotto-agente, non dalla propria di
+wrapping); un QA lanciato da una TUI aperta senza livello (`opencode` invece di `oc`) gira sul modello
+di default effort low, non quello della tabella: controllare sempre il modello prima di fidarsi del
+rapporto; il confronto parziale `Scenario_Baseline --compare --against` e' negato agli agenti: il
+comando del piano va dato alla sessione principale.
 
 **Prossime attività, in ordine** (proporre e attendere conferma per ciascuna)
-1. **Completare S34** su `ai/des-s34-copertura`: confronto con `verifica.sh` (atteso: le 1203 esecuzioni identiche +
-   36 NEW tutte in S34-FLOOR/NAVAL/CEIL, 0 CHANGED, 0 MISSING), rapporto
-   `Rapporti/Rapporto_S34_Copertura_Quota_<agente>.md`, commit. Raccomandato `oc-developer` con compito mirato
-   (`oc run --agent oc-developer "<compito>"`), in alternativa rilancio di `des-developer` su Opus.
-2. **Verifica e merge** (§10.4-10.5); fotografia nuova da **1239** esecuzioni installata **dall'utente**; documenti
-   (Stato, F4, Piano §5) e manuale (capitolo 09 §8.4/§8.14, capitolo 10 §9.1: buchi di S34 chiusi).
-3. **Ritocchi segnalati** dal manual-writer: in `09_Validazione.md` `TestAirDefenceTargetRule` 12 → 9 e
-   `Test_Engagement_Resolver.py` 376 → 382 test definiti; commento stantio a `Engagement_Resolver.py:1928` ("Oggi c'e'
-   solo la SFERA").
-4. **Pulizia dell'interruttore VA** (Proposta separata, spunti in `Proposta_VA_Accensione.md` §7; togliere le varianti
-   `_off` di S34-BAND; fotografia nuova dell'utente).
-5. **Futuro deciso**: Proposta separata per dare portate e fasce **fittizie dichiarate** alle armi di test
-   (`Scenario_Fixtures.py:804-813`), così che le regole agiscano anche negli scenari vecchi (fino a 263 esecuzioni
-   cambiate anche a VA spenta, a blocchi, fotografia nuova). **Non** migrare gli scenari vecchi ai registri reali (si
-   perderebbe l'isolamento fra motore e dati); nuovi scenari con armi reali man mano che le regole lo richiedono.
-6. Proporre all'utente un `/feedback` per il blocco di Opus del 2026-12-04 (request ID in §9.5).
+1. **Fotografia nuova da 1239**: la installa l'utente; poi confronto di conferma `IDENTICAL 1239`.
+2. **Ritocchi segnalati** dal manual-writer: in `09_Validazione.md` `TestAirDefenceTargetRule` 12 → 9 e
+   `Test_Engagement_Resolver.py` 376 → 382 test definiti; commento stantio a `Engagement_Resolver.py:1928`
+   ("Oggi c'e' solo la SFERA"). Da eseguire con agenti OpenCode quando si decide il manuale.
+3. **Manuale DES**: da decidere con l'utente (capitolo 09 §8.4/§8.14, capitolo 10 §9.1: buchi di S34
+   chiusi; niente agenti Claude in Warfare-Model).
+4. **Pulizia dell'interruttore VA** (Proposta separata, spunti in `Proposta_VA_Accensione.md` §7; togliere
+   le varianti `_off` di S34-BAND; fotografia nuova dell'utente).
+5. **Futuro deciso**: Proposta separata per dare portate e fasce fittizie dichiarate alle armi di test
+   (`Scenario_Fixtures.py:804-813`), cosi' che le regole agiscano anche negli scenari vecchi (fino a 263
+   esecuzioni cambiate anche a VA spenta, a blocchi, fotografia nuova). **Non** migrare gli scenari vecchi
+   ai registri reali; nuovi scenari con armi reali man mano che le regole lo richiedono.
 
 **Altri pendenti** (`Stato_Progetto_DES.md` §3-§5): fonte per la Pd al bordo 0,2; passaggio del rilevamento fra
-sessioni; D-5 nella scelta della rotta; eliminare o tenere gli interruttori D-5, PB e VA; chiamante di produzione del
-ciclo di campagna (gerarchia C2, mai iniziata); logistica F8d; orizzonte radar; prova dei diagrammi Mermaid in
-Obsidian (utente; anche D76 e D15); commento stantio `Test_Session_Scenarios_S35.py:215` ("8 varianti"); nota wiki
-sulla rete multistrato (attende il via dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
-Logistica/`, `.../The Theater-Level Campaign Model_pdf2md/`, `.../modelli decisionali/`): non toccarli.
+sessioni; D-5 nella scelta della rotta; eliminare o tenere gli interruttori D-5, PB e VA; chiamante di
+produzione del ciclo di campagna (gerarchia C2, mai iniziata); logistica F8d; orizzonte radar; prova dei
+diagrammi Mermaid in Obsidian (utente; anche D76 e D15); commento stantio
+`Test_Session_Scenarios_S35.py:215` ("8 varianti"); nota wiki sulla rete multistrato (attende il via
+dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/Logistica/`,
+`.../The Theater-Level Campaign Model_pdf2md/`, `.../modelli decisionali/`): non toccarli.
 
 ---
 
