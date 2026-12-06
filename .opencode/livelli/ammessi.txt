@@ -1,0 +1,11 @@
+# Modelli ammessi SOLO in Warfare-Model, in aggiunta all'elenco globale di ai-multimodel
+# (opencode/livelli/ammessi.txt). Stessa sintassi: fnmatch su provider/modello, "!" esclude.
+# Docs di ai-multimodel: Piano_OpenCode_Harness.md §4.3; Manuale_Sistema_Multi-LLM.md §7.
+
+# OpenCode Zen, gratuiti a tempo (decisione dell'utente del 2026-12-06). Solo oc-researcher, solo dati pubblici,
+# sempre con ripiego su Go. Dichiarano zero retention e nessun addestramento; fornitore non dichiarato.
+# Regola del progetto per i modelli che usano i dati per addestrare: ammissibili solo se TUTTO cio' che l'agente puo'
+# leggere e' gia' pubblico (repo pubblico, web), mai le cartelle fuori da git come Analysis/WIKI_LLM_SIMULATION/RAW/.
+# Nessuno e' ammesso finche' non si decide il singolo modello.
+opencode/deepseek-v4.1-flash-free
+opencode/hy4-flash-free
