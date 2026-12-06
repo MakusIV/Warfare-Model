@@ -69,3 +69,10 @@ engine's air-defence interception rules (Markdown plan + Python tests).
 **2026-12-04 (ProArt)**: l'utente ha deciso di NON portare `.claude/settings.json` a `opus` (resta `"model": "sonnet"`;
 la sessione principale gira su Opus per scelta `/model` dell'utente). Sua posizione: se il blocco dei safeguards
 persiste, va rivalutato l'intero sistema basato su Anthropic. Non riproporre il cambio di settings.json.
+
+**2026-12-04 (ProArt): bloccato anche OPUS 5.5.** des-developer Opus high (esecuzione di
+`Proposta_Scenari_S34_Copertura_Quota.md`, branch `ai/des-s34-copertura`) fermato dai safeguards `[general_harms]`,
+request id `req_011ChgY3PoaaViEuFVprymLi`, a meta' lavoro: diff applicato (== Appendice A, verificato), suite `Ran 4993
+OK (skipped=7)` (ESITO letto da me), confronto/rapporto/commit NON fatti. Prima nello stesso giorno des-planner e
+des-manual-writer su Opus erano andati a buon fine. Regola: dopo un blocco, la sessione principale non fa il lavoro
+dell'agente; si chiede all'utente (rilancio, oc-developer, /feedback).

@@ -3,7 +3,7 @@
 Indice compatto (2026-10-23). Descrizioni estese e sessioni precedenti al 2026-10-13: [archivio_indice_dettagliato.md](archivio_indice_dettagliato.md).
 
 ## Start here
-- [2026-12-04: manuale VA FATTO (`a657e8b9`, non pushato), Proposta buchi S34 in corso (des-planner). PRIMA: RIPRESA ProArt 2026-12-03 sera: VA ACCESA (merge `08c87ff1`, suite 4982 OK, confronto IDENTICAL 1203, verificato), documenti fatti (`dab4e470`), NON pushato; PROSSIMO: manuale (des-manual-writer Opus medium), Proposta buchi S34, pulizia interruttore VA](project_va_accensione.md) — LEGGERE PER PRIMO
+- [RIPRESA ProArt 2026-12-04 fine sessione: manuale VA fatto (`a657e8b9`); Proposta S34 copertura quota decisa (`0a0dea5d`); esecuzione su `ai/des-s34-copertura` INTERROTTA dai safeguards (anche Opus), WIP `8b969e93` (suite 4993 OK, confronto/rapporto mancanti); PUSHATO; PROSSIMO: completare S34 (oc-developer racc.), merge, fotografia 1239 (utente)](project_va_accensione.md) — LEGGERE PER PRIMO
 - [RIPRESA osboxes 2026-12-03: BI CHIUSA — pulizia mergiata (`93d0967b`), fotografia 1203 (`402da00b`), documenti (`e386fe24`) e manuale (`81131f57`) fatti, PUSHATO; Sonnet subagenti bloccati dai safeguards -> Opus; PROSSIMO: VA o altri pendenti](project_bi_blocco3_punti_aperti.md) — LEGGERE PER PRIMO: sezione 'RIPRESA (osboxes 2026-12-03)'
 - [Agente remoto = ripiego locale in worktree (non usarlo); sonde e suite parallele per unita'/modulo sulla VM](feedback_agente_remoto_e_sonde_parallele.md)
 - [RIPRESA ProArt 2026-11-25 notte: L1 rivista CHIUSA (accesa, fotografia 1219 nuova `79e500e9`, pulizia FATTA e mergiata `bbaa61c1`, manuale e documenti `34d4fda8`, interruttore eliminato; suite 4991 OK, confronto IDENTICAL 1219; PUSHATO a fine sessione); PROSSIMO: BI, VA, pendenti (bozze guida, cartelle RAW)](project_l1_revisione_decisioni.md) — LEGGERE PER PRIMO: sezione 'RIPRESA (ProArt 2026-11-25 notte)'
@@ -90,6 +90,7 @@ Indice compatto (2026-10-23). Descrizioni estese e sessioni precedenti al 2026-1
 - [Campaign_State](project_campaign_persistence.md) · [Mobile/Military 2026-05-22](project_asset_military_2026_05_22.md) · [UML](project_uml_generation.md)
 
 ## Riferimenti esterni
+- [Istruzioni per un orchestratore LLM (2026-12-04)](reference_istruzioni_orchestratore.md) — `Analysis/Document/Istruzioni_Orchestratore_LLM.md`; aggiornare il §14 a ogni chiusura
 - [DCS: classificazione dell'FPS-117 e degli asset 'attivi' non vehicle/ship/aircraft](reference_dcs_attivi_fps117.md) — GROUND_UNIT attiva; documento Google con punti dubbi; resta da verificare la categoria nell'editor
 - [WIKI_LLM_SIMULATION](reference_wiki_llm_simulation.md) — per questioni concettuali
 - [Sabin, Simulating War](reference_philip_sabin_simulating_war.md) — Force/Space/Time/Command, Igo-Ugo

@@ -1,8 +1,6 @@
 ---
 description: Esecutore di Warfare-Model. Implementa un piano Proposta_*.md gia' approvato, scrive i test, esegue suite e confronto con tools/ai/verifica.sh, scrive il rapporto e committa sul proprio branch ai/oc-*.
 mode: all
-model: openrouter/deepseek/deepseek-v4-pro-0813
-variant: high
 steps: 180
 permission:
   edit:
@@ -21,9 +19,11 @@ permission:
   bash:
     "*": deny
     "bash tools/ai/verifica.sh*": allow
-    "*python3 -m unittest*": allow
-    '*python3 -c "import py_compile; py_compile.compile(*doraise=True)"*': allow
-    "*python3 -c 'import py_compile; py_compile.compile(*doraise=True)'*": allow
+    "python3 -m unittest*": allow
+    ".direnv/python-3.12/bin/python3 -m unittest*": allow
+    "venv/bin/python3 -m unittest*": allow
+    'python3 -c "import py_compile; py_compile.compile(*doraise=True)"': allow
+    "python3 -c 'import py_compile; py_compile.compile(*doraise=True)'": allow
     "git status*": allow
     "git diff*": allow
     "git log*": allow

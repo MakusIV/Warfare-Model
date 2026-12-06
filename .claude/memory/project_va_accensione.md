@@ -1,6 +1,6 @@
 ---
 name: project-va-accensione
-description: "Accensione della regola VA (quota nel volume d'ingaggio): Proposta scritta (9f0e4f71), Q-VA-1 = A decisa il 2026-12-03, restano Q-VA-2..4; buchi di copertura S34 in Proposta separata"
+description: "RIPRESA 2026-12-04: S34 copertura quota WIP su ai/des-s34-copertura (safeguards); VA: accensione della regola VA (quota nel volume d'ingaggio): Proposta scritta (9f0e4f71), Q-VA-1 = A decisa il 2026-12-03, restano Q-VA-2..4; buchi di copertura S34 in Proposta separata"
 metadata:
   node_type: memory
   type: project
@@ -8,7 +8,26 @@ metadata:
   modified: 2026-12-03T21:34:57.753Z
 ---
 
-## AGGIORNAMENTO ProArt 2026-12-04
+## RIPRESA (fine sessione ProArt 2026-12-04) — LEGGERE PER PRIMO
+**Fatto oggi**: manuale VA (`a657e8b9`); Proposta `Proposta_Scenari_S34_Copertura_Quota.md` + sonde + decisioni
+Q-S34C-1..6 (`0a0dea5d`); esecuzione su `ai/des-s34-copertura` INTERROTTA: des-developer Opus fermato dai safeguards
+(`req_011ChgY3PoaaViEuFVprymLi`). Commit WIP `8b969e93` (sessione principale, su richiesta dell'utente): diff == Appendice
+A (396 righe +/-), suite `Ran 4993 OK (skipped=7)` (ESITO letto da me). PUSHATI entrambi i branch.
+**PROSSIMO (in ordine, proporre e attendere conferma)**:
+1. Completare l'esecuzione S34 su `ai/des-s34-copertura`: confronto (`verifica.sh confronto`, atteso 1203 identiche +
+   36 NEW in S34-FLOOR/NAVAL/CEIL, 0 CHANGED/MISSING), rapporto `Rapporti/Rapporto_S34_Copertura_Quota_<agente>.md`,
+   commit. Mia raccomandazione: oc-developer con compito mirato (`oc run --agent oc-developer "<compito>"`, testo da
+   preparare), oppure rilancio des-developer Opus (rischio blocco). Il principale NON fa il lavoro dell'agente bloccato.
+2. Verifica CLAUDE.md (diff, codice nuovo, suite e confronto rieseguiti), merge in `analysis/dce-dcs-persistence`;
+   fotografia nuova da 1239 SOLO l'utente; poi documenti (Stato, F4, Piano §5) e manuale (S34 nuove unita').
+3. Ritocchi segnalati dal manual-writer: 09 `TestAirDefenceTargetRule` 12 -> 9, `Test_Engagement_Resolver` 376 -> 382;
+   commento stantio `Engagement_Resolver.py:1928` ("Oggi c'e' solo la SFERA").
+4. Pulizia dell'interruttore VA (Proposta separata, Proposta_VA_Accensione §7).
+5. Futuro (deciso Q-S34C-4): Proposta separata per portate/fasce FITTIZIE dichiarate alle armi di test.
+6. Safeguards: anche Opus bloccato; l'utente valuta di rivalutare il sistema basato su Anthropic; `/feedback` con il
+   request ID da proporre (v. [[feedback-subagenti-opus-safeguards]]).
+
+## AGGIORNAMENTO ProArt 2026-12-04 (dettaglio)
 Punto 1 FATTO: manuale DES aggiornato per la VA accesa (des-manual-writer Opus medium), commit `a657e8b9`, NON pushato.
 Verificato a campione da me: diff di 05 (§4.37), righe `:638`, `:2098`, `:3469`, `:3479`, `:3510`, `:1935`,
 `Fire_Control.py:650`, `TestEngagementAltitude` 15, `Test_Engagement_Resolver.py` 382 `test_`. L'agente ha usato

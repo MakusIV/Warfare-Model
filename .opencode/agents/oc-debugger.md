@@ -1,8 +1,6 @@
 ---
 description: Diagnosi di Warfare-Model in sola lettura (fuori da Claude). Riproduce un fallimento (test, suite, confronto con la fotografia), ne isola la causa e propone una correzione minima SENZA applicarla; scrive solo Analysis/Document/Rapporti/Diagnosi_*.md.
 mode: all
-model: openrouter/deepseek/deepseek-v4-pro-0813
-variant: high
 steps: 80
 permission:
   edit:
@@ -35,7 +33,9 @@ permission:
     "ls*": allow
     "wc*": allow
     "bash tools/ai/verifica.sh*": allow
-    "*python3 -m unittest*": allow
+    "python3 -m unittest*": allow
+    ".direnv/python-3.12/bin/python3 -m unittest*": allow
+    "venv/bin/python3 -m unittest*": allow
     "git add*": deny
     "git commit*": deny
     "git push*": deny

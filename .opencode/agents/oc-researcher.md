@@ -1,8 +1,6 @@
 ---
 description: Ricercatore di dati tecnici di Warfare-Model (usa il web). Cerca specifiche di armi, sensori e sistemi su fonti pubbliche, le cita e attribuisce una confidenza; scrive solo una bozza Analysis/Document/Bozze/Ricerca_*_oc-researcher.md. Non tocca piani, codice, registri ne' manuale; non committa.
 mode: all
-model: openrouter/deepseek/deepseek-v4.1-flash
-variant: high
 steps: 100
 permission:
   edit:
@@ -34,6 +32,11 @@ permission:
     "pip*": deny
     "sudo*": deny
     "apt*": deny
+    "*WIKI_LLM_SIMULATION/RAW*": deny
+    "*WIKI_LLM_SIMULATION/*RAW*": deny
+    "grep -r*": deny
+    "grep -R*": deny
+  task: deny
   webfetch: allow
   websearch: allow
 ---

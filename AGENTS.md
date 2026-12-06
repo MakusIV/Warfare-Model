@@ -12,6 +12,10 @@ nella lingua del codice circostante.
   asset, logica tattica/strategica, pianificatori); test in `Code/Dynamic_War_Manager/Source/Test/`.
 - Documenti in `Analysis/Document/`: i piani di intervento sono i file `Proposta_*.md`.
 - Repo pubblico su GitHub, usato da piu' macchine (ProArt P16, VM osboxes) sincronizzate con git.
+- **Orchestratore** (sessione principale che dialoga con l'utente, delega e verifica): con qualunque harness e modello,
+  oggi l'agente OpenCode `oc-orchestratore` (`oc` nel repo lo apre di default) oppure una sessione Claude Code. Prima di
+  riprendere la gestione legge `Analysis/Document/Istruzioni_Orchestratore_LLM.md` (struttura del progetto, ciclo di
+  lavoro, agenti, stato e prossime attivita'). Gli agenti esecutori non ne hanno bisogno: per loro valgono queste regole.
 
 ## Verifiche: sempre con `tools/ai/verifica.sh`
 Suite completa e confronto con la "fotografia" girano in background, **mai in parallelo tra loro**
@@ -47,32 +51,47 @@ identiche/cambiate/nuove e' in `.ai-run/confronto.log` (cercalo con `grep -E '^(
 | File | Scrive | Gli altri agenti |
 |---|---|---|
 | `.claude/` (memoria di Claude, agenti, hook), `CLAUDE.md` | solo Claude Code con modello Claude | leggono solo se il compito lo cita |
-| `AGENTS.md`, `.opencode/`, `opencode.json`, `.githooks/`, `tools/ai/` | l'utente (o Claude su sua richiesta) | sola lettura |
+| `AGENTS.md`, `.opencode/` (agenti, comandi, `livelli/`), `opencode.json`, `.githooks/`, `tools/ai/` | l'utente (o Claude su sua richiesta) | sola lettura |
+| Stato: `Analysis/Document/Stato_Progetto_DES.md`, `Istruzioni_Orchestratore_LLM.md` (§14 e aggiornamenti), `F4_Differenze_Scenari.md`, `Piano_Implementazione_Missione.md`, `Rapporti/Costi_Deleghe.md`, `Rapporti/*_Esecuzioni_*.md` | l'orchestratore, dopo aver verificato il lavoro | sola lettura |
 | `Analysis/Document/Proposta_*.md` | l'agente che pianifica (`des-planner` o `oc-planner`) | sola lettura: e' il contratto |
-| `Analysis/Document/Rapporti/` | ogni agente il proprio file: `Rapporto_*` (esecutori), `Revisione_*` (`oc-reviewer`), `Diagnosi_*` (`oc-debugger`) | — |
+| `Analysis/Document/Rapporti/` | ogni agente il proprio file: `Rapporto_*` (esecutori), `QA_*` (`oc-qa`), `Revisione_*` (`oc-reviewer`), `Diagnosi_*` (`oc-debugger`) | — |
+| `Analysis/WIKI_LLM_SIMULATION/RAW/` | l'utente (materiale fuori da git) | gli agenti OpenCode non lo leggono (negato in `opencode.json`) |
 | `Analysis/Document/Bozze/` | `oc-writer` (bozze, poi integrate da `des-manual-writer` o dalla sessione principale); `Bozze/Ricerca_*_oc-researcher.md` solo `oc-researcher` (ricerche di dati sul web) | — |
 | `Analysis/Document/Manuale_Motore_DES/` | `des-manual-writer` | sola lettura |
 | codice e test | l'esecutore, **solo sul proprio branch** | — |
 
 ## Agenti OpenCode del progetto (`.opencode/agents/`)
-| Agente | Modello predefinito | Scrive | Committa | Comando |
-|---|---|---|---|---|
-| `oc-planner` | DeepSeek V4 Pro high | solo `Proposta_*.md` | no | `/piano <richiesta>` |
-| `oc-developer` | DeepSeek V4 Pro high | codice, test, rapporto | si', solo `ai/*` | `/esegui <Proposta>` |
-| `oc-reviewer` | GLM 5.3 high | solo `Revisione_*.md` | no | `/rivedi <branch> <Proposta>` |
-| `oc-debugger` | DeepSeek V4 Pro high | solo `Diagnosi_*.md` | no | `/diagnosi <sintomo>` |
-| `oc-writer` | DeepSeek V4.1 Flash high | bozze e documenti `.md` non riservati, rapporto | si', solo `ai/*` | `/bozza <tema>` |
-| `oc-researcher` | DeepSeek V4.1 Flash high (scelto il 2026-11-07 dopo la prova su 3 missili con GLM 5.3 e V4 Pro: qualita' pari o migliore, costo ~5 volte inferiore) | solo `Bozze/Ricerca_*_oc-researcher.md`; unico agente con accesso al web | no | `/ricerca <tema e compito>` |
-| `oc-helper` | Qwen3.8 27B locale (Game_PC; non disponibile durante una conversione pdf2md su Game_PC: 503 "Pc_GAME occupato") | su conferma | no | — |
+I modelli non stanno nei file degli agenti: li assegna il **livello** scelto al lancio, `oc` (= `oc --livello go`,
+abbonamento OpenCode Go) oppure `oc --livello or` (crediti OpenRouter), dai file `.opencode/livelli/<livello>.json`.
+`oc-helper` ha il modello fisso su Game_PC. Le alternative si provano con `oc run --agent <agente> -m <modello>`
+(anche con `--command`: `-m` prevale); i modelli ammessi sono in `ai-multimodel/opencode/livelli/ammessi.txt` piu'
+`.opencode/livelli/ammessi.txt` del progetto. Le famiglie si alternano: con il developer GLM, revisore Qwen e QA DeepSeek;
+con il developer DeepSeek, revisore e QA GLM.
 
-L'agente globale `oc-ui-developer` e' disattivato in questo progetto (`opencode.json`).
+| Agente | `oc` (Go) | `oc --livello or` | Scrive | Committa | Comando |
+|---|---|---|---|---|---|
+| `oc-orchestratore` (primary, predefinito) | GLM-5.3 low | GLM-5.3 low | documenti di stato (tabella sopra) | si', solo documenti fuori da `ai/*`; merge dopo conferma dell'utente | `oc` nel repo |
+| `oc-explorer` | DeepSeek V4.1 Flash low | V4.1 Flash low | niente | no | `/esplora <domanda>` |
+| `oc-planner` | Qwen4 Max high | DeepSeek V4 Pro 0813 high | solo `Proposta_*.md` | no | `/piano <richiesta>` |
+| `oc-developer` | GLM-5.3 high | DeepSeek V4 Pro 0813 high | codice, test, rapporto | si', solo `ai/*` | `/esegui <Proposta>` |
+| `oc-qa` | DeepSeek V4 Pro high | GLM-5.3 high | solo `QA_*.md` | no | `/qa <branch> <Proposta>` |
+| `oc-reviewer` | Qwen4 Max high | GLM-5.3 high | solo `Revisione_*.md` | no | `/rivedi <branch> <Proposta>` |
+| `oc-debugger` | DeepSeek V4 Pro high | V4 Pro 0813 high | solo `Diagnosi_*.md` | no | `/diagnosi <sintomo>` |
+| `oc-writer` | DeepSeek V4.1 Flash high | V4.1 Flash high | bozze e documenti `.md` non riservati, rapporto | si', solo `ai/*` | `/bozza <tema>` |
+| `oc-researcher` | DeepSeek V4.1 Flash high (alternative solo su dati pubblici: gratuiti di Zen in `.opencode/livelli/ammessi.txt`) | V4.1 Flash high | solo `Bozze/Ricerca_*_oc-researcher.md`; unico agente con accesso al web | no | `/ricerca <tema e compito>` |
+| `oc-helper` | Qwen3.8 27B locale (Game_PC; non disponibile durante una conversione pdf2md: 503 "Pc_GAME occupato") | idem | su conferma | no | — |
 
-Lo stato del progetto (decisioni, avanzamento, memoria) lo aggiorna **solo** la sessione principale di
-Claude, dopo aver verificato il lavoro: un agente esecutore non scrive mai "fatto/approvato" altrove che
-nel proprio rapporto.
+Alternative da provare (pilota F4, `ai-multimodel/docs/Piano_OpenCode_Harness.md` §3.3): planner GLM-5.4 (piani
+difficili), MiniMax M4; developer MiMo-V2.6-Pro, MiniMax M4; reviewer GLM-5.3; explorer GLM-5.3-Flash, MiMo-V2.6-Flash.
+Solo l'orchestratore lancia sotto-agenti (gli altri agenti hanno `task` negato); ogni lancio chiede conferma, tranne
+`oc-explorer`. L'agente globale `oc-ui-developer` e' disattivato in questo progetto (`opencode.json`).
+
+Lo stato del progetto (decisioni, avanzamento, documenti di stato) lo aggiorna **solo l'orchestratore**, dopo aver
+verificato il lavoro: un agente esecutore non scrive mai "fatto/approvato" altrove che nel proprio rapporto. La memoria
+di Claude (`.claude/memory/`) la scrive solo Claude Code con modello Claude; gli altri la leggono.
 
 ## Agenti esecutori non-Claude (OpenCode): flusso obbligatorio
-1. Lavori sul branch `ai/oc-<tema>` gia' creato dalla sessione principale. Controlla con
+1. Lavori sul branch `ai/oc-<tema>` gia' creato dall'orchestratore. Controlla con
    `git branch --show-current`; se sei su un altro branch, fermati e dillo.
 2. Segui il piano `Proposta_*.md` indicato nel compito. Non prendere decisioni di design che il piano non
    prende. Se il codice reale non corrisponde al piano (funzione inesistente, firma diversa, test che

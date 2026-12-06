@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "oc-orchestratore": { "model": "openrouter/z-ai/glm-5.3#low" },
+    "oc-explorer":      { "model": "openrouter/deepseek/deepseek-v4.1-flash#low" },
+    "oc-planner":       { "model": "openrouter/deepseek/deepseek-v4-pro-0813#high" },
+    "oc-developer":     { "model": "openrouter/deepseek/deepseek-v4-pro-0813#high" },
+    "oc-qa":            { "model": "openrouter/z-ai/glm-5.3#high" },
+    "oc-reviewer":      { "model": "openrouter/z-ai/glm-5.3#high" },
+    "oc-debugger":      { "model": "openrouter/deepseek/deepseek-v4-pro-0813#high" },
+    "oc-writer":        { "model": "openrouter/deepseek/deepseek-v4.1-flash#high" },
+    "oc-researcher":    { "model": "openrouter/deepseek/deepseek-v4.1-flash#high" }
+  }
+}

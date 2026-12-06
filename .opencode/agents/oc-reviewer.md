@@ -1,8 +1,6 @@
 ---
 description: Revisore indipendente di Warfare-Model (sola lettura). Esamina il diff di un branch ai/oc-* rispetto al piano Proposta_*.md e scrive solo il proprio rapporto di revisione.
 mode: all
-model: openrouter/z-ai/glm-5.3
-variant: high
 steps: 60
 permission:
   edit:
@@ -25,7 +23,9 @@ permission:
     "ls*": allow
     "wc*": allow
     "bash tools/ai/verifica.sh*": allow
-    "*python3 -m unittest*": allow
+    "python3 -m unittest*": allow
+    ".direnv/python-3.12/bin/python3 -m unittest*": allow
+    "venv/bin/python3 -m unittest*": allow
     "git push*": deny
     "git commit*": deny
     "git stash*": deny
