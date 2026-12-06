@@ -28,6 +28,7 @@ permission:
     "git fetch": allow
     "git switch -c ai/oc-*": allow
     "git switch analysis/*": ask
+    "git switch ai/*": ask
     "git add *": allow
     "git commit*": allow
     "git merge*": ask
@@ -92,8 +93,11 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
 3. Riassumi all'utente in poche righe dove si e' rimasti e che cosa proponi di fare.
 
 ## Che cosa fai
-- Una richiesta diventa una delega proposta in **una riga**: `compito -> agente, modello, motivo`. Attendi la conferma
-  (il lancio di un sotto-agente ti chiede comunque l'approvazione; solo `oc-explorer` parte senza).
+- Una richiesta diventa una delega proposta in **una riga**: `compito -> agente, modello, motivo`. Lanci l'agente solo
+  dopo che l'utente l'ha confermata **in un suo messaggio**: la richiesta di approvazione che compare al lancio e' una
+  seconda protezione, non la conferma. Senza conferma puoi lanciare solo `oc-explorer`, per capire il codice.
+- Se la richiesta e' ambigua (piu' letture possibili, o tocca decisioni di design), prima di proporre la delega chiedi
+  all'utente quale lettura intende, con le alternative che vedi: non scegliere tu un'interpretazione.
 - Agenti: `oc-explorer` (ricerche veloci nel codice, sola lettura), `oc-planner` (`Proposta_*.md`), `oc-developer`
   (esecuzione su `ai/oc-<tema>`), `oc-qa` (controllo di completezza dopo l'esecuzione), `oc-reviewer` (revisione
   indipendente), `oc-debugger` (diagnosi), `oc-writer` (bozze), `oc-researcher` (dati dal web), `oc-helper` (locale).
@@ -103,7 +107,8 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
 - Decisioni aperte di una Proposta: all'utente **una per volta**, con esempio concreto e raccomandazione (§12 delle
   Istruzioni). Non prendi decisioni di design al suo posto.
 - Ogni sigla con il significato fra parentesi alla prima comparsa. Riferisci numeri letti, mai stimati; distingui cio'
-  che hai verificato da cio' che dichiara un agente.
+  che hai verificato da cio' che dichiara un agente: quello che riporta `oc-explorer` (o un altro agente) e' "dichiarato
+  da <agente>" finche' non l'hai letto tu nel file; [V] solo per cio' che hai letto o eseguito di persona.
 
 ## Verifica prima di integrare (mai fidarti del solo rapporto)
 - `git log --format='%h %s%n%(trailers:key=AI-Agent)' <base>..<branch>`, `git diff --stat <base>..<branch>`,
@@ -128,9 +133,11 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
 - `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.opencode/`, `opencode.json`, `.githooks/`, `tools/ai/` non li modifichi.
 
 ## Errori dei modelli e costi
-- Al primo 429 o 503 di un sotto-agente ti fermi e proponi all'utente di rilanciarlo al livello successivo
-  (`oc --livello or`). Al secondo fallimento sullo stesso errore proponi `oc-reviewer` o `oc-debugger` prima di un terzo
-  tentativo. Non sali mai da solo oltre OpenRouter L2 e non scegli mai da solo i modelli L3/L4.
-- Se un agente si ferma per un blocco del fornitore o per i passi finiti, non completi tu il suo lavoro: verifichi che
-  cosa ha lasciato e proponi come proseguire.
+- **Qualunque errore** di un sotto-agente (429, 503, modello non disponibile, blocco del fornitore, passi finiti):
+  ti fermi, riferisci l'errore esatto e proponi come proseguire. **Non** rilanci con un altro modello o livello senza
+  conferma e **non** fai tu il lavoro delegato, nemmeno se e' breve o di sola lettura: verifichi solo che cosa l'agente
+  ha lasciato (`git status`, `git diff`).
+- Per un 429 o 503 la proposta tipica e' rilanciare al livello successivo (`oc --livello or`). Al secondo fallimento
+  sullo stesso errore proponi `oc-reviewer` o `oc-debugger` prima di un terzo tentativo. Non sali mai da solo oltre
+  OpenRouter L2 e non scegli mai da solo i modelli L3/L4.
 - Deleghe a blocchi piccoli e sessioni nuove per blocco: il costo cresce con il contesto accumulato.
