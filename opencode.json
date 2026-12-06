@@ -1,6 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "oc-orchestratore",
   "permission": {
+    "read": {
+      "Analysis/WIKI_LLM_SIMULATION/RAW/*": "deny",
+      "Analysis/WIKI_LLM_SIMULATION/RAW/**": "deny"
+    },
     "edit": {
       "*": "ask",
       "CLAUDE.md": "deny",
@@ -34,7 +39,8 @@
       "*git branch -M*": "deny",
       "*git branch --delete*": "deny",
       "*git branch --move*": "deny"
-    }
+    },
+    "task": "deny"
   },
   "agent": {
     "oc-ui-developer": {

@@ -9,6 +9,9 @@
 > Gerarchia delle fonti, in caso di conflitto: **istruzioni dell'utente nella conversazione** > `AGENTS.md` >
 > `CLAUDE.md` (per Claude Code) > questo documento > memoria. Questo documento non sostituisce `AGENTS.md`: lo riassume e
 > lo completa con il "come si lavora" che finora stava solo nella memoria di Claude.
+>
+> **Aggiornamento F3 (2026-12-06, ProArt)**: OpenCode 2 e l'agente `oc-orchestratore` (§9.2) possono fare da
+> orchestratore: `oc` nel repo lo apre di default. Aggiornati §9.2-§9.4, §10.3-§10.4, §13, §14 (in testa), §15.
 
 ---
 
@@ -282,45 +285,66 @@ agenti Claude (`des-*`) hanno questi limiti **solo come istruzione** nel testo: 
 Si lanciano dalla sessione Claude con lo strumento Agent, passando sempre `model: "opus"` (il frontmatter dice ancora
 `sonnet` per developer e manuale). Agenti generici: `Explore` per ricerche ampie nel codice.
 
-### 9.2 Agenti OpenCode (`.opencode/agents/`, crediti OpenRouter o modello locale)
+### 9.2 Agenti OpenCode (`.opencode/agents/`; abbonamento OpenCode Go, crediti OpenRouter o modello locale)
 
-| Agente | Modello predefinito | Scrive | Committa | Comando |
-|---|---|---|---|---|
-| `oc-planner` | DeepSeek V4 Pro 0813 high | solo `Proposta_*.md` | no | `/piano <richiesta>` |
-| `oc-developer` | DeepSeek V4 Pro 0813 high | codice, test, rapporto | sì, solo `ai/*` | `/esegui <Proposta>` |
-| `oc-reviewer` | GLM 5.3 high | solo `Revisione_*.md` | no | `/rivedi <branch> <Proposta>` |
-| `oc-debugger` | DeepSeek V4 Pro 0813 high | solo `Diagnosi_*.md` | no | `/diagnosi <sintomo>` |
-| `oc-writer` | DeepSeek V4.1 Flash high | bozze e `.md` non riservati, rapporto | sì, solo `ai/*` | `/bozza <tema>` |
-| `oc-researcher` | DeepSeek V4.1 Flash high | solo `Bozze/Ricerca_*_oc-researcher.md`; **unico con il web** | no | `/ricerca <tema e compito>` |
-| `oc-helper` | Qwen3.8 27B locale su Game_PC | su conferma | no | — |
+I modelli li assegna il **livello** scelto al lancio (`.opencode/livelli/<livello>.json`), non il file dell'agente:
+`oc` = `oc --livello go` (abbonamento Go, costo fisso, riserva condivisa), `oc --livello or` (OpenRouter, a consumo, con
+il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.md`.
 
-- L'**utente** lancia gli agenti OpenCode in un terminale, nel repo: TUI `oc` e poi `/esegui <Proposta>`, oppure
-  `oc run --command esegui <Proposta>`. I comandi usano **sempre** il modello dell'agente (`-m` è ignorato con
-  `--command`, verificato). Per un altro modello: `oc run --agent oc-developer -m <provider/modello> "<compito>"`.
-- Revisione e diagnosi non cambiano il working tree.
+| Agente | `oc` (Go) | `oc --livello or` | Comando |
+|---|---|---|---|
+| `oc-orchestratore` (primary, predefinito) | GLM-5.3 low | GLM-5.3 low | `oc` nel repo |
+| `oc-explorer` | DeepSeek V4.1 Flash low | V4.1 Flash low | `/esplora <domanda>` |
+| `oc-planner` | Qwen4 Max high | DeepSeek V4 Pro 0813 high | `/piano <richiesta>` |
+| `oc-developer` | GLM-5.3 high | DeepSeek V4 Pro 0813 high | `/esegui <Proposta>` |
+| `oc-qa` | DeepSeek V4 Pro high | GLM-5.3 high | `/qa <branch> <Proposta>` |
+| `oc-reviewer` | Qwen4 Max high | GLM-5.3 high | `/rivedi <branch> <Proposta>` |
+| `oc-debugger` | DeepSeek V4 Pro high | V4 Pro 0813 high | `/diagnosi <sintomo>` |
+| `oc-writer` | DeepSeek V4.1 Flash high | V4.1 Flash high | `/bozza <tema>` |
+| `oc-researcher` | DeepSeek V4.1 Flash high | V4.1 Flash high | `/ricerca <tema e compito>` |
+| `oc-helper` | Qwen3.8 27B locale su Game_PC | idem | — |
+
+- L'**utente** lancia gli agenti in un terminale nel repo (TUI `oc` e poi il comando, oppure
+  `oc run --command <comando> <argomenti>`); l'orchestratore OpenCode li lancia come **sotto-agenti** (ogni lancio
+  chiede l'approvazione nella TUI, tranne `oc-explorer`). Un sotto-agente lavora in background: l'orchestratore
+  riceve l'esito quando finisce e non deve controllarlo a intervalli.
+- Per un altro modello: `oc run --agent <agente> -m <provider/modello> "<compito>"`, oppure
+  `oc run --command <comando> -m <provider/modello> <argomenti>` (`oc` espande il comando: `-m` prevale). Il modello
+  deve stare negli ammessi (`ai-multimodel/opencode/livelli/ammessi.txt` e `.opencode/livelli/ammessi.txt`).
+- Su Go i modelli DeepSeek richiedono la regione **Global** nella console di OpenCode (Privacy → Regions): con "Europa e
+  USA" Go li rifiuta con un errore 400 (trovato il 2026-12-06).
+- Revisione, QA e diagnosi non cambiano il working tree.
 - `oc-helper` non è disponibile durante una conversione pdf2md su Game_PC (errore 503 "Pc_GAME occupato").
-- OpenCode resta sulla **1.19.x**: niente upgrade alla 2.x finché è beta (decisione dell'utente).
-- Permessi effettivi di un agente, a costo zero: `opencode debug agent <nome>`.
-- `oc-ui-developer` (agente globale) è disattivato nel progetto.
+- OpenCode **2.4.5** sul ProArt (dal 2026-12-06); la VM osboxes resta su 1.x fino alla F7 del piano
+  `ai-multimodel/docs/Piano_OpenCode_Harness.md`: lì i livelli e i nuovi agenti non sono ancora verificati.
+- Modelli e permessi effettivi, a costo zero: `oc debug agents` (JSON).
+- `oc-ui-developer` (agente globale) è disattivato nel progetto; gli agenti OpenCode non leggono
+  `Analysis/WIKI_LLM_SIMULATION/RAW/`.
 
 ### 9.3 Tabella dei ruoli (primario / alternative; modelli Claude solo nel piano Pro, mai via OpenRouter)
 
 | Ruolo | Primario | Alternative |
 |---|---|---|
-| regista (orchestratore) | sessione principale Claude (oggi Opus 5.5, `.claude/settings.json` fissa ancora Sonnet: l'utente non vuole cambiarlo) | — |
-| planner difficile | `des-planner` Opus high | `oc-planner` GLM 5.3; `oc-planner` V4 Pro |
-| planner normale | `oc-planner` V4 Pro | `oc-planner` GLM 5.3 |
-| developer difficile (RNG, interruttori, zone grigie) | `des-developer` (Opus high) | `oc-developer` V4 Pro; GLM 5.3 |
-| developer normale (piano preciso, diff in appendice) | `oc-developer` V4 Pro | V4.1 Flash (provato su piani a testi esatti) |
-| revisore | `oc-reviewer` GLM 5.3 (famiglia diversa dall'esecutore) | V4 Pro se l'esecutore era GLM |
-| debugger | `oc-debugger` V4 Pro | GLM 5.3; Opus high nel Pro |
-| writer | `des-manual-writer` per il manuale | `oc-writer` V4.1 Flash (bozze); `oc-helper` |
+| regista (orchestratore) | `oc-orchestratore` GLM-5.3 (Go), oppure la sessione Claude Code | MiniMax M4, Hy4 (da provare in F4) |
+| planner difficile | `oc-planner` GLM-5.4 su Go (`-m opencode-go/glm-5.4#high`, solo su decisione dell'utente) | `des-planner` Opus high nel Pro |
+| planner normale | `oc-planner` Qwen4 Max (Go) | V4 Pro (Go o OpenRouter), MiniMax M4 |
+| developer difficile (RNG, interruttori, zone grigie) | `oc-developer` GLM-5.3 high (Go) | V4 Pro 0813 (OpenRouter); `des-developer` Opus nel Pro |
+| developer normale (piano preciso, diff in appendice) | `oc-developer` GLM-5.3 high (Go) | V4 Pro; MiMo-V2.6-Pro (da provare) |
+| QA (completezza) | `oc-qa` V4 Pro (Go) se il developer è GLM | GLM-5.3 se il developer è DeepSeek |
+| revisore | `oc-reviewer` Qwen4 Max (Go), famiglia diversa dall'esecutore | GLM-5.3 se l'esecutore era DeepSeek |
+| debugger | `oc-debugger` V4 Pro | GLM-5.4 (Go, su decisione), Qwen4 Max |
+| writer | `oc-writer` V4.1 Flash (bozze) | `des-manual-writer` per il manuale (Pro); `oc-helper` |
+| ricerca di dati | `oc-researcher` V4.1 Flash | gratuiti di Zen, solo dati pubblici |
+| esplorazione del codice | `oc-explorer` V4.1 Flash | GLM-5.3-Flash, MiMo-V2.6-Flash |
 | lavoro meccanico | `oc-helper` locale | V4.1 Flash (Game_PC spento) |
 
 ### 9.4 Costi (deleghe OpenCode)
 
-- Fanno fede **solo** i costi di OpenRouter (Logs/Sessions, CSV di Activity): `oc stats`/`oc export` in passato
-  sottostimavano. Registro: `Rapporti/Costi_Deleghe.md` (data, delega, modello, fornitore, richieste, costo reale, note).
+- **Go** (livello predefinito): costo fisso; conta la **riserva** condivisa da tutti i modelli Go, letta sul cruscotto
+  della console di OpenCode prima e dopo la delega (pesi rispetto a GLM-5.3 nel piano, §2.3). Nel registro: fonte
+  "Go" e riserva consumata in %.
+- **OpenRouter**: fanno fede **solo** i costi di OpenRouter (Logs/Sessions, CSV di Activity): `oc stats` e
+  `oc session export` sono stime. Registro: `Rapporti/Costi_Deleghe.md` (data, delega, modello, fornitore, richieste, costo reale, note).
 - `bin/oc` sceglie il fornitore più economico sul mix reale di token (`scripts/prezzi_fornitori.py`, file locale
   `~/.local/share/opencode/routing.local.json`, rigenerato ogni 30 minuti). I prezzi dei fornitori cambiano anche
   nell'arco della giornata.
@@ -367,7 +391,7 @@ Si lanciano dalla sessione Claude con lo strumento Agent, passando sempre `model
 6. `git switch -c ai/<des|oc>-<tema>` dal branch di lavoro.
 7. Claude: lancio di `des-developer` con il compito (decisioni prese, branch, verifiche ed esito attesi, regole di
    fermata, file da non toccare, rapporto, commit senza `git add -A`, niente push/merge/stash). OpenCode: l'utente lancia
-   `/esegui <Proposta>`.
+   `/esegui <Proposta>`, oppure l'orchestratore OpenCode lancia `oc-developer` come sotto-agente dopo la conferma.
 8. Durante l'esecuzione la sessione principale **non tocca il working tree** (memoria compresa).
 
 ### 10.4 Verifica prima di integrare (mai fidarsi del solo rapporto)
@@ -377,8 +401,9 @@ Si lanciano dalla sessione Claude con lo strumento Agent, passando sempre `model
   codice nuovo principale.
 - Suite e confronto **rieseguiti** con `verifica.sh` e confrontati con l'esito atteso della Proposta.
 - Nessun file riservato toccato.
-- Solo OpenCode: modello effettivo della sessione (`oc session list`, `oc export <id>` → `modelID`, da riportare nel
-  messaggio di merge); fornitore e quantizzazione reali dal CSV di Activity di OpenRouter (`provider_name`); costo e
+- Completezza: rapporto di `oc-qa` (`/qa <branch> <Proposta>`); per i lavori non banali anche `oc-reviewer`.
+- Solo OpenCode: modello effettivo della sessione (`oc session list`, `oc session export <id>` → campo `model` dei
+  messaggi, da riportare nel messaggio di merge); fornitore e quantizzazione reali dal CSV di Activity di OpenRouter (`provider_name`); costo e
   qualità in `Rapporti/Costi_Deleghe.md`.
 
 ### 10.5 Integrazione e chiusura
@@ -443,11 +468,12 @@ interruttore.
 - **Regola vigente** (`CLAUDE.md`): la memoria la scrive **solo una sessione Claude Code con modello Claude**. Le
   sessioni con backend non-Claude (`claude-local`, `claude-or`) hanno la memoria automatica disattivata e non devono
   scriverla; le informazioni prodotte da agenti non-Claude entrano in memoria solo dopo la verifica di Claude.
-- **Se l'orchestratore non è Claude**: può e deve **leggere** la memoria (è la fonte più ricca delle decisioni
-  passate), ma la regola gli vieta di scriverla. Dove tenere allora i punti di ripresa e le decisioni è una
-  **decisione aperta per l'utente [D]**; finché non decide, l'orchestratore propone all'utente un file di stato nel
-  repo (per esempio una sezione di ripresa in `Stato_Progetto_DES.md` o un file dedicato in `Analysis/Document/`) e
-  chiede conferma prima di crearlo. Gli hook gli impediscono comunque di committare sui file riservati.
+- **Se l'orchestratore non è Claude** (`oc-orchestratore`): può e deve **leggere** la memoria (è la fonte più ricca
+  delle decisioni passate), ma non la scrive. Punti di ripresa e decisioni li tiene nei documenti del repo
+  (decisione [D] del piano OpenCode, §3.5): la **§14 di questo documento** (ripresa, prossime attività) e
+  `Stato_Progetto_DES.md` (interruttori, decisioni, pendenti). Fuori da un branch `ai/*` l'hook `pre-commit` gli lascia
+  committare solo file in `Analysis/Document/`. Nella F5 il contenuto ancora utile della memoria di Claude passa in
+  questi documenti.
 - Che cosa si registra a ogni passo: decisioni dell'utente (con data e codice della decisione, es. `Q-S34C-4 = no`),
   commit e merge, esiti verificati (suite, confronto), che cosa non è stato verificato, prossime attività in ordine,
   lezioni sul modo di lavorare (con il perché).
@@ -457,6 +483,13 @@ interruttore.
 ---
 
 ## 14. Stato attuale (2026-12-04, fine sessione ProArt) e prossime attività
+
+**Configurazione degli agenti (2026-12-06, ProArt; F3 del piano OpenCode)**: `oc-orchestratore`, `oc-explorer`, `oc-qa`
+e i comandi `/qa`, `/esplora`; modelli dai livelli `.opencode/livelli/`. Prova reale: `oc run` senza agente apre
+l'orchestratore, che delega a `oc-explorer` in background e riferisce l'esito. Prossimo passo del piano: **F4**, un
+ciclo pilota completo guidato da `oc-orchestratore` su un compito vero e piccolo (`/piano` → `/esegui` → `/qa` →
+`/rivedi` → integrazione), preceduto dal controllo dell'effort `low` dell'orchestratore (piano OpenCode §4.5).
+Le attività del motore sotto restano valide.
 
 **Fatto e pushato**
 - Regola **VA** (quota nel volume d'ingaggio: l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma)
@@ -511,7 +544,9 @@ Logistica/`, `.../The Theater-Level Campaign Model_pdf2md/`, `.../modelli decisi
 | Agente che usa `git stash` o `sed -i` contro le istruzioni | controllare `git stash list` vuota e il diff |
 | Rapporto con numeri arrotondati o non eseguiti | rieseguire suite e confronto di persona |
 | Modifiche al repo (anche memoria) mentre un esecutore lavora | aspettare la fine dell'esecutore |
-| `oc run --command ... -m` | `-m` è ignorato: usare `--agent ... -m` |
+| `oc run --command ... -m` | con OpenCode 2 e `oc` il `-m` prevale; con OpenCode 1.x (osboxes) è ignorato: usare `--agent ... -m` |
+| Modelli DeepSeek su Go con errore 400 "hosted outside Europe and the United States" | regione Global nella console di OpenCode (§9.2), oppure `oc --livello or` |
+| Due orchestratori (Claude e `oc-orchestratore`) sullo stesso albero | mai insieme |
 | `oc-developer` e `Scenario_Baseline --compare --only` | negato: lo fa la sessione principale |
 | Ordine di `UNITS` | le cinque unità S36 devono restare in coda |
 | `Vehicle_Data.py` con `STAMPA=True` | all'import stampa tabelle e genera PDF |

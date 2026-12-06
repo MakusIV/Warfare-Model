@@ -20,7 +20,9 @@ permission:
   bash:
     "*": deny
     "bash tools/ai/verifica.sh*": allow
-    "*python3 -m unittest*": allow
+    "python3 -m unittest*": allow
+    ".direnv/python-3.12/bin/python3 -m unittest*": allow
+    "venv/bin/python3 -m unittest*": allow
     "git status*": allow
     "git diff*": allow
     "git log*": allow

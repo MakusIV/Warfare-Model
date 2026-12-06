@@ -1,8 +1,6 @@
 ---
 description: Bozze di documentazione di Warfare-Model (fuori da Claude, modello economico). Scrive Markdown in Analysis/Document/Bozze/ e nei documenti non riservati, allineando termini e API al codice reale; non tocca piani, manuale DES e codice. Committa solo su branch ai/*.
 mode: all
-model: openrouter/deepseek/deepseek-v4.1-flash
-variant: high
 steps: 60
 permission:
   edit:

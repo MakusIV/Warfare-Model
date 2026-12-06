@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
-# Protocollo multi-LLM (AGENTS.md, "Proprieta' dei file"): gli agenti non-Claude committano solo su
-# branch ai/* e non toccano i file riservati a Claude e all'utente. MULTILLM_AGENT e' impostata dai
-# lanciatori degli agenti alternativi (es. `oc`); le sessioni Claude Code e l'utente non la hanno.
+# Protocollo multi-LLM (AGENTS.md, "Proprieta' dei file"): gli agenti non-Claude committano su branch ai/*
+# (fuori da ai/* solo documenti in Analysis/Document/: e' il caso dell'orchestratore) e non toccano i file riservati a
+# Claude e all'utente. MULTILLM_AGENT e' impostata dai lanciatori degli agenti alternativi (es. `oc`); le sessioni
+# Claude Code e l'utente non la hanno.
 [ -z "${MULTILLM_AGENT:-}" ] && exit 0
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
 case "$branch" in
   ai/*) ;;
-  *) echo "pre-commit: $MULTILLM_AGENT puo' committare solo su branch ai/* (branch attuale: $branch)." >&2; exit 1 ;;
+  *)
+    # Fuori da ai/* committa solo l'orchestratore, e solo documenti (Proposte, stato, rapporti): il codice entra nel
+    # branch di lavoro soltanto per merge di un branch ai/*.
+    altri="$(git diff --cached --name-only | grep -vE '^Analysis/Document/')"
+    if [ -n "$altri" ]; then
+      echo "pre-commit: $MULTILLM_AGENT fuori da un branch ai/* (branch attuale: $branch) puo' committare solo file in Analysis/Document/:" >&2
+      echo "$altri" | sed 's/^/  - /' >&2
+      exit 1
+    fi ;;
 esac
 
 protected="$(git diff --cached --name-only | grep -E '^(\.claude/|CLAUDE\.md$|AGENTS\.md$|\.opencode/|opencode\.json$|\.githooks/|tools/ai/)')"

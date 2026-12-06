@@ -1,8 +1,6 @@
 ---
 description: Pianificatore di Warfare-Model fuori da Claude (riserva di des-planner quando la quota Pro e' esaurita, o per piani normali). Analizza il codice e scrive solo un piano Analysis/Document/Proposta_*.md con la stessa struttura di des-planner. Non modifica codice e non committa.
 mode: all
-model: openrouter/deepseek/deepseek-v4-pro-0813
-variant: high
 steps: 80
 permission:
   edit:
@@ -35,7 +33,9 @@ permission:
     "ls*": allow
     "wc*": allow
     "bash tools/ai/verifica.sh*": allow
-    "*python3 -m unittest*": allow
+    "python3 -m unittest*": allow
+    ".direnv/python-3.12/bin/python3 -m unittest*": allow
+    "venv/bin/python3 -m unittest*": allow
     "git add*": deny
     "git commit*": deny
     "git push*": deny

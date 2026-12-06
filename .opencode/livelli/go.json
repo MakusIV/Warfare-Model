@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "oc-orchestratore": { "model": "opencode-go/glm-5.3#low" },
+    "oc-explorer":      { "model": "opencode-go/deepseek-v4.1-flash#low" },
+    "oc-planner":       { "model": "opencode-go/qwen4-max#high" },
+    "oc-developer":     { "model": "opencode-go/glm-5.3#high" },
+    "oc-qa":            { "model": "opencode-go/deepseek-v4-pro#high" },
+    "oc-reviewer":      { "model": "opencode-go/qwen4-max#high" },
+    "oc-debugger":      { "model": "opencode-go/deepseek-v4-pro#high" },
+    "oc-writer":        { "model": "opencode-go/deepseek-v4.1-flash#high" },
+    "oc-researcher":    { "model": "opencode-go/deepseek-v4.1-flash#high" }
+  }
+}
