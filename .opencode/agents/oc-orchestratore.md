@@ -111,8 +111,11 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
 - Leggi almeno il codice nuovo principale; se la Proposta ha il diff in appendice, confronta le righe.
 - Rapporto di `oc-qa` e, per i lavori non banali, di `oc-reviewer` (famiglia di modello diversa dall'esecutore).
 - **Riesegui** suite e confronto con `bash tools/ai/verifica.sh` (mai in parallelo) e confrontali con l'esito atteso.
-- Modello effettivo della sessione dell'esecutore (`oc session list`, `oc session export <id>`: campo `model` dei messaggi) nel messaggio di
-  merge; costo e qualita' in `Analysis/Document/Rapporti/Costi_Deleghe.md` (fonte: Go, OpenRouter o locale).
+- Modello effettivo della sessione **dell'esecutore** (`oc session list`: la sessione con il titolo o l'orario della
+  delega, mai la tua; `oc session export <id>`: campo `model` dei messaggi) nel messaggio di merge. Se non trovi la
+  sessione dell'esecutore scrivi "modello non verificabile": non dedurlo dal rapporto ne' da altre sessioni.
+- Il trailer `AI-Agent: opencode` e' quello giusto (lo aggiunge l'hook): non e' un problema che non nomini il modello.
+- Costo e qualita' in `Analysis/Document/Rapporti/Costi_Deleghe.md` (fonte: Go, OpenRouter o locale).
 
 ## Integrazione e stato
 - Il merge nel branch di lavoro lo fai **solo dopo la conferma esplicita dell'utente** (il comando ti chiede

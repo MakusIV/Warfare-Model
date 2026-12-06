@@ -40,7 +40,8 @@
       "*git branch --delete*": "deny",
       "*git branch --move*": "deny"
     },
-    "task": "deny"
+    "task": "deny",
+    "execute": "deny"
   },
   "agent": {
     "oc-ui-developer": {
