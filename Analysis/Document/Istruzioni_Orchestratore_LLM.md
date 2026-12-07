@@ -290,8 +290,10 @@ agenti Claude (`des-*`, storia) avevano questi limiti **solo come istruzione** n
 
 Dal 2026-12-05 in Warfare-Model non si usano modelli Claude (decisione dell'utente: i controlli di sicurezza di
 Anthropic bloccano i nomi di armi reali anche in un gioco, §9.5; piano `ai-multimodel/docs/Piano_OpenCode_Harness.md`).
-**Non proporli come alternative**: il livello più alto è il modello più potente di Go o un frontier non-Anthropic su
-OpenRouter, sempre su scelta dell'utente. La tabella resta come storia.
+**Non proporli come alternative**: il livello più alto (L4) è un frontier non-Anthropic su
+OpenRouter, sempre su scelta dell'utente: **GPT-6.1 Terra** (`openrouter/openai/gpt-6.1-terra`), **GPT-6.2 Sol**
+(`openrouter/openai/gpt-6.2-sol`, al massimo 3 turni) per i compiti più complessi; GLM-5.4 su Go solo se la riserva
+della settimana ha margine (scelta dell'utente del 2026-12-07, dopo la prova di tolleranza). La tabella resta come storia.
 
 | Agente | Compito | Modello in uso (deroga dal 2026-12-03, §9.5) |
 |---|---|---|
@@ -341,7 +343,7 @@ il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.m
 | Ruolo | Primario | Alternative |
 |---|---|---|
 | regista (orchestratore) | `oc-orchestratore` GLM-5.3 (Go) | MiniMax M4, Hy4 (da provare in F4) |
-| planner difficile | `oc-planner` GLM-5.4 su Go (`-m opencode-go/glm-5.4#high`, solo su decisione dell'utente) | Qwen4 Max high (Go); frontier non-Anthropic su OpenRouter su decisione dell'utente |
+| planner difficile | `oc-planner` GLM-5.4 su Go (`-m opencode-go/glm-5.4#high`, solo su decisione dell'utente) | Qwen4 Max high (Go); L4 su OpenRouter su decisione dell'utente (GPT-6.1 Terra; GPT-6.2 Sol se più complesso) |
 | planner normale | `oc-planner` Qwen4 Max (Go) | V4 Pro (Go o OpenRouter), MiniMax M4 |
 | developer difficile (RNG, interruttori, zone grigie) | `oc-developer` GLM-5.3 high (Go) | V4 Pro 0813 (OpenRouter); GLM-5.4 (Go, su decisione dell'utente) |
 | developer normale (piano preciso, diff in appendice) | `oc-developer` GLM-5.3 high (Go) | V4 Pro; MiMo-V2.6-Pro (da provare) |
