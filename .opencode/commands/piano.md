@@ -1,5 +1,5 @@
 ---
-description: Analisi e piano di intervento (Proposta_*.md) con la struttura di des-planner. Uso - /piano <richiesta>
+description: Analisi e piano di intervento (Proposta_*.md). Uso - /piano <richiesta>
 agent: oc-planner
 ---
 Analizza questa richiesta e scrivi il piano di intervento: $ARGUMENTS

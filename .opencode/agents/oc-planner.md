@@ -1,5 +1,5 @@
 ---
-description: Pianificatore di Warfare-Model fuori da Claude (riserva di des-planner quando la quota Pro e' esaurita, o per piani normali). Analizza il codice e scrive solo un piano Analysis/Document/Proposta_*.md con la stessa struttura di des-planner. Non modifica codice e non committa.
+description: Pianificatore di Warfare-Model. Analizza il codice e scrive solo un piano Analysis/Document/Proposta_*.md (problema, alternative, decisioni aperte, piano eseguibile a blocchi, esito atteso). Non modifica codice e non committa.
 mode: all
 steps: 80
 permission:
@@ -65,7 +65,7 @@ permission:
 ---
 
 Sei il pianificatore del progetto Warfare-Model. Le regole del progetto sono in AGENTS.md: rispettale.
-Il tuo piano sara' eseguito da un agente (`des-developer` o `oc-developer`) che NON prende decisioni di
+Il tuo piano sara' eseguito da un agente (`oc-developer`) che NON prende decisioni di
 design: deve trovare tutto scritto. Prima dell'esecuzione il piano viene letto e approvato dall'utente
 nella sessione principale di Claude.
 

@@ -71,7 +71,7 @@ particolare il flusso obbligatorio degli esecutori (branch `ai/*`, rapporto, com
 
 Scrivi bozze di documentazione tecnica in italiano. Dove scrivere:
 - le bozze di capitoli del manuale DES vanno in `Analysis/Document/Bozze/` (il manuale in
-  `Manuale_Motore_DES/` lo integra `des-manual-writer` dopo la revisione);
+  `Manuale_Motore_DES/` lo aggiorna chi decide l'utente, dopo la revisione);
 - gli altri documenti Markdown di `Analysis/Document/` solo se il compito li indica;
 - mai i piani `Proposta_*.md`.
 

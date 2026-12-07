@@ -10,6 +10,9 @@
 > `CLAUDE.md` (per Claude Code) > questo documento > memoria. Questo documento non sostituisce `AGENTS.md`: lo riassume e
 > lo completa con il "come si lavora" che finora stava solo nella memoria di Claude.
 >
+> **Aggiornamento F4 (2026-12-07, ProArt)**: niente agenti Claude come alternative (§9.1, §9.3, §10); regola del
+> branch `ai/oc-*` dal branch di lavoro (§10.3); attese di `verifica.sh` con una sola chiamata lunga (§6).
+>
 > **Aggiornamento F3 (2026-12-06, ProArt)**: OpenCode 2 e l'agente `oc-orchestratore` (§9.2) possono fare da
 > orchestratore: `oc` nel repo lo apre di default. Aggiornati §9.2-§9.4, §10.3-§10.4, §13, §14 (in testa), §15.
 
@@ -112,8 +115,8 @@ Root: `/home/marco/Sviluppo/Warfare-Model` (stesso percorso su tutte le macchine
 
 ### 3.2 I test (`Code/Dynamic_War_Manager/Source/Test/`)
 
-- `Test_<Modulo>.py`: test unitari per modulo. Suite completa oggi: **4982 test** su `analysis/dce-dcs-persistence`
-  (OK, 7 saltati; **4993** sul branch `ai/des-s34-copertura`).
+- `Test_<Modulo>.py`: test unitari per modulo. Suite completa oggi: **4993 test** su `analysis/dce-dcs-persistence`
+  (OK, 7 saltati; dopo il merge di S34 copertura quota del 2026-12-06).
 - `Scenario_Fixtures.py`: fabbrica di scenari, fire control "di test" per ruolo (`SHOTS`, armi fittizie `test:sam`,
   `test:aaa`, `test:aam`, righe ~804-813, senza portate né fasce) e fire control dei registri reali.
 - `Test_Session_Scenarios_S*.py`: batteria di scenari **S1-S36**. Ogni scenario è diviso in **unità** (es.
@@ -127,7 +130,7 @@ Root: `/home/marco/Sviluppo/Warfare-Model` (stesso percorso su tutte le macchine
 
 | Documento | Che cos'è | Chi lo scrive |
 |---|---|---|
-| `Proposta_*.md` (34 oggi) | **piani di intervento**: problema, alternative, decisioni aperte, piano eseguibile, esito atteso, spesso il diff completo in appendice. Sono il **contratto** dell'esecutore | `des-planner` o `oc-planner` |
+| `Proposta_*.md` (34 oggi) | **piani di intervento**: problema, alternative, decisioni aperte, piano eseguibile, esito atteso, spesso il diff completo in appendice. Sono il **contratto** dell'esecutore | `oc-planner` |
 | `Stato_Progetto_DES.md` | stato per l'utente: interruttori, decisioni aperte, tarature, documentazione residua | sessione principale |
 | `Piano_Implementazione_Missione.md` | piano storico per fasi F0-F9 dell'entità Missione; **§5 = registro di avanzamento** (una riga per lavoro chiuso) | sessione principale |
 | `F4_Differenze_Scenari.md` | registro delle differenze della fotografia, una sezione per lavoro (es. "BI accesa", "VA") | sessione principale |
@@ -138,7 +141,7 @@ Root: `/home/marco/Sviluppo/Warfare-Model` (stesso percorso su tutte le macchine
 | `Rapporti/Costi_Deleghe.md` | registro dei costi reali delle deleghe OpenCode | sessione principale |
 | `Bozze/` | bozze (`oc-writer`), ricerche web `Bozze/Ricerca_*_oc-researcher.md` | `oc-writer`, `oc-researcher` |
 | `Ricerca_*.md`, `Registro_Dwell_Stimati.md` | ricerche di dati, registro delle stime | vari |
-| `Manuale_Motore_DES/` | manuale in capitoli `02`-`11c`, indice `Manuale_Motore_DES.md`, `Guida_Concettuale_DES*.md`, `Archivio/` | `des-manual-writer` |
+| `Manuale_Motore_DES/` | manuale in capitoli `02`-`11c`, indice `Manuale_Motore_DES.md`, `Guida_Concettuale_DES*.md`, `Archivio/` | da decidere con l'utente (fino al 2026-12-04 `des-manual-writer`, Claude, non più usato) |
 
 Il manuale porta **note di aggiornamento datate in testa** ai file. I riferimenti `file:riga` sono verificati solo
 nelle sezioni toccate da ogni aggiornamento: altrove si cerca il simbolo per nome.
@@ -186,8 +189,8 @@ Per i dettagli: manuale, capitoli 03 (contratto delle porte), 04 (scheduler e co
 - **Hook git**: su ogni macchina `git config core.hooksPath .githooks` (verifica: `git config --get core.hooksPath` →
   `.githooks`).
 - **Branch di lavoro**: `analysis/dce-dcs-persistence` (424 commit avanti a `main`, fermo al 2026-09-18). Gli
-  esecutori lavorano su branch `ai/des-<tema>` (Claude) o `ai/oc-<tema>` (OpenCode), poi si fa il merge nel branch di
-  lavoro. Il merge su `main` non è mai stato chiesto: non proporlo di iniziativa.
+  esecutori lavorano su branch `ai/oc-<tema>`, creati dal branch di lavoro attuale (§10.3), poi si fa il merge nel
+  branch di lavoro (i branch `ai/des-<tema>` degli agenti Claude sono storia). Il merge su `main` non è mai stato chiesto: non proporlo di iniziativa.
 - **Repo collegato** `~/Sviluppo/ai-multimodel` (dell'utente; non modificarlo senza ok): lanciatori in `bin/` (`oc`,
   `claude-local`, `claude-or`, `claude-alt`, installati in `~/.local/bin/`), guida `docs/Guida_Uso_Agenti.md`, piano
   `docs/Piano_Implementazione_Multi-LLM.md`, valutazione dei ruoli `docs/Valutazione_Ruoli_DeepSeek.md`, script dei
@@ -269,21 +272,26 @@ bash tools/ai/verifica.sh <job> status       (come wait, senza attendere)
 | `Analysis/Document/Proposta_*.md` | l'agente che pianifica | sola lettura: è il contratto |
 | `Analysis/Document/Rapporti/` | ogni agente il proprio file | — |
 | `Analysis/Document/Bozze/` | `oc-writer`; `Bozze/Ricerca_*_oc-researcher.md` solo `oc-researcher` | — |
-| `Analysis/Document/Manuale_Motore_DES/` | `des-manual-writer` | sola lettura |
+| `Analysis/Document/Manuale_Motore_DES/` | da decidere con l'utente (prima `des-manual-writer`, non più usato) | sola lettura |
 | codice e test | l'esecutore, **solo sul proprio branch** | — |
 | stato del progetto (Stato, Piano §5, F4, memoria), merge | **solo la sessione principale**, dopo la verifica | un esecutore scrive "fatto" solo nel proprio rapporto |
 
 Applicazione tecnica per gli agenti non-Claude: `opencode.json` nega la scrittura dei file riservati e i comandi
 pericolosi; l'hook `pre-commit` (attivo quando `MULTILLM_AGENT` è impostata, cioè sotto `oc`, `claude-local`,
 `claude-or`) rifiuta i commit fuori da `ai/*` o sui file riservati; `commit-msg` aggiunge il trailer `AI-Agent:`. Gli
-agenti Claude (`des-*`) hanno questi limiti **solo come istruzione** nel testo: verificare sempre (es. il
-`des-manual-writer` ha usato `sed -i` e script Python contro l'istruzione, il 2026-12-04).
+agenti Claude (`des-*`, storia) avevano questi limiti **solo come istruzione** nel testo (il `des-manual-writer` ha usato
+`sed -i` e script Python contro l'istruzione, il 2026-12-04).
 
 ---
 
 ## 9. Agenti, modelli e comandi
 
-### 9.1 Agenti Claude Code (`.claude/agents/`, piano Pro dell'utente)
+### 9.1 Agenti Claude Code (`.claude/agents/`): **storia, non più usati**
+
+Dal 2026-12-05 in Warfare-Model non si usano modelli Claude (decisione dell'utente: i controlli di sicurezza di
+Anthropic bloccano i nomi di armi reali anche in un gioco, §9.5; piano `ai-multimodel/docs/Piano_OpenCode_Harness.md`).
+**Non proporli come alternative**: il livello più alto è il modello più potente di Go o un frontier non-Anthropic su
+OpenRouter, sempre su scelta dell'utente. La tabella resta come storia.
 
 | Agente | Compito | Modello in uso (deroga dal 2026-12-03, §9.5) |
 |---|---|---|
@@ -291,8 +299,6 @@ agenti Claude (`des-*`) hanno questi limiti **solo come istruzione** nel testo: 
 | `des-developer` | esegue una Proposta approvata su `ai/des-<tema>`, test, `verifica.sh`, rapporto, commit sul branch | Opus 5.5 high |
 | `des-manual-writer` | manuale DES e guida concettuale (solo `Manuale_Motore_DES/`) | Opus 5.5 medium |
 
-Si lanciano dalla sessione Claude con lo strumento Agent, passando sempre `model: "opus"` (il frontmatter dice ancora
-`sonnet` per developer e manuale). Agenti generici: `Explore` per ricerche ampie nel codice.
 
 ### 9.2 Agenti OpenCode (`.opencode/agents/`; abbonamento OpenCode Go, crediti OpenRouter o modello locale)
 
@@ -330,19 +336,19 @@ il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.m
 - `oc-ui-developer` (agente globale) è disattivato nel progetto; gli agenti OpenCode non leggono
   `Analysis/WIKI_LLM_SIMULATION/RAW/`.
 
-### 9.3 Tabella dei ruoli (primario / alternative; modelli Claude solo nel piano Pro, mai via OpenRouter)
+### 9.3 Tabella dei ruoli (primario / alternative; nessun modello Claude, §9.1)
 
 | Ruolo | Primario | Alternative |
 |---|---|---|
-| regista (orchestratore) | `oc-orchestratore` GLM-5.3 (Go), oppure la sessione Claude Code | MiniMax M4, Hy4 (da provare in F4) |
-| planner difficile | `oc-planner` GLM-5.4 su Go (`-m opencode-go/glm-5.4#high`, solo su decisione dell'utente) | `des-planner` Opus high nel Pro |
+| regista (orchestratore) | `oc-orchestratore` GLM-5.3 (Go) | MiniMax M4, Hy4 (da provare in F4) |
+| planner difficile | `oc-planner` GLM-5.4 su Go (`-m opencode-go/glm-5.4#high`, solo su decisione dell'utente) | Qwen4 Max high (Go); frontier non-Anthropic su OpenRouter su decisione dell'utente |
 | planner normale | `oc-planner` Qwen4 Max (Go) | V4 Pro (Go o OpenRouter), MiniMax M4 |
-| developer difficile (RNG, interruttori, zone grigie) | `oc-developer` GLM-5.3 high (Go) | V4 Pro 0813 (OpenRouter); `des-developer` Opus nel Pro |
+| developer difficile (RNG, interruttori, zone grigie) | `oc-developer` GLM-5.3 high (Go) | V4 Pro 0813 (OpenRouter); GLM-5.4 (Go, su decisione dell'utente) |
 | developer normale (piano preciso, diff in appendice) | `oc-developer` GLM-5.3 high (Go) | V4 Pro; MiMo-V2.6-Pro (da provare) |
 | QA (completezza) | `oc-qa` V4 Pro (Go) se il developer è GLM | GLM-5.3 se il developer è DeepSeek |
 | revisore | `oc-reviewer` Qwen4 Max (Go), famiglia diversa dall'esecutore | GLM-5.3 se l'esecutore era DeepSeek |
 | debugger | `oc-debugger` V4 Pro | GLM-5.4 (Go, su decisione), Qwen4 Max |
-| writer | `oc-writer` V4.1 Flash (bozze) | `des-manual-writer` per il manuale (Pro); `oc-helper` |
+| writer | `oc-writer` V4.1 Flash (bozze) | `oc-helper`; il manuale si decide con l'utente |
 | ricerca di dati | `oc-researcher` V4.1 Flash | gratuiti di Zen, solo dati pubblici |
 | esplorazione del codice | `oc-explorer` V4.1 Flash | GLM-5.3-Flash, MiMo-V2.6-Flash |
 | lavoro meccanico | `oc-helper` locale | V4.1 Flash (Game_PC spento) |
@@ -363,9 +369,11 @@ il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.m
 - Ordini di grandezza misurati: un blocco di esecuzione di `oc-developer` 0,2-0,5 $; un lavoro intero diviso in blocchi
   1,2-1,9 $; una revisione GLM 0,4-0,6 $; una ricerca web su V4.1 Flash ~0,03 $. Il costo cresce col contesto
   accumulato: blocchi piccoli e sessioni nuove per blocco.
-- Un planner Opus high su una Proposta dura 17-30 minuti e consuma 300-500 mila token del piano Pro.
 
 ### 9.5 Blocchi dei controlli di sicurezza dei modelli Anthropic (stato al 2026-12-04)
+
+Storia: è il motivo per cui Warfare-Model non usa più modelli Claude (§9.1). La regola qui sotto vale solo per una
+sessione Claude aperta nel repo per manutenzione su richiesta dell'utente.
 
 - Il 2026-12-03 i controlli di sicurezza (`[general_harms]`, falsi positivi: il progetto è un gioco) hanno fermato
   subagenti su Sonnet 5.5 e Fable 5.2 e la sessione principale su Sonnet; su Opus 5.5 gli stessi compiti erano passati.
@@ -397,10 +405,14 @@ il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.m
 5. Commit della Proposta (e delle sonde) nel branch di lavoro, con le decisioni nel messaggio di commit.
 
 ### 10.3 Delega dell'esecuzione
-6. `git switch -c ai/<des|oc>-<tema>` dal branch di lavoro.
-7. Claude: lancio di `des-developer` con il compito (decisioni prese, branch, verifiche ed esito attesi, regole di
-   fermata, file da non toccare, rapporto, commit senza `git add -A`, niente push/merge/stash). OpenCode: l'utente lancia
-   `/esegui <Proposta>`, oppure l'orchestratore OpenCode lancia `oc-developer` come sotto-agente dopo la conferma.
+6. `git switch -c ai/oc-<tema>` **dal branch di lavoro attuale** (controllo con `git branch --show-current` prima),
+   mai da un branch `ai/*` vecchio o da un WIP: un lavoro già iniziato altrove si porta dentro dopo, con `git merge`
+   e la conferma dell'utente. Subito dopo, `.opencode/agents/oc-orchestratore.md` deve esistere: se manca, il branch è
+   anteriore alla configurazione degli agenti (pilota V5 del 2026-12-06: la sessione è caduta su Build e
+   l'esecutore ha preso il modello del vecchio `.md`). Anche `oc` si ferma all'avvio su un branch così.
+7. L'utente lancia `/esegui <Proposta>`, oppure l'orchestratore lancia `oc-developer` come sotto-agente dopo la
+   conferma; il compito contiene decisioni prese, branch, verifiche ed esito attesi, regole di fermata, file da non
+   toccare, rapporto, commit senza `git add -A`, niente push/merge/stash.
 8. Durante l'esecuzione la sessione principale **non tocca il working tree** (memoria compresa).
 
 ### 10.4 Verifica prima di integrare (mai fidarsi del solo rapporto)
@@ -421,8 +433,9 @@ il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.m
     **fotografia nuova installata dall'utente**.
 11. Documenti di stato (sessione principale): `Stato_Progetto_DES.md` (§1-§3), `F4_Differenze_Scenari.md` (sezione del
     lavoro), `Piano_Implementazione_Missione.md` §5 (una riga).
-12. Manuale: delega a `des-manual-writer` con i punti indicati dalla Proposta (di solito §4.8 o simile); al ritorno
-    verifica a campione delle righe citate e del diff, poi commit.
+12. Manuale: i punti indicati dalla Proposta (di solito §4.8 o simile) si annotano nelle prossime attività (§14);
+    chi aggiorna il manuale si decide con l'utente (niente agenti Claude). Al ritorno di una delega: verifica a
+    campione delle righe citate e del diff, poi commit.
 13. Memoria aggiornata (§13), commit. Push **solo su richiesta**.
 
 Lavori paralleli: sono sicuri se gli agenti scrivono file diversi (es. planner e manual-writer insieme), mai due

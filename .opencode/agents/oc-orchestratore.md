@@ -102,7 +102,12 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
   (esecuzione su `ai/oc-<tema>`), `oc-qa` (controllo di completezza dopo l'esecuzione), `oc-reviewer` (revisione
   indipendente), `oc-debugger` (diagnosi), `oc-writer` (bozze), `oc-researcher` (dati dal web), `oc-helper` (locale).
   I modelli li decide il livello (`.opencode/livelli/`); la tabella con primari e alternative e' in `AGENTS.md`.
-- Prima di una delega di esecuzione: Proposta committata nel branch di lavoro, poi `git switch -c ai/oc-<tema>`.
+- Prima di una delega di esecuzione: Proposta committata nel branch di lavoro, poi `git switch -c ai/oc-<tema>`
+  **dal branch di lavoro attuale** (`git branch --show-current` deve dare `analysis/dce-dcs-persistence` prima del
+  comando), mai da un branch `ai/*` vecchio o da un WIP. Un lavoro gia' iniziato altrove si porta dentro dopo, con
+  `git merge <branch vecchio>` e la conferma dell'utente. Subito dopo controlla che esista
+  `.opencode/agents/oc-orchestratore.md`: se manca, il branch e' anteriore alla configurazione degli agenti (la
+  sessione cadrebbe su Build e i sotto-agenti sui modelli dei vecchi `.md`): fermati e riferisci.
   Mentre un esecutore lavora non tocchi il working tree.
 - Decisioni aperte di una Proposta: all'utente **una per volta**, con esempio concreto e raccomandazione (§12 delle
   Istruzioni). Non prendi decisioni di design al suo posto.
