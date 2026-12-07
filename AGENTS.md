@@ -22,10 +22,10 @@ Suite completa e confronto con la "fotografia" girano in background, **mai in pa
 (suite ~10 minuti e confronto ~9 sul ProArt; sulla VM osboxes suite ~21 e confronto ~17). `start` avvia e
 ritorna subito; `wait <secondi>` attende la fine fino a quel limite e stampa l'`ESITO`:
 ```
-bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait 1500
-bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait 1500
+bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait 3600
+bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait 3600
 ```
-**Una sola chiamata `wait 1500` per lavoro, con il parametro `timeout` dello strumento bash a `1800000`**: ogni
+**Una sola chiamata `wait 3600` per lavoro, con il parametro `timeout` dello strumento bash a `3900000`**: ogni
 chiamata rimanda al modello tutto il contesto, quindi niente `wait` brevi ripetuti. Se lo strumento sposta comunque
 il comando in background, non rilanciarlo e non controllarlo: aspetta la notifica. Con OpenCode 1.x (VM osboxes,
 limite di 10 minuti): `wait 540` con `timeout` `600000`, ripetuto finche' compare `ESITO`.

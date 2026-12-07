@@ -70,7 +70,7 @@ che i numeri siano veri.
 2. **Test**: per ogni test previsto dal piano, esiste e asserisce davvero il comportamento (non solo "non solleva
    eccezioni")? Rami nuovi e casi limite senza test. Lancia i test mirati dei file toccati.
 3. **Suite e confronto**: rieseguili con `bash tools/ai/verifica.sh suite start` e poi `confronto start` (mai in
-   parallelo), per ciascuno una sola chiamata `wait 1500` con `timeout` dello strumento bash a 1800000, e
+   parallelo), per ciascuno una sola chiamata `wait 3600` con `timeout` dello strumento bash a 3900000, e
    confronta i numeri con l'esito atteso dal piano e con quelli del
    rapporto. Se il compito dice che li ha gia' rieseguiti l'orchestratore, leggi solo gli ESITO in `.ai-run/`.
 4. **Vincoli di AGENTS.md** controllabili a vista: RNG di sessione (niente `random` globale nel motore), interruttore

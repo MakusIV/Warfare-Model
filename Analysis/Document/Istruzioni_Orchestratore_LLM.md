@@ -202,16 +202,18 @@ ritorna subito; `wait <secondi>` non avvia nulla, attende la fine fino a quel li
 l'`ESITO`, oppure `IN CORSO` allo scadere. L'intestazione dello script spiega azioni, uscite e attese.
 
 ```
-bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait 1500
-bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait 1500
+bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait 3600
+bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait 3600
 bash tools/ai/verifica.sh <job> status       (come wait, senza attendere)
 ```
 
-- **Attese (F4, §4.6 punto 3 del piano OpenCode)**: una sola chiamata `wait 1500` per lavoro, con il parametro
-  `timeout` dello strumento bash a `1800000`. Ogni chiamata rimanda al modello tutto il contesto: nel pilota V5
+- **Attese (F4, §4.6 punto 3 del piano OpenCode)**: una sola chiamata `wait 3600` per lavoro, con il parametro
+  `timeout` dello strumento bash a `3900000`. Ogni chiamata rimanda al modello tutto il contesto: nel pilota V5
   13 `wait` brevi dell'orchestratore e 6 dello sviluppatore sono costati milioni di token letti dalla cache.
   OpenCode 2 non interrompe un comando scaduto: lo sposta in background e notifica la fine (non rilanciarlo).
-  OpenCode 1.x (VM osboxes, limite di 10 minuti): `wait 540` con `timeout` `600000`. A mano: `wait 1500`.
+  3600 è un tetto, non una durata: `wait` ritorna appena il lavoro finisce, e il margine serve alle macchine lente
+  (VM osboxes, suite ~21 minuti).
+  OpenCode 1.x (VM osboxes, limite di 10 minuti): `wait 540` con `timeout` `600000`. A mano: `wait 3600`.
 - Tempi: suite ~10 minuti sul ProArt (616 s il 2026-12-04), confronto ~9 (517 s il 2026-12-06); sulla VM suite
   ~21 minuti e confronto ~17.
 - Log in `.ai-run/suite.log` e `.ai-run/confronto.log`. L'ESITO del confronto mostra solo il riepilogo: l'elenco

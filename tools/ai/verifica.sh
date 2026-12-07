@@ -22,11 +22,13 @@
 #
 # Quanto attendere con wait (ogni chiamata di un agente rimanda tutto il suo contesto al modello: poche
 # chiamate lunghe costano molto meno di molte brevi):
-#   - OpenCode 2: una sola chiamata `wait 1500` con il parametro `timeout` dello strumento bash a 1800000 (ms).
+#   - OpenCode 2: una sola chiamata `wait 3600` con il parametro `timeout` dello strumento bash a 3900000 (ms).
 #     Se lo strumento sposta comunque il comando in background, non rilanciarlo: arriva la notifica alla fine.
+#     3600 e' un tetto, non una durata: wait ritorna appena il lavoro finisce. Copre anche le macchine lente
+#     (VM osboxes: suite ~21 minuti) senza costare nulla su quelle veloci.
 #   - strumento con limite fisso di 10 minuti (OpenCode 1.x sulla VM osboxes, Claude Code): `wait 540` con
 #     timeout 600000, ripetuto finche' compare ESITO.
-#   - a mano dal terminale: `wait 1500` e basta.
+#   - a mano dal terminale: `wait 3600` e basta.
 #
 # Log e catture in .ai-run/ (ignorata da git): <lavoro>.log, .pid, .rc (exit code), .start (ora di avvio).
 set -u
