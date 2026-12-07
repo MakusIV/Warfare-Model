@@ -342,7 +342,7 @@ il routing per costo). La tabella completa, con chi scrive cosa, è in `AGENTS.m
 
 | Ruolo | Primario | Alternative |
 |---|---|---|
-| regista (orchestratore) | `oc-orchestratore` GLM-5.3 (Go) | MiniMax M4, Hy4 (da provare in F4) |
+| regista (orchestratore) | `oc-orchestratore` GLM-5.3 low (Go) | GPT-6 Luna low (Go, `-m opencode-go/gpt-6-luna#low`, famiglia diversa); Hy4 (Go) con riserva. MiniMax M3 escluso (prove del 2026-12-07, piano §4.8) |
 | planner difficile | `oc-planner` GLM-5.4 su Go (`-m opencode-go/glm-5.4#high`, solo su decisione dell'utente) | Qwen4 Max high (Go); L4 su OpenRouter su decisione dell'utente (GPT-6.1 Terra; GPT-6.2 Sol se più complesso) |
 | planner normale | `oc-planner` Qwen4 Max (Go) | V4 Pro (Go o OpenRouter), MiniMax M4 |
 | developer difficile (RNG, interruttori, zone grigie) | `oc-developer` GLM-5.3 high (Go) | V4 Pro 0813 (OpenRouter); GLM-5.4 (Go, su decisione dell'utente) |
@@ -423,6 +423,9 @@ sessione Claude aperta nel repo per manutenzione su richiesta dell'utente.
 - Diff del codice confrontato con l'appendice della Proposta (righe `+`/`-` identiche) o comunque letto: almeno il
   codice nuovo principale.
 - Suite e confronto **rieseguiti** con `verifica.sh` e confrontati con l'esito atteso della Proposta.
+- Un comportamento del codice (valore restituito, ramo eseguito) è [V] solo se l'hai eseguito; letto nel codice è
+  una deduzione ([I]). Nelle prove F4 del 2026-12-07 due orchestratori su tre hanno dichiarato come fatti valori che
+  non avevano eseguito, e sbagliati.
 - Nessun file riservato toccato.
 - Completezza: rapporto di `oc-qa` (`/qa <branch> <Proposta>`); per i lavori non banali anche `oc-reviewer`.
 - Solo OpenCode: modello effettivo della sessione (`oc session list`, `oc session export <id>` → campo `model` dei

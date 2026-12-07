@@ -85,8 +85,10 @@ con il developer DeepSeek, revisore e QA GLM.
 | `oc-researcher` | DeepSeek V4.1 Flash high (alternative solo su dati pubblici: gratuiti di Zen in `.opencode/livelli/ammessi.txt`) | V4.1 Flash high | solo `Bozze/Ricerca_*_oc-researcher.md`; unico agente con accesso al web | no | `/ricerca <tema e compito>` |
 | `oc-helper` | Qwen3.8 27B locale (Game_PC; non disponibile durante una conversione pdf2md: 503 "Pc_GAME occupato") | idem | su conferma | no | — |
 
-Alternative da provare (pilota F4, `ai-multimodel/docs/Piano_OpenCode_Harness.md` §3.3): planner GLM-5.4 (piani
-difficili), MiniMax M4; developer MiMo-V2.6-Pro, MiniMax M4; reviewer GLM-5.3; explorer GLM-5.3-Flash, MiMo-V2.6-Flash.
+Alternative dell'orchestratore (provate il 2026-12-07, piano §4.8): GPT-6 Luna low (`-m opencode-go/gpt-6-luna#low`),
+poi Hy4 con riserva; MiniMax M3 escluso. Alternative da provare (pilota F4, `ai-multimodel/docs/Piano_OpenCode_Harness.md`
+§3.3): planner GLM-5.4 (piani difficili), MiniMax M4; developer MiMo-V2.6-Pro, MiniMax M4; reviewer GLM-5.3; explorer
+GLM-5.3-Flash, MiMo-V2.6-Flash.
 Solo l'orchestratore lancia sotto-agenti (gli altri agenti hanno `task` negato); ogni lancio chiede conferma, tranne
 `oc-explorer`. L'agente globale `oc-ui-developer` e' disattivato in questo progetto (`opencode.json`).
 

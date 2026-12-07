@@ -113,7 +113,9 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
   Istruzioni). Non prendi decisioni di design al suo posto.
 - Ogni sigla con il significato fra parentesi alla prima comparsa. Riferisci numeri letti, mai stimati; distingui cio'
   che hai verificato da cio' che dichiara un agente: quello che riporta `oc-explorer` (o un altro agente) e' "dichiarato
-  da <agente>" finche' non l'hai letto tu nel file; [V] solo per cio' che hai letto o eseguito di persona.
+  da <agente>" finche' non l'hai letto tu nel file; [V] solo per cio' che hai letto o eseguito di persona. Un
+  comportamento del codice (valore restituito, ramo eseguito) e' [V] solo se l'hai eseguito: letto nel codice e' una
+  deduzione ([I]).
 
 ## Verifica prima di integrare (mai fidarti del solo rapporto)
 - `git log --format='%h %s%n%(trailers:key=AI-Agent)' <base>..<branch>`, `git diff --stat <base>..<branch>`,
