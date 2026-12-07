@@ -2985,7 +2985,8 @@ nessun patch, Q-S34C-4 = no fire control di test invariata, Q-S34C-5 = SP-1..SP-
   convergenti.
 
 ### Stato
-Merge del 2026-12-06 nel branch di lavoro. Fotografia nuova da 1239: da installare da parte dell'UTENTE.
+Merge del 2026-12-06 nel branch di lavoro. Fotografia nuova da 1239 installata dall'utente il 2026-12-07 (`1427a60e`):
+confronto di conferma `compared 1239 runs: IDENTICAL` (518,4 s, exit code 0).
 Restano aperti: pulizia dell'interruttore VA (varianti `_off` di S34-BAND) e, in futuro, portate/fasce fittizie
 dichiarate alle armi di test (`Scenario_Fixtures.py:804-813`, decisione Q-VA-2 (a) del 2026-12-03, ripresa
 `Proposta_Scenari_S34_Copertura_Quota.md` §5.10/futuro deciso).

@@ -197,16 +197,23 @@ Per i dettagli: manuale, capitoli 03 (contratto delle porte), 04 (scheduler e co
 
 ## 6. Verifiche: suite, confronto, sonde
 
-**Sempre con `tools/ai/verifica.sh`**, in background, **mai suite e confronto in parallelo tra loro**. Ogni chiamata
-dura al massimo ~2 minuti; si ripete `wait` finché compare `ESITO`:
+**Sempre con `tools/ai/verifica.sh`**, in background, **mai suite e confronto in parallelo tra loro**. `start` avvia e
+ritorna subito; `wait <secondi>` non avvia nulla, attende la fine fino a quel limite (predefinito 100) e stampa
+l'`ESITO`, oppure `IN CORSO` allo scadere. L'intestazione dello script spiega azioni, uscite e attese.
 
 ```
-bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait
-bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait
+bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait 1500
+bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait 1500
 bash tools/ai/verifica.sh <job> status       (come wait, senza attendere)
 ```
 
-- Tempi: suite ~10 minuti sul ProArt (616 s il 2026-12-04); sulla VM suite ~21 minuti e confronto ~17.
+- **Attese (F4, §4.6 punto 3 del piano OpenCode)**: una sola chiamata `wait 1500` per lavoro, con il parametro
+  `timeout` dello strumento bash a `1800000`. Ogni chiamata rimanda al modello tutto il contesto: nel pilota V5
+  13 `wait` brevi dell'orchestratore e 6 dello sviluppatore sono costati milioni di token letti dalla cache.
+  OpenCode 2 non interrompe un comando scaduto: lo sposta in background e notifica la fine (non rilanciarlo).
+  OpenCode 1.x (VM osboxes, limite di 10 minuti): `wait 540` con `timeout` `600000`. A mano: `wait 1500`.
+- Tempi: suite ~10 minuti sul ProArt (616 s il 2026-12-04), confronto ~9 (517 s il 2026-12-06); sulla VM suite
+  ~21 minuti e confronto ~17.
 - Log in `.ai-run/suite.log` e `.ai-run/confronto.log`. L'ESITO del confronto mostra solo il riepilogo: l'elenco
   completo si legge con `grep -E '^(CHANGED|NEW|MISSING)' .ai-run/confronto.log`.
 - **Riportare sempre i numeri letti dall'ESITO** (`Ran N tests`, `OK`/`FAILED`, `compared N runs`), mai stimati.
@@ -496,8 +503,8 @@ interruttore.
   OK (skipped=7)` e confronto `UNCHANGED (1203)` + `compared 1239 runs: 36 difference lines` (36 NEW nelle
   tre unita', 0 CHANGED, 0 MISSING) **rieseguiti di persona** prima del merge. Documenti aggiornati
   (Stato §1-§2, F4 sezione "S34 copertura quota", Piano §5 riga, Costi_Deleghe).
-- **RESTA ALL'UTENTE**: installare la fotografia nuova da **1239** esecuzioni (fino ad allora il confronto
-  dà exit code 1 con le 36 differenze attese). Il manuale NON e' stato aggiornato (decisione dell'utente
+- **Fotografia nuova da 1239** installata dall'utente il 2026-12-07 (`1427a60e`); confronto di conferma
+  `compared 1239 runs: IDENTICAL` (518,4 s, exit code 0). Il manuale NON e' stato aggiornato (decisione dell'utente
   2026-12-06: in Warfare-Model non si usano agenti Claude; il manuale si decide dopo).
 
 **Lezioni del pilota** (F4-V5): verificare il modello effettivo della sessione DELL'ESEUTTORE con
@@ -508,7 +515,7 @@ rapporto; il confronto parziale `Scenario_Baseline --compare --against` e' negat
 comando del piano va dato alla sessione principale.
 
 **Prossime attività, in ordine** (proporre e attendere conferma per ciascuna)
-1. **Fotografia nuova da 1239**: la installa l'utente; poi confronto di conferma `IDENTICAL 1239`.
+1. ~~Fotografia nuova da 1239~~: **fatta** il 2026-12-07 dall'utente, confronto di conferma `IDENTICAL` (1239).
 2. **Ritocchi segnalati** dal manual-writer: in `09_Validazione.md` `TestAirDefenceTargetRule` 12 → 9 e
    `Test_Engagement_Resolver.py` 376 → 382 test definiti; commento stantio a `Engagement_Resolver.py:1928`
    ("Oggi c'e' solo la SFERA"). Da eseguire con agenti OpenCode quando si decide il manuale.

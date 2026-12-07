@@ -1,15 +1,34 @@
 #!/usr/bin/env bash
-# Suite completa e confronto con la fotografia, eseguiti in background con esito leggibile a tratti.
-# Pensato per gli agenti (Claude Code, OpenCode con modelli cloud o locali): nessun comando dura piu'
-# di ~2 minuti, quindi nessun limite di tempo dello strumento bash interrompe una suite da ~10 minuti.
+# Suite completa e confronto con la fotografia, eseguiti in background con esito leggibile a richiesta.
+# Il lavoro gira in un processo proprio (nohup + setsid): sopravvive alla chiusura del terminale o dello
+# strumento bash dell'agente, e nessun limite di tempo dello strumento lo interrompe.
 #
-#   bash tools/ai/verifica.sh suite start       avvia la suite completa
-#   bash tools/ai/verifica.sh suite wait        attende fino a 100 s; stampa IN CORSO oppure l'esito
-#   bash tools/ai/verifica.sh confronto start   avvia il confronto con la fotografia (non la installa mai)
-#   bash tools/ai/verifica.sh confronto wait
-#   bash tools/ai/verifica.sh <job> status      come wait, senza attendere
+# Uso: bash tools/ai/verifica.sh <lavoro> <azione> [secondi]
+#   <lavoro>   suite       suite completa (unittest, ~10 minuti sul ProArt, ~21 sulla VM osboxes)
+#              confronto   esecuzioni di scenario confrontate con la fotografia installata (~9 minuti sul
+#                          ProArt, 517 s il 2026-12-06; ~17 sulla VM); salva la cattura in
+#                          .ai-run/confronto_capture.json e NON installa mai la fotografia
+#   <azione>   start       avvia il lavoro e ritorna subito; se e' gia' in corso non ne avvia un secondo
+#              wait        NON avvia nulla: controlla ogni 5 s se il lavoro e' finito, fino a [secondi]
+#                          (predefinito 100). Ritorna appena finisce con l'ESITO; allo scadere stampa IN CORSO
+#              status      come wait con 0 secondi: una sola occhiata, senza attendere
 #
-# Log e catture in .ai-run/ (ignorata da git). Ripetere `wait` finche' non compare ESITO.
+# Che cosa stampa wait/status:
+#   ESITO <lavoro>: exit code N ...  finito; segue il riepilogo (suite: Ran N tests, OK/FAILED, test falliti;
+#                                    confronto: righe UNCHANGED/CHANGED/NEW/MISSING (n) e compared N runs)
+#   IN CORSO                         ancora in esecuzione: rilanciare wait
+#   INTERROTTO                       processo morto senza exit code: rilanciare start
+#   <lavoro> mai avviato             nessun lavoro in .ai-run/: lanciare start
+#
+# Quanto attendere con wait (ogni chiamata di un agente rimanda tutto il suo contesto al modello: poche
+# chiamate lunghe costano molto meno di molte brevi):
+#   - OpenCode 2: una sola chiamata `wait 1500` con il parametro `timeout` dello strumento bash a 1800000 (ms).
+#     Se lo strumento sposta comunque il comando in background, non rilanciarlo: arriva la notifica alla fine.
+#   - strumento con limite fisso di 10 minuti (OpenCode 1.x sulla VM osboxes, Claude Code): `wait 540` con
+#     timeout 600000, ripetuto finche' compare ESITO.
+#   - a mano dal terminale: `wait 1500` e basta.
+#
+# Log e catture in .ai-run/ (ignorata da git): <lavoro>.log, .pid, .rc (exit code), .start (ora di avvio).
 set -u
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT" || exit 1
@@ -57,14 +76,14 @@ case "$ACT" in
     # bash dell'agente (OpenCode termina i processi figli quando il comando finisce)
     nohup setsid bash -c '"${@:3}" >> "$1" 2>&1; echo $? > "$2"' _ "$LOG" "$RC" "${CMD[@]}" >/dev/null 2>&1 &
     echo $! > "$PID"
-    echo "$JOB avviato (pid $(cat "$PID")). Ora: bash tools/ai/verifica.sh $JOB wait"
+    echo "$JOB avviato (pid $(cat "$PID")). Ora: bash tools/ai/verifica.sh $JOB wait <secondi> (vedi l'intestazione)"
     ;;
   wait|status)
     [ "$ACT" = status ] && WAIT_MAX=0
     t=0
     while running && [ "$t" -lt "$WAIT_MAX" ]; do sleep 5; t=$((t+5)); done
     if running; then
-      echo "IN CORSO $JOB (avviato $(cat "$T0" 2>/dev/null)); ripetere: bash tools/ai/verifica.sh $JOB wait"
+      echo "IN CORSO $JOB (avviato $(cat "$T0" 2>/dev/null)); ripetere: bash tools/ai/verifica.sh $JOB wait <secondi> (vedi l'intestazione)"
     elif [ -f "$RC" ]; then report
     elif [ -f "$PID" ]; then echo "INTERROTTO $JOB: il processo e' terminato senza esito; rilanciare: bash tools/ai/verifica.sh $JOB start"
     else echo "$JOB mai avviato: bash tools/ai/verifica.sh $JOB start"; fi

@@ -74,7 +74,8 @@ Il compito indica il percorso di un piano `Analysis/Document/Proposta_*.md`. Pri
 2. Leggi tutto il piano e i file che cita.
 
 Poi implementa, scrivi i test previsti dal piano, esegui `bash tools/ai/verifica.sh suite start` e
-`... confronto start`, e ripeti `wait` finche' entrambi danno ESITO. Se un esito non corrisponde a quello
+`... confronto start` (mai in parallelo); per ciascuno una sola chiamata `wait 1500` con il parametro `timeout`
+dello strumento bash a 1800000 (niente `wait` brevi ripetuti, vedi AGENTS.md). Se un esito non corrisponde a quello
 atteso dal piano e la causa non e' spiegata dal piano, fermati e riferisci invece di correggere il design.
 
 Alla fine scrivi `Analysis/Document/Rapporti/Rapporto_<tema>_oc-developer.md` seguendo

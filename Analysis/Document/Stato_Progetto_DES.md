@@ -37,8 +37,8 @@
   navali, S34-CEIL tetto `max_target_z`) che chiudono i buchi di prova della VA. Suite **4993** OK (7 saltati),
   confronto **1203 identiche + 36 NEW** nelle sole tre unita' (0 cambiate, 0 mancanti), come atteso. Esecuzione
   pilota completa con agenti OpenCode (`oc-developer` GLM-5.3 high + QA `oc-qa` DeepSeek V4 Pro high, COMPLETO).
-  **Resta da parte tua l'installazione della fotografia nuova da 1239 esecuzioni** (fino ad allora il confronto
-  dà exit code 1 con 36 differenze attese).
+  **Fotografia nuova da 1239 esecuzioni installata da te il 2026-12-07** (`1427a60e`); confronto di conferma
+  `compared 1239 runs: IDENTICAL` (exit code 0).
 - **Che cosa serve da te**: le decisioni della sezione 3 (fonte per lo 0,2, passaggio del
   rilevamento fra sessioni, ordine di priorità del lavoro dati) e la prova dei diagrammi in Obsidian (sezione 5).
 

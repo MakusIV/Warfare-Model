@@ -115,7 +115,9 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
   `git status`, `git stash list` vuota, nessun file riservato toccato.
 - Leggi almeno il codice nuovo principale; se la Proposta ha il diff in appendice, confronta le righe.
 - Rapporto di `oc-qa` e, per i lavori non banali, di `oc-reviewer` (famiglia di modello diversa dall'esecutore).
-- **Riesegui** suite e confronto con `bash tools/ai/verifica.sh` (mai in parallelo) e confrontali con l'esito atteso.
+- **Riesegui** suite e confronto con `bash tools/ai/verifica.sh` (mai in parallelo) e confrontali con l'esito atteso:
+  per ciascuno `start` e poi una sola chiamata `wait 1500` con `timeout` dello strumento bash a 1800000 (mai `wait`
+  brevi ripetuti: ognuno rimanda tutto il tuo contesto).
 - Modello effettivo della sessione **dell'esecutore** (`oc session list`: la sessione con il titolo o l'orario della
   delega, mai la tua; `oc session export <id>`: campo `model` dei messaggi) nel messaggio di merge. Se non trovi la
   sessione dell'esecutore scrivi "modello non verificabile": non dedurlo dal rapporto ne' da altre sessioni.

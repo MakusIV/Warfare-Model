@@ -19,12 +19,16 @@ nella lingua del codice circostante.
 
 ## Verifiche: sempre con `tools/ai/verifica.sh`
 Suite completa e confronto con la "fotografia" girano in background, **mai in parallelo tra loro**
-(suite ~10 minuti sul ProArt; sulla VM osboxes suite ~21 e confronto ~17); ogni chiamata dura al
-massimo ~2 minuti. Ripeti `wait` finche' non compare `ESITO`:
+(suite ~10 minuti e confronto ~9 sul ProArt; sulla VM osboxes suite ~21 e confronto ~17). `start` avvia e
+ritorna subito; `wait <secondi>` attende la fine fino a quel limite e stampa l'`ESITO`:
 ```
-bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait
-bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait
+bash tools/ai/verifica.sh suite start        bash tools/ai/verifica.sh suite wait 1500
+bash tools/ai/verifica.sh confronto start    bash tools/ai/verifica.sh confronto wait 1500
 ```
+**Una sola chiamata `wait 1500` per lavoro, con il parametro `timeout` dello strumento bash a `1800000`**: ogni
+chiamata rimanda al modello tutto il contesto, quindi niente `wait` brevi ripetuti. Se lo strumento sposta comunque
+il comando in background, non rilanciarlo e non controllarlo: aspetta la notifica. Con OpenCode 1.x (VM osboxes,
+limite di 10 minuti): `wait 540` con `timeout` `600000`, ripetuto finche' compare `ESITO`.
 Lo script sceglie da solo l'interprete Python della macchina. Un solo file di test, dalla root del repo:
 `<python> -m unittest Code.Dynamic_War_Manager.Source.Test.Test_<Nome>` (`<python>` = quello che
 `verifica.sh` stampa nell'esito). Riporta i numeri letti dall'ESITO (`Ran N tests`, `OK`/`FAILED`), mai
