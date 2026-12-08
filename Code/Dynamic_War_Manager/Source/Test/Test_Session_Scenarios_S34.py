@@ -2,13 +2,12 @@
 
 Prosegue S32 (`Test_Session_Scenarios_S32.py`) con la stessa disciplina: si verifica un comportamento
 QUALITATIVO o STRUTTURALE (relazioni fra varianti), mai un numero calibrato. Nel piano
-(`Analysis/Document/Proposta_Allineamento_Volumi_DES_Pianificatore.md`, blocco 2): con l'interruttore
-`Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND` acceso il volume d'ingaggio dell'arma contraerea e' la
-SFERA di portata 3D ∩ FASCIA di quota relativa al tiratore, valutata nel tempo, e la fire control sceglie
-l'arma con le quote dell'istante della decisione (VA-2 (d)); un bersaglio fuori fascia all'istante ma che vi
-entrera' piu' tardi non esaurisce il candidato: la decisione si rinvia (VA-2.1 (i)). Spento, il filtro di
-quota resta STATICO sulla posizione di partenza degli asset. L'interruttore e' acceso di default dal 2026-12-03
-(Proposta_VA_Accensione.md); ogni variante lo fissa da se' (`run_variant`), quindi il default non cambia S34.
+(`Analysis/Document/Proposta_Allineamento_Volumi_DES_Pianificatore.md`, blocco 2): il volume d'ingaggio
+dell'arma contraerea e' la SFERA di portata 3D ∩ FASCIA di quota relativa al tiratore, valutata nel tempo,
+e la fire control sceglie l'arma con le quote dell'istante della decisione (VA-2 (d)); un bersaglio fuori
+fascia all'istante ma che vi entrera' piu' tardi non esaurisce il candidato: la decisione si rinvia
+(VA-2.1 (i)). La regola e' sempre attiva: l'interruttore `Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND`
+(acceso di default dal 2026-12-03, Proposta_VA_Accensione.md) e' stato eliminato con Proposta_VA_Pulizia.md.
 
 ## S34-BAND (`TestS34AltitudeBand`)
 
@@ -18,22 +17,22 @@ fire control dei registri). L'Osa ha il 9M33 (portata 10 km, fascia 25-5000 m re
 QUOTE E POSIZIONI SONO GEOMETRIA DI TEST, non dati tarati: servono a far attraversare all'A-10C la fascia
 dell'Osa in tempi diversi, non a riprodurre una tattica reale.
 
-| Variante          | Interruttore | Profilo dell'A-10C                            | Atteso (Osa)                              |
-|-------------------|--------------|-----------------------------------------------|-------------------------------------------|
-| `level_off/on`    | spento/acceso| quota costante 3000 m                         | salve in fascia, identiche                |
-| `climb_off/on`    | spento/acceso| 3000 -> 6000 m (prima della sfera)            | off: salve sopra la fascia; on: nessuna   |
-| `descend_off/on`  | spento/acceso| 6000 -> 3000 m (prima del rilevamento)        | off: nessuna; on: salve in fascia         |
-| `late_descend_off/on` | spento/acceso | 6000 m fino a 12 km, poi 3000 m           | off: nessuna; on: salve dopo il rinvio    |
+| Variante          | Profilo dell'A-10C                     | Atteso (Osa)                  |
+|-------------------|----------------------------------------|-------------------------------|
+| `level_on`        | quota costante 3000 m                  | salve in fascia               |
+| `climb_on`        | 3000 -> 6000 m (prima della sfera)     | nessuna salva                 |
+| `descend_on`      | 6000 -> 3000 m (prima del rilevamento) | salve in fascia               |
+| `late_descend_on` | 6000 m fino a 12 km, poi 3000 m        | salve dopo il rinvio          |
 
-8 varianti, 4 seed ciascuna (nomi stabili nella fotografia, nell'ordine; stesso `session_id` per le 8
-varianti di un seed).
+4 varianti, 4 seed ciascuna (nomi stabili nella fotografia, nell'ordine; stesso `session_id` per le 4
+varianti di un seed). Il suffisso `_on` e' storico: le varianti `_off` (interruttore spento) sono state
+tolte con l'interruttore (Proposta_VA_Pulizia.md); i nomi rimasti sono quelli della fotografia.
 
 ## Copertura della quota (`Analysis/Document/Proposta_Scenari_S34_Copertura_Quota.md`)
 
-Tre unita' in piu', con l'interruttore al DEFAULT del codice (nessuna variante lo fissa): limite inferiore della
-fascia (S34-FLOOR), fasce delle armi navali (S34-NAVAL), tetto assoluto delle armi d'aereo (S34-CEIL). Con la regola
-spenta cambierebbero `sink`, `popup`, `dive` e `descend`: le unita' sono anche la guardia del default nella
-fotografia. Fire control dei registri, `BOTH_HOLD`, 1800 s, 4 seed per variante (nomi stabili, nell'ordine; stesso
+Tre unita' in piu', con la regola VA sempre attiva (nessun interruttore, nessun patch): limite inferiore della
+fascia (S34-FLOOR), fasce delle armi navali (S34-NAVAL), tetto assoluto delle armi d'aereo (S34-CEIL).
+Fire control dei registri, `BOTH_HOLD`, 1800 s, 4 seed per variante (nomi stabili, nell'ordine; stesso
 `session_id` per le varianti di un seed). QUOTE, ROTTE E POSIZIONI SONO GEOMETRIA DI TEST [S], non dati tarati; i
 limiti delle armi sono COPIE dei registri, controllate dai test di premessa.
 
@@ -57,7 +56,6 @@ Bersagli in `weapon_hold` in S34-NAVAL e S34-CEIL (si isola la difesa); in S34-F
 come in S34-BAND.
 """
 
-import sys
 import unittest
 from unittest.mock import patch
 
@@ -69,10 +67,6 @@ from Code.Dynamic_War_Manager.Source.Test import Scenario_Fixtures as F
 from Code.Dynamic_War_Manager.Source.Test.Test_Session_Scenarios_S10_S18 import BOTH_HOLD
 from Code.Dynamic_War_Manager.Source.Test.Test_Session_Scenarios_S19_Air_Defence import (
     DURATION, IFV_IDS, MAVERICK, VISUAL)
-
-# Modulo che contiene davvero il risolutore: e' li' che `_EngagementRun.__init__` legge
-# VA_ENGAGEMENT_ALTITUDE_BAND una volta (i test lo sostituiscono nel modulo).
-ER_MODULE = sys.modules[ER.__name__]
 
 SEEDS_PER_SCENARIO = 4
 SEEDS = [f'S34-BAND-{index}' for index in range(SEEDS_PER_SCENARIO)]
@@ -93,12 +87,13 @@ PROFILES = {
     'descend':      (6_000.0, [(-20_000.0, 0.0, 3_000.0), (20_000.0, 0.0, 3_000.0)]),
     'late_descend': (6_000.0, [(-12_000.0, 0.0, 6_000.0), (-6_000.0, 0.0, 3_000.0), (20_000.0, 0.0, 3_000.0)]),
 }
-# variante -> (profilo, VA_ENGAGEMENT_ALTITUDE_BAND)
+# variante -> profilo. Nomi stabili nella fotografia: il suffisso `_on` e' storico, le varianti `_off`
+# sono state tolte con l'interruttore (Proposta_VA_Pulizia.md).
 VARIANT_SPEC = {
-    'level_off': ('level', False), 'level_on': ('level', True),
-    'climb_off': ('climb', False), 'climb_on': ('climb', True),
-    'descend_off': ('descend', False), 'descend_on': ('descend', True),
-    'late_descend_off': ('late_descend', False), 'late_descend_on': ('late_descend', True),
+    'level_on': 'level',
+    'climb_on': 'climb',
+    'descend_on': 'descend',
+    'late_descend_on': 'late_descend',
 }
 VARIANTS = tuple(VARIANT_SPEC)
 
@@ -117,10 +112,9 @@ def build(z0: float):
 def run_variant(session_id: str, variant: str):
     """Una sessione della variante: `(outcome, [EngagementResult, ...], {asset_id: Route})`.
 
-    L'interruttore e' sostituito attorno all'intera esecuzione; i risultati d'ingaggio (salve e
-    rilevamenti) sono catturati con una spia che chiama l'originale (come S32); le rotte servono a
-    ricavare la quota del bersaglio all'istante di lancio/rilevamento."""
-    profile, switch = VARIANT_SPEC[variant]
+    I risultati d'ingaggio (salve e rilevamenti) sono catturati con una spia che chiama l'originale
+    (come S32); le rotte servono a ricavare la quota del bersaglio all'istante di lancio/rilevamento."""
+    profile = VARIANT_SPEC[variant]
     z0, points = PROFILES[profile]
     original = ER.resolve_engagement
     captured = []
@@ -130,17 +124,16 @@ def run_variant(session_id: str, variant: str):
         captured.append(result)
         return result
 
-    with patch.object(ER_MODULE, 'VA_ENGAGEMENT_ALTITUDE_BAND', switch):
-        red, cas = build(z0)
-        target = Target(kind=TargetKind.GROUP, target_id='Red-Line', asset_ids=IFV_IDS,
-                        provenance=TargetProvenance.OBSERVED, observed_at=0.0)
-        missions = F.missions_for(cas, points, mission_type='CAS', target=target, weapons=(MAVERICK,),
-                                  rules=MissionRules(roe='only_designated'))
-        routes = F.mission_routes(missions)
+    red, cas = build(z0)
+    target = Target(kind=TargetKind.GROUP, target_id='Red-Line', asset_ids=IFV_IDS,
+                    provenance=TargetProvenance.OBSERVED, observed_at=0.0)
+    missions = F.missions_for(cas, points, mission_type='CAS', target=target, weapons=(MAVERICK,),
+                              rules=MissionRules(roe='only_designated'))
+    routes = F.mission_routes(missions)
 
-        with patch.object(ER, 'resolve_engagement', side_effect=spy):
-            outcome = F.run(session_id, [cas], [red], make_registry_fire_control(), duration=DURATION,
-                            missions=missions, thresholds=BOTH_HOLD)
+    with patch.object(ER, 'resolve_engagement', side_effect=spy):
+        outcome = F.run(session_id, [cas], [red], make_registry_fire_control(), duration=DURATION,
+                        missions=missions, thresholds=BOTH_HOLD)
 
     return outcome, [result for result in captured if result is not None], routes
 
@@ -188,7 +181,7 @@ def _distance_3d(routes, target_id, t):
 
 
 class TestS34AltitudeBand(F.LoggerSilencer, unittest.TestCase):
-    """S34-BAND: con l'interruttore acceso l'Osa ingaggia solo dentro la fascia di quota (25-5000 m)."""
+    """S34-BAND: l'Osa ingaggia solo dentro la fascia di quota (25-5000 m), regola VA sempre attiva."""
 
     SEEDS = SEEDS
     VARIANTS = VARIANTS
@@ -198,49 +191,35 @@ class TestS34AltitudeBand(F.LoggerSilencer, unittest.TestCase):
         super().setUpClass()
         cls.runs = {variant: [] for variant in cls.VARIANTS}
 
-        # Ciclo esterno sui seed, interno sulle varianti: stesso `session_id` per le 8 varianti di un seed
+        # Ciclo esterno sui seed, interno sulle varianti: stesso `session_id` per le 4 varianti di un seed
         # (la fotografia numera le esecuzioni per occorrenza del session_id nell'unita').
         for session_id in cls.SEEDS:
             for variant in cls.VARIANTS:
                 cls.runs[variant].append(run_variant(session_id, variant))
 
-    def test_climb_off_osa_fires_above_the_band(self):
-        """Spento: il filtro statico (quota di partenza 3000 m) sceglie il 9M33 e l'Osa spara a 6000 m,
-        sopra la fascia; ogni salva ha il bersaglio a quota relativa > 5000 m; almeno 3 semi su 4."""
-        seeds_with_salvos = 0
-
-        for seed, (outcome, results, routes) in zip(self.SEEDS, self.runs['climb_off']):
-            with self.subTest(session=seed):
-                osa_salvos = _salvos(results, OSA)
-                seeds_with_salvos += 1 if osa_salvos else 0
-
-                for salvo in osa_salvos:
-                    altitude = _relative_altitude(routes, salvo.target_id, salvo.t_launch)
-                    self.assertGreater(altitude, BAND_MAX_M)
-
-        self.assertGreaterEqual(seeds_with_salvos, 3)
-
     def test_climb_on_osa_never_fires(self):
-        """Acceso: all'istante della decisione l'A-10C e' a 6000 m e sfera ∩ fascia e' vuota: nessuna salva."""
+        """All'istante della decisione l'A-10C e' a 6000 m e sfera ∩ fascia e' vuota: nessuna salva."""
         for seed, (outcome, results, routes) in zip(self.SEEDS, self.runs['climb_on']):
             with self.subTest(session=seed):
                 self.assertEqual(_salvos(results, OSA), [])
 
-    def test_level_switch_does_not_change_the_events(self):
-        """Sempre in fascia (3000 m): spento e acceso danno gli stessi eventi di munizioni e di danno."""
-        for seed, (off, _, _), (on, _, _) in zip(self.SEEDS, self.runs['level_off'], self.runs['level_on']):
+    def test_level_on_osa_fires_in_band(self):
+        """Sempre in fascia (3000 m costanti): l'Osa ingaggia; ogni salva ha il bersaglio in fascia ed
+        entro la portata. Sostituisce i confronti level_off/level_on, tolti con l'interruttore."""
+        for seed, (outcome, results, routes) in zip(self.SEEDS, self.runs['level_on']):
             with self.subTest(session=seed):
-                self.assertEqual(_ammunition(on), _ammunition(off))
-                self.assertEqual(_damage(on), _damage(off))
+                osa_salvos = _salvos(results, OSA)
+                self.assertTrue(osa_salvos)
 
-    def test_descend_off_osa_never_fires(self):
-        """Spento: il filtro statico (quota di partenza 6000 m) esclude il 9M33: nessuna salva."""
-        for seed, (outcome, results, routes) in zip(self.SEEDS, self.runs['descend_off']):
-            with self.subTest(session=seed):
-                self.assertEqual(_salvos(results, OSA), [])
+                for salvo in osa_salvos:
+                    altitude = _relative_altitude(routes, salvo.target_id, salvo.t_launch)
+                    distance = _distance_3d(routes, salvo.target_id, salvo.t_launch)
+                    self.assertGreaterEqual(altitude, BAND_MIN_M)
+                    self.assertLessEqual(altitude, BAND_MAX_M)
+                    self.assertLessEqual(distance, RANGE_3D_M + 1e-6)
 
     def test_descend_on_osa_fires_in_band(self):
-        """Acceso: alla decisione l'A-10C e' gia' sceso in fascia (la discesa finisce prima del
+        """Alla decisione l'A-10C e' gia' sceso in fascia (la discesa finisce prima del
         rilevamento): salve in fascia ed entro la portata; almeno 3 semi su 4."""
         seeds_with_salvos = 0
 
@@ -258,14 +237,8 @@ class TestS34AltitudeBand(F.LoggerSilencer, unittest.TestCase):
 
         self.assertGreaterEqual(seeds_with_salvos, 3)
 
-    def test_late_descend_off_osa_never_fires(self):
-        """Spento: quota di partenza 6000 m esclusa dal filtro statico: nessuna salva."""
-        for seed, (outcome, results, routes) in zip(self.SEEDS, self.runs['late_descend_off']):
-            with self.subTest(session=seed):
-                self.assertEqual(_salvos(results, OSA), [])
-
     def test_late_descend_on_osa_fires_after_the_deferral(self):
-        """Acceso: alla decisione l'A-10C e' a 6000 m (fuori fascia), ma il rinvio VA-2.1 porta il tiro
+        """Alla decisione l'A-10C e' a 6000 m (fuori fascia), ma il rinvio VA-2.1 porta il tiro
         all'ingresso in sfera ∩ fascia: salve sotto i 5000 m ed entro la portata; almeno 3 semi su 4."""
         seeds_with_salvos = 0
 
@@ -288,20 +261,10 @@ class TestS34AltitudeBand(F.LoggerSilencer, unittest.TestCase):
         self.assertEqual(_ammunition(rerun[0]), _ammunition(self.runs['late_descend_on'][0][0]))
         self.assertEqual(_damage(rerun[0]), _damage(self.runs['late_descend_on'][0][0]))
 
-    def test_level_engagement_stream_is_unchanged_by_the_switch(self):
-        """In `level` lo stream dei rilevamenti (osservatore, estrazione, esito) non cambia con
-        l'interruttore: spento e acceso hanno gli stessi `Detection`."""
-        for seed, (_, off_results, _), (_, on_results, _) in zip(self.SEEDS, self.runs['level_off'],
-                                                                 self.runs['level_on']):
-            with self.subTest(session=seed):
-                off = [(d.observer_id, d.draw, d.detected) for r in off_results for d in r.detections]
-                on = [(d.observer_id, d.draw, d.detected) for r in on_results for d in r.detections]
-                self.assertEqual(on, off)
-
 
 # ── Copertura della quota: S34-FLOOR, S34-NAVAL, S34-CEIL (Proposta_Scenari_S34_Copertura_Quota.md) ────────────────
 #
-# Interruttore al DEFAULT del codice (nessun patch). Geometria di test [S]; limiti delle armi copiati dai registri e
+# Regola VA sempre attiva (nessun interruttore, nessun patch). Geometria di test [S]; limiti delle armi copiati dai registri e
 # controllati dai test di premessa (`test_premise_*`).
 
 HOLD = MissionRules(roe='weapon_hold')     # bersagli che non sparano: si isola la difesa
@@ -310,9 +273,9 @@ RANGE_TOLERANCE_M = 1e-6                   # come i controlli di distanza di S34
 
 
 def run_built(session_id: str, blue, red, missions):
-    """Una sessione con l'interruttore al default: `(outcome, [EngagementResult, ...], {asset_id: Route})`.
+    """Una sessione con la regola VA al default del codice: `(outcome, [EngagementResult, ...], {asset_id: Route})`.
 
-    Come `run_variant` (spia che chiama l'originale), senza sostituire l'interruttore."""
+    Come `run_variant` (spia che chiama l'originale)."""
     original = ER.resolve_engagement
     captured = []
 
