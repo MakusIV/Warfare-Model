@@ -6,8 +6,10 @@
 
 ## 1. Esito in una riga
 
-IN CORSO: blocchi A+B e C completati e committati (385 e 16 test mirati OK); resta da eseguire suite
-e confronto con `tools/ai/verifica.sh`.
+COMPLETATO (con uno scostamento documentato in §3.1): interruttore VA eliminato, 5 file modificati,
+suite `Ran 4987 tests, OK (skipped=7)`, confronto `UNCHANGED (1223)` con 16 `MISSING` (solo
+`S34-BAND/*/_off`), 0 CHANGED/NEW/ERROR, exit 1 atteso finché l'utente non installa la fotografia
+nuova (Q-VP-5 (ii)).
 
 ## 2. File toccati
 
@@ -36,7 +38,16 @@ e confronto con `tools/ai/verifica.sh`.
    esplicito del piano.
    Gli altri due grep di §4.5.4 danno 0 occorrenze come atteso: `altitude_band` (0; anche i `.pyc`
    ricompilati non lo contengono) e "VA spento/VA SPENTO" (0).
-2. Nota operativa (non scostamento): il comando `python3 -c "import py_compile; ..."` con due
+2. **§4.5.3: il metodo di lettura delle righe `MISSING` non funziona con lo strumento attuale.**
+   `grep -E '^(CHANGED|NEW|MISSING|ERROR)' .ai-run/confronto.log` non dà nulla perche'
+   `verifica.sh confronto` passa `--summary` a `Scenario_Baseline`, e con `--summary` il main
+   stampa `summarize_differences` INVECE delle righe dettagliate (`Scenario_Baseline.py:1065`): le
+   righe `MISSING` sono costruite solo nel percorso dettagliato (`:920`). L'esito sostanziale e'
+   comunque verificato per altra via (v. §6): `compared 1223 runs: 16 difference lines` con
+   `UNCHANGED (1223)` e nessuna riga `CHANGED` implica che le 16 differenze sono tutte chiavi della
+   fotografia non più prodotte (1239 − 1223 = 16); il conteggio diretto sui JSON conferma che sono
+   esattamente le `S34-BAND/S34-BAND-{0..3}/{level,climb,descend,late_descend}_off` e null'altro.
+3. Nota operativa (non scostamento): il comando `python3 -c "import py_compile; ..."` con due
    `compile()` in una riga e' negato dal profilo dell'agente, che ammette una sola `compile()` per
    comando: ho compilato i file con comandi separati, uno per file (esito identico).
 
@@ -75,24 +86,57 @@ Dopo il blocco C:
 - `python3 -m unittest Code.Dynamic_War_Manager.Source.Test.Test_Session_Scenarios_S34` →
   **`Ran 16 tests in 16.766s` · `OK`** (atteso: 20 − 5 + 1).
 
-Suite completa e confronto: da eseguire (attesi `Ran 4987 tests, OK (skipped=7)` e
-`UNCHANGED (1223)`, 16 `MISSING`, exit 1).
+Suite completa e confronto (§4.5, con `tools/ai/verifica.sh`, mai in parallelo, una sola
+`wait 3600` ciascuno; interprete `.direnv/python-3.12/bin/python3`):
+
+- Suite: **`Ran 4987 tests in 615.306s` · `OK (skipped=7)`** — atteso dal piano (4993 − 2 − 5 + 1).
+- Confronto: **exit code 1 · `UNCHANGED (1223): ORC-base/S-test, ...` ·
+  `compared 1223 runs: 16 difference lines (516.8 s)`** — atteso dal piano finché l'utente non
+  installa la fotografia nuova da 1223 (Q-VP-5 (ii)); il test di tempo S17 non e' fallito.
+- Verifica delle 16 differenze (il grep di §4.5.3 sul log non produce righe con `--summary`,
+  v. §3.2; esito sostanziale verificato per altra via):
+  - `rg --count-matches '"S34-BAND/S34-BAND-[0-9]/[a-z_]+_off"' baseline/scenario_baseline.json`
+    → **16**; sul file uguale su `.ai-run/confronto_capture.json` → **0 occorrenze** (exit 1):
+    le 16 chiavi `MISSING` sono esattamente le `S34-BAND/S34-BAND-{0..3}/{level,climb,descend,
+    late_descend}_off` della fotografia.
+  - `rg --count-matches '"S34-BAND/S34-BAND-[0-9]/[a-z_]+_on"' .ai-run/confronto_capture.json`
+    → **16**: le varianti `_on` superstiti sono tutte presenti e risultano nell'elenco
+    `UNCHANGED (1223)` (nessuna riga `CHANGED`, quindi 0 cambiate; `compared 1223` = tutte le
+    chiavi correnti, quindi 0 `NEW`; nessuna `ERROR`).
+- Conteggi di completezza §4.5.4: `altitude_band` → **0 occorrenze**; "VA spento/VA SPENTO" →
+  **0 occorrenze**; `VA_ENGAGEMENT_ALTITUDE_BAND` → **3 occorrenze**, tutte menzioni storiche nei
+  docstring prescritte dal piano stesso (A1/C1/C9), v. §3.1.
+- Numeri letti (§4.5.5): `wc -l` → `Engagement_Resolver.py` 4634 (era 4656, come la stima §4.8 del
+  piano), `Fire_Control.py` 1217, `Test_Engagement_Resolver.py` 4997,
+  `Test_Session_Scenarios_S34.py` 620, `Scenario_Baseline.py` 1076.
+  `git diff --stat 1aeafa05 HEAD` (escluso il rapporto): 5 file, +107/−193
+  (Engagement_Resolver.py 44 righe toccate, Fire_Control.py 17, Scenario_Baseline.py 24,
+  Test_Engagement_Resolver.py 66, Test_Session_Scenarios_S34.py 149).
 
 ## 7. Limiti noti e dubbi per la sessione principale
 
 - Lo scostamento §3.1 (3 menzioni storiche del nome vs "0 occorrenze" di §4.5.4): decisione
   dell'orchestratore, vedi sopra.
+- Lo scostamento §3.2 (`--summary` sopprime le righe `MISSING` dal log del confronto): se si
+  vogliono le righe esplicite serve un confronto senza `--summary` (o `--only` mirato); l'esito
+  sostanziale e' comunque verificato.
 - Fotografia NON installata (Q-VP-5: la installa solo l'utente con cattura nuova `--capture` dopo
-  il merge): ogni confronto termina con exit code 1 e 16 righe `MISSING`, atteso fino a quel
-  momento.
-- Sonde storiche NON toccate (Q-VP-4 (a)): le note nei LEGGIMI spettano all'orchestratore.
+  il merge): ogni confronto termina con exit code 1 e 16 righe di differenza, atteso fino a quel
+  momento; poi atteso `compared 1223 runs: IDENTICAL` (exit 0).
+- Sonde storiche NON toccate (Q-VP-4 (a)): le note nei LEGGIMI spettano all'orchestratore
+  (testi pronti in §4.9.4 del piano); `probe_va_par.py` (modi on/off), `probe_variants.py` e
+  `probe_s34.py` non sono piu' rieseguibili sul codice nuovo, come previsto da §1.4.
+- Il test di tempo S17 non e' fallito in questa esecuzione (unico fallimento ammesso dal piano).
 
 ## 8. Stato git
 
+`git status --short`: nessun file non committato (albero pulito dopo il commit finale).
+
 ```
+(commit di questo rapporto) VA_Pulizia: rapporto finale (suite 4987 OK, confronto UNCHANGED 1223 con 16 MISSING attese)
+ba0fefd5 WIP: VA_Pulizia rapporto aggiornato dopo il blocco C
 68187acc WIP: VA_Pulizia blocco C: varianti _off di S34-BAND tolte, run_variant senza patch, test level_on nuovo (16 OK)
 47d2aa92 WIP: VA_Pulizia rapporto parziale dopo il blocco A+B
 10fce653 WIP: VA_Pulizia blocco A+B: eliminato l'interruttore VA_ENGAGEMENT_ALTITUDE_BAND dal risolutore e aggiornati i test unitari (385 OK)
+1aeafa05 Proposta_VA_Pulizia: piano di pulizia dell'interruttore VA (oc-planner Qwen4 Max) ...
 ```
-
-Da aggiornare a fine lavoro con `git status --short` e `git log --oneline -5`.
