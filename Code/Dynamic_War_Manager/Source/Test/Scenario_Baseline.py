@@ -196,15 +196,17 @@ L'eliminazione dell'interruttore (`Proposta_BI_Pulizia_Interruttore.md`) toglie 
 
 ## Quota nel volume d'ingaggio (VA)
 
-La quota nel volume d'ingaggio (`Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND`, ora ACCESO di default, prima
-spento; `Proposta_Allineamento_Volumi_DES_Pianificatore.md`) aggiunge in coda l'unita' S34-BAND (8 varianti, 4 seed;
-ogni variante fissa da se' l'interruttore): 32 esecuzioni nuove; nessuna voce nuova nel riassunto. A interruttore spento
-non cambiava le esecuzioni esistenti; l'accensione del 2026-12-03 (`Proposta_VA_Accensione.md`, sonda in
-`Rapporti/VA_Esecuzioni_Cambiate.md`) non ne cambia nessuna: nelle altre unita' con la fire control dei registri gli
-aerei restano alla quota di partenza, e nessuna scelta d'arma, nessun istante di tiro e nessun rinvio cambia.
+La quota nel volume d'ingaggio (`Proposta_Allineamento_Volumi_DES_Pianificatore.md`) aggiunge in coda l'unita'
+S34-BAND (allora 8 varianti, 4 seed; ogni variante fissava da se' l'interruttore `VA_ENGAGEMENT_ALTITUDE_BAND`):
+32 esecuzioni nuove; nessuna voce nuova nel riassunto. A interruttore spento non cambiava le esecuzioni
+esistenti; l'accensione del 2026-12-03 (`Proposta_VA_Accensione.md`, sonda in `Rapporti/VA_Esecuzioni_Cambiate.md`)
+non ne cambia nessuna: nelle altre unita' con la fire control dei registri gli aerei restano alla quota di
+partenza, e nessuna scelta d'arma, nessun istante di tiro e nessun rinvio cambia. L'eliminazione
+dell'interruttore (`Proposta_VA_Pulizia.md`) toglie le 4 varianti `_off` di S34-BAND (16 esecuzioni mancanti
+rispetto alla fotografia di 1239); le altre restano identiche.
 La copertura della quota (`Proposta_Scenari_S34_Copertura_Quota.md`) non cambia le esecuzioni esistenti; aggiunge le
 unita' S34-FLOOR (limite inferiore del 9M33), S34-NAVAL (fasce di RIM-7M e Mk-15 della CV-59) e S34-CEIL (tetto
-`max_target_z` degli AAM), 3 varianti e 4 seed ciascuna, con l'interruttore al default: 36 esecuzioni nuove; nessuna
+`max_target_z` degli AAM), 3 varianti e 4 seed ciascuna, con la regola sempre attiva: 36 esecuzioni nuove; nessuna
 voce nuova nel riassunto. Stanno prima del blocco S36, che resta in coda.
 
 ## Rilevamento per passaggio dopo la FP
@@ -443,11 +445,11 @@ UNITS: Sequence[Tuple[str, str, str, Optional[Tuple[str, ...]], Callable]] = (
     # — in coda, nomi stabili ──
     ('S35-ADTGT', 'Test_Session_Scenarios_S35', 'TestS35AirDefenceTargets', None,
      _by_occurrence('land_tactical_on', 'land_cruise_on', 'naval_on', 'naval_maverick_on')),
-    # ── S34 (VA: quota nel volume d'ingaggio, Proposta_Allineamento_Volumi_DES_Pianificatore.md) — in coda ──
+    # ── S34 (VA: quota nel volume d'ingaggio; dalla pulizia dell'interruttore solo le varianti `_on`) — in coda,
+    # nomi stabili ──
     ('S34-BAND', 'Test_Session_Scenarios_S34', 'TestS34AltitudeBand', None,
-     _by_occurrence('level_off', 'level_on', 'climb_off', 'climb_on', 'descend_off', 'descend_on',
-                    'late_descend_off', 'late_descend_on')),
-    # ── S34 (VA: copertura della quota, Proposta_Scenari_S34_Copertura_Quota.md; interruttore al default) — nomi stabili.
+     _by_occurrence('level_on', 'climb_on', 'descend_on', 'late_descend_on')),
+    # ── S34 (VA: copertura della quota, Proposta_Scenari_S34_Copertura_Quota.md; regola sempre attiva) — nomi stabili.
     # Prima del blocco S36, che deve restare in coda (TestS36BaselineDetections) ──
     ('S34-FLOOR', 'Test_Session_Scenarios_S34', 'TestS34AltitudeFloor', None,
      _by_occurrence('low', 'sink', 'popup')),

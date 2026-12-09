@@ -2313,8 +2313,7 @@ class TestEngagementAltitude(unittest.TestCase):
     Geometria di base: b1 fermo nell'origine; r1 (Aircraft) si avvicina lungo x da 10 km a
     100 m/s nella finestra [0, 100] s (dist orizzontale = 10000 - 100 t), rilevato a t = 0
     (estrazione 0.0 -> raggio = portata del sensore, 20 km), latenza 2 s: primo istante utile
-    t = 2. L'interruttore e' sostituito con `patch.object(ER, 'VA_ENGAGEMENT_ALTITUDE_BAND', ...)`
-    attorno alla chiamata, come S34.
+    t = 2. La regola VA e' sempre attiva (interruttore eliminato: Proposta_VA_Pulizia.md).
     """
 
     LEGS = {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
@@ -2330,19 +2329,14 @@ class TestEngagementAltitude(unittest.TestCase):
         return {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
                 'r1': [Leg(0.0, 100.0, (10_000.0, 0.0, z), (0.0, 0.0, z))]}
 
-    def _run(self, fire_control, legs=LEGS, switch=True, window=None):
+    def _run(self, fire_control, legs=LEGS, window=None):
         blue = _Force('blue', 'Blue', [_Asset('b1')])
         red = _Force('red', 'Red', [Aircraft('r1')])
         windows = window or [ContactWindow('b1', 'r1', t_start=0.0, t_end=100.0, t_cpa=100.0,
                                            distance_cpa=0.0, range_a=20_000.0, range_b=None)]
         with patch(_ER_LOGGER):
-            with patch.object(ER, 'VA_ENGAGEMENT_ALTITUDE_BAND', switch):
-                return ER.resolve_engagement(blue, red, windows, fire_control, _ScriptedRng([0.0] * 10),
-                                             legs=legs, reaction_profile_for=_profiles({}, default=(2.0, 1.0)))
-
-    def test_switch_is_on_by_default(self):
-        """Acceso di default dal 2026-12-03 (Proposta_VA_Accensione.md); gli altri test fissano lo stato con `switch`."""
-        self.assertIs(ER.VA_ENGAGEMENT_ALTITUDE_BAND, True)
+            return ER.resolve_engagement(blue, red, windows, fire_control, _ScriptedRng([0.0] * 10),
+                                         legs=legs, reaction_profile_for=_profiles({}, default=(2.0, 1.0)))
 
     def test_shotspec_altitude_validation(self):
         """min_altitude > max_altitude o un campo non numerico -> ValueError; default None accettati."""
@@ -2400,7 +2394,7 @@ class TestEngagementAltitude(unittest.TestCase):
         def fc(shooter, target):
             return _kill(max_range=15_000.0, max_altitude=5000.0)
 
-        result = self._run(fc, legs=self._level_legs(6000.0), switch=True)
+        result = self._run(fc, legs=self._level_legs(6000.0))
         self.assertEqual(result.salvos, ())
 
     def test_on_entry_into_band_defers_launch(self):
@@ -2410,40 +2404,19 @@ class TestEngagementAltitude(unittest.TestCase):
 
         legs = {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
                 'r1': [Leg(0.0, 100.0, (0.0, 0.0, 8000.0), (0.0, 0.0, 0.0))]}
-        result = self._run(fc, legs=legs, switch=True)
+        result = self._run(fc, legs=legs)
         self.assertEqual(len(result.salvos), 1)
         self.assertAlmostEqual(result.salvos[0].t_launch, 37.5, places=6)
 
-    def test_off_band_ignored_three_args_and_no_altitudes(self):
-        """VA spento: fascia ignorata (salva come prima), engagement_intervals riceve 3 argomenti, nessuna quota."""
-        interval_calls = []
-        fc_calls = []
-
-        def fake_intervals(legs_shooter, legs_target, max_range):
-            interval_calls.append(max_range)
-            return [(0.0, 100.0)]
-
-        def fc(shooter, target, altitudes=None):
-            fc_calls.append(altitudes)
-            return _kill(max_range=15_000.0, min_altitude=1000.0)
-
-        with patch.object(ER, 'engagement_intervals', fake_intervals):
-            result = self._run(fc, switch=False)
-
-        self.assertAlmostEqual(result.salvos[0].t_launch, 2.0)
-        self.assertEqual(interval_calls, [15_000.0])
-        self.assertTrue(fc_calls)
-        self.assertTrue(all(altitudes is None for altitudes in fc_calls))
-
     def test_on_fire_control_without_altitudes_uses_old_call(self):
-        """Una fire control che NON dichiara `altitudes` riceve la chiamata di sempre; esito = VA spento."""
+        """Una fire control che NON dichiara `altitudes` riceve la chiamata di sempre (nessuna quota)."""
         calls = []
 
         def fc(shooter, target):
             calls.append('plain')
             return _kill(max_range=15_000.0)
 
-        result = self._run(fc, switch=True)
+        result = self._run(fc)
         self.assertEqual(calls, ['plain'])
         self.assertAlmostEqual(result.salvos[0].t_launch, 2.0)
 
@@ -2457,7 +2430,7 @@ class TestEngagementAltitude(unittest.TestCase):
 
         legs = {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
                 'r1': [Leg(0.0, 100.0, (10_000.0, 0.0, 0.0), (0.0, 0.0, 2000.0))]}
-        result = self._run(fc, legs=legs, switch=True)
+        result = self._run(fc, legs=legs)
         self.assertTrue(result.salvos)
         self.assertTrue(received)
         self.assertEqual(received[0], (0.0, 40.0))
@@ -2469,8 +2442,8 @@ class TestEngagementAltitude(unittest.TestCase):
 
         climb = {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
                  'r1': [Leg(0.0, 100.0, (10_000.0, 0.0, 0.0), (0.0, 0.0, 2000.0))]}
-        self.assertEqual(self._run(fc_ceiling, legs=climb, switch=True).salvos, ())
-        below = self._run(fc_ceiling, legs=self.LEGS, switch=True)
+        self.assertEqual(self._run(fc_ceiling, legs=climb).salvos, ())
+        below = self._run(fc_ceiling, legs=self.LEGS)
         self.assertEqual(len(below.salvos), 1)
         self.assertAlmostEqual(below.salvos[0].t_launch, 70.0, places=6)
 
@@ -2484,7 +2457,7 @@ class TestEngagementAltitude(unittest.TestCase):
 
         near = [ContactWindow('b1', 'r1', t_start=0.0, t_end=100.0, t_cpa=40.0, distance_cpa=1000.0,
                               range_a=20_000.0, range_b=None)]
-        result = self._run(fc, legs=None, switch=True, window=near)
+        result = self._run(fc, legs=None, window=near)
         self.assertAlmostEqual(result.salvos[0].t_launch, 40.0)
         self.assertTrue(received)
         self.assertTrue(all(altitudes is None for altitudes in received))
@@ -2502,11 +2475,10 @@ class TestEngagementAltitude(unittest.TestCase):
                 'r1': [Leg(0.0, 100.0, (0.0, 0.0, 8000.0), (0.0, 0.0, 0.0))]}
 
         with patch(_ER_LOGGER):
-            with patch.object(ER, 'VA_ENGAGEMENT_ALTITUDE_BAND', True):
-                run = ER._EngagementRun((_Force('blue', 'Blue', [_Asset('b1')]),
-                                         _Force('red', 'Red', [Aircraft('r1')])),
-                                        [], fc, random.Random(0), legs, None, None, None, None,
-                                        0.0, DM.DERIVED)
+            run = ER._EngagementRun((_Force('blue', 'Blue', [_Asset('b1')]),
+                                     _Force('red', 'Red', [Aircraft('r1')])),
+                                    [], fc, random.Random(0), legs, None, None, None, None,
+                                    0.0, DM.DERIVED)
 
         candidate = ER._Candidate(t_ready=2.0, target_id='r1', t_end=100.0)
         self.assertFalse(run._in_range_at(run.shadows['b1'], 0, candidate, 2.0))
@@ -2524,7 +2496,7 @@ class TestEngagementAltitude(unittest.TestCase):
                 return _miss(weapon='second', max_range=15_000.0, max_altitude=5000.0)
             return _miss(weapon='preferred', max_range=15_000.0, max_altitude=1000.0)
 
-        result = self._run(fc, legs=self._level_legs(3000.0), switch=True)
+        result = self._run(fc, legs=self._level_legs(3000.0))
         self.assertTrue(received)
         self.assertEqual(result.salvos[0].spec.weapon, 'second')
 
@@ -2541,7 +2513,7 @@ class TestEngagementAltitude(unittest.TestCase):
 
         legs = {'b1': [Leg(0.0, 100.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))],
                 'r1': [Leg(0.0, 100.0, (0.0, 0.0, 8000.0), (0.0, 0.0, 0.0))]}
-        result = self._run(fc, legs=legs, switch=True)
+        result = self._run(fc, legs=legs)
         self.assertEqual(len(result.salvos), 1)
         self.assertGreater(result.salvos[0].t_launch, 2.0)
         self.assertAlmostEqual(result.salvos[0].t_launch, 37.5, places=6)
@@ -2556,7 +2528,7 @@ class TestEngagementAltitude(unittest.TestCase):
                 return _miss(max_range=15_000.0, max_altitude=5000.0)
             return None
 
-        result = self._run(fc, legs=self._level_legs(6000.0), switch=True)
+        result = self._run(fc, legs=self._level_legs(6000.0))
         self.assertEqual(result.salvos, ())
 
 

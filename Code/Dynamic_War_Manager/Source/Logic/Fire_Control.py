@@ -91,9 +91,9 @@ Se la posizione del tiratore o del bersaglio non e' disponibile il filtro NON vi
 applicato (dichiarato: meglio un'arma forse fuori inviluppo che un asset reso inerme per
 mancanza di dato, stessa politica "None = non modellato" di munizioni e carburante).
 
-Il "la quota letta e' quindi quella di partenza" resta vero a VA SPENTO. Con
-`VA_ENGAGEMENT_ALTITUDE_BAND` acceso (default dal 2026-12-03, prima spento: Proposta_VA_Accensione.md)
-il risolutore passa le quote all'istante della decisione
+Il "la quota letta e' quindi quella di partenza" vale per la fire control chiamata senza `altitudes`.
+Con la regola VA (senza interruttore dalla pulizia, Proposta_VA_Pulizia.md; accesa di default dal
+2026-12-03, Proposta_VA_Accensione.md) il risolutore passa le quote all'istante della decisione
 (`altitudes`), e copia nella `ShotSpec` la fascia (armi di superficie) o il tetto (armi d'aereo)
 che verifica poi nel tempo (`Engagement_Resolver.engagement_intervals`).
 
@@ -862,8 +862,8 @@ def shot_spec_for(weapon: _Weapon, accuracy: float, destroy_capacity: float, is_
         burst = GUN_BURST_ROUNDS if weapon.fire_rate >= AUTOMATIC_FIRE_RATE_RPM else 1
         cycle_time = burst * 60.0 / weapon.fire_rate
 
-    # VA: quota nel volume d'ingaggio, letta dal risolutore solo con Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND
-    # acceso. Armi di superficie contro aerei: fascia RELATIVA al tiratore (min/max_altitude del registro). Armi d'aereo
+    # VA: quota nel volume d'ingaggio, letta dal risolutore (Engagement_Resolver, "Quota nel volume d'ingaggio").
+    # Armi di superficie contro aerei: fascia RELATIVA al tiratore (min/max_altitude del registro). Armi d'aereo
     # contro aerei: tetto ASSOLUTO (max_height del registro, km -> m); nessuna quota minima nel registro (VA-3 (b)).
     min_altitude = max_altitude = max_target_z = None
 
@@ -904,9 +904,8 @@ def make_registry_fire_control(altitude_filter: bool = True, memoize: bool = Tru
     Accetta l'estensione `target_grounded` (F4c, default False): il bersaglio e' un aereo a
     terra, classificato come bersaglio di superficie (v. "Aerei a terra"). Accetta
     l'estensione `altitudes` (VA, default None): quote [m] di tiratore e bersaglio all'istante
-    della decisione, passate dal risolutore con `VA_ENGAGEMENT_ALTITUDE_BAND` acceso; None =
-    posizione degli asset, come prima; un elemento None = quota ignota, nessun filtro per quel
-    confronto.
+    della decisione, passate dal risolutore; None = posizione degli asset, come prima; un
+    elemento None = quota ignota, nessun filtro per quel confronto.
 
     Args:
         altitude_filter (bool): applica il filtro d'inviluppo di quota ai bersagli aerei.
@@ -952,7 +951,7 @@ def make_registry_fire_control(altitude_filter: bool = True, memoize: bool = Tru
 
         keys, dimension, is_air = t_key
         # Quote: per il filtro d'inviluppo contro gli aerei e, per un tiratore aereo, per la
-        # gittata delle bombe contro la superficie (B6). Con `altitudes` (VA acceso) sono le
+        # gittata delle bombe contro la superficie (B6). Con `altitudes` (VA) sono le
         # quote di tiratore e bersaglio all'istante della decisione, passate dal risolutore
         # (None = posizione degli asset, come prima; un elemento None = quota ignota, nessun
         # filtro per quel confronto). In entrambi i casi solo se is_air o bomber, come prima.

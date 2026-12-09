@@ -150,8 +150,9 @@ LANCIO: la salva parte solo quando la distanza 3D tiratore-bersaglio e' <= max_r
 
 ## Quota nel volume d'ingaggio (VA, 2026-11-10)
 
-`Proposta_Allineamento_Volumi_DES_Pianificatore.md`, interruttore `VA_ENGAGEMENT_ALTITUDE_BAND` (ACCESO di default dal
-2026-12-03, prima spento: `Proposta_VA_Accensione.md`). Acceso:
+`Proposta_Allineamento_Volumi_DES_Pianificatore.md`; regola senza interruttore dalla pulizia
+(`Proposta_VA_Pulizia.md`: l'interruttore `VA_ENGAGEMENT_ALTITUDE_BAND`, acceso di default dal 2026-12-03
+con `Proposta_VA_Accensione.md`, e' stato eliminato con il ramo del filtro di quota statico). La regola:
 
 1. la fire control che dichiara la keyword `altitudes` (introspezione, come `target_grounded`)
    riceve le quote di tiratore e bersaglio ALL'ISTANTE della decisione, ricavate dai tratti
@@ -171,7 +172,7 @@ lancio), con gli STESSI dati di registro copiati nella `ShotSpec` (campi
 (la fascia e' ignorata, come la portata). Allineamento per involucro col cilindro del
 pianificatore (VA-4 (a)): sfera ∩ fascia ⊆ cilindro, quindi "sicuro" per il pianificatore e'
 sicuro anche per il DES. Limite dichiarato: vale la prima arma con scorta (§5.2), senza
-ripiego per la portata. Nessuna estrazione nuova ne' spostata in nessuno dei due stati.
+ripiego per la portata. Nessuna estrazione nuova ne' spostata.
 
 ## Permanenza nel volume (D-5, 2026-11-06)
 
@@ -624,19 +625,6 @@ RECON_EFFICIENCY_FOG_RELIEF = 0.5
 #     dwell reali nessuna Pd cambia nelle esecuzioni fotografate; v. Rapporti/Sonde_Dwell_D5/LEGGIMI.md).
 D5_DWELL_TIME = True
 
-# Quota nel volume d'ingaggio (Proposta_Allineamento_Volumi_DES_Pianificatore.md, VA), interruttore dedicato:
-#   * `VA_ENGAGEMENT_ALTITUDE_BAND` (ACCESO dalla decisione dell'utente del 2026-12-03; prima spento). Acceso: (1) la
-#     fire control che dichiara la keyword `altitudes` (introspezione, come `target_grounded`) riceve le quote di
-#     tiratore e bersaglio ALL'ISTANTE della decisione, ricavate dai tratti, invece di leggere la posizione di partenza
-#     degli asset (VA-2 (d)); (2) il controllo di portata vale nel tempo su sfera (max_range) ∩ fascia della ShotSpec:
-#     `min_altitude`/`max_altitude` RELATIVE al tiratore, `max_target_z` ASSOLUTA (VA-1, VA-3 (b)); (3) un bersaglio
-#     aereo fuori fascia all'istante della decisione non esaurisce il candidato se un'arma adatta entrera' in sfera ∩
-#     fascia piu' tardi nella finestra d'ingaggio: la decisione e' rinviata a quell'istante (VA-2.1 (i)). Spento:
-#     chiamate, chiavi e istanti di prima. Nessuna estrazione nuova ne' spostata in nessuno dei due stati. Acceso di
-#     default dopo la sonda di accensione (1203 esecuzioni identiche alla fotografia: la regola agisce solo nelle
-#     varianti `_on` di S34-BAND, che la accendono da sole; v. Rapporti/VA_Esecuzioni_Cambiate.md).
-VA_ENGAGEMENT_ALTITUDE_BAND = True
-
 # Domini di difesa aerea ammessi in `ShotSpec.intercept_domains` ('land' = intercettore non navale, 'naval' = nave).
 AD_DOMAINS = frozenset({'land', 'naval'})
 
@@ -728,8 +716,7 @@ class ShotSpec:
         min_altitude/max_altitude: fascia di quota del bersaglio RELATIVA al tiratore [m]
             (armi di superficie: registro 'm AGL' = sopra il sito, senza terreno); max_target_z:
             quota ASSOLUTA massima del bersaglio [m] (armi d'aereo: `max_height` del registro).
-            Usati dal controllo di portata solo con `VA_ENGAGEMENT_ALTITUDE_BAND` acceso
-            (v. "Quota nel volume d'ingaggio"); None = nessun limite.
+            Usati dal controllo di portata (v. "Quota nel volume d'ingaggio"); None = nessun limite.
     """
     accuracy: float
     destroy_capacity: float
@@ -2089,13 +2076,10 @@ class _EngagementRun:
         self.now = float('-inf')
         self.in_flight: Dict[int, Salvo] = {}
         # Geometria "bersaglio entro la portata" (sostituibile, v. engagement_intervals) e
-        # intervalli gia' calcolati per (tiratore, bersaglio, max_range): v. _range_entry. Con VA
-        # acceso la chiave si allarga con la `band` (min_altitude, max_altitude, max_target_z).
+        # intervalli gia' calcolati per (tiratore, bersaglio, max_range): v. _range_entry. Con la
+        # fascia di quota (VA) la chiave si allarga con la `band` (min_altitude, max_altitude, max_target_z).
         self.engagement_intervals = engagement_intervals
         self.range_cache: Dict[tuple, List[Tuple[float, float]]] = {}
-        # VA (VA_ENGAGEMENT_ALTITUDE_BAND, letto qui una volta: i test lo sostituiscono nel modulo): quota all'istante
-        # per la fire control, fascia nel controllo di portata, rinvio fuori fascia.
-        self.altitude_band = bool(VA_ENGAGEMENT_ALTITUDE_BAND)
         self.fire_control_knows_altitudes: Optional[bool] = None
 
         self.queue: List = []
@@ -3252,7 +3236,7 @@ class _EngagementRun:
         `accepts_target_grounded`); altrimenti la chiamata di sempre e un warning una volta per
         run: quella fire control non conosce la postura e lo classifica come gli altri aerei.
 
-        Con VA acceso le quote sono quelle dei tratti all'istante `time` (della decisione):
+        Le quote sono quelle dei tratti all'istante `time` (della decisione, VA):
         `altitudes=(z_tiratore, z_bersaglio)` se la fire control dichiara `altitudes` e i tratti
         ci sono, altrimenti la chiamata di sempre. `altitudes=(None, None)` = quote ignote: la
         fire control non filtra per quota (politica gia' dichiarata in `Fire_Control`, "Quota").
@@ -3431,7 +3415,7 @@ class _EngagementRun:
         Solo SCELTA dell'istante: il "da quando a quando il bersaglio e' a portata" e'
         delegato a `self.engagement_intervals` (con i tratti di rotta) o a
         `engagement_intervals_without_legs` (senza), memoizzato per (tiratore, bersaglio,
-        portata) — con VA acceso anche per la `band` della ShotSpec. Sostituire la geometria
+        portata) — con la fascia di quota (VA) anche per la `band` della ShotSpec. Sostituire la geometria
         (volumi d'ingaggio non sferici) non tocca questa logica ne' la schedulazione.
         """
         if band is None:
@@ -3467,10 +3451,7 @@ class _EngagementRun:
         return None
 
     def _band_of(self, spec: ShotSpec) -> Optional[Tuple[Optional[float], Optional[float], Optional[float]]]:
-        """La fascia/tetto della ShotSpec, o None: a VA spento, o se i tre campi sono tutti None."""
-        if not self.altitude_band:
-            return None
-
+        """La fascia/tetto della ShotSpec, o None se i tre campi sono tutti None."""
         if spec.min_altitude is None and spec.max_altitude is None and spec.max_target_z is None:
             return None
 
@@ -3480,13 +3461,10 @@ class _EngagementRun:
                       time: float) -> Optional[Tuple[float, float]]:
         """(z_tiratore, z_bersaglio) all'istante `time`, dai tratti; None se non disponibili.
 
-        None a VA spento, se la fire control non dichiara `altitudes` (letto una volta,
+        None se la fire control non dichiara `altitudes` (letto una volta,
         `accepts_altitudes`), se manca uno dei due tratti o se `position_on_legs` non da' una
         posizione; altrimenti le quote [m] interpolate sui tratti.
         """
-        if not self.altitude_band:
-            return None
-
         if self.fire_control_knows_altitudes is None:
             self.fire_control_knows_altitudes = accepts_altitudes(self.fire_control)
 
