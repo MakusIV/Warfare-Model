@@ -2,7 +2,7 @@
 
 > **Istantanea del 2026-11-24** (aggiornata il 2026-12-01 per la BI accesa e il 2026-12-03 per la pulizia
 > dell'interruttore BI e per la VA accesa: §1, §2, §3 n. 1, 2 e 7; il 2026-12-06 per la S34 copertura
-> quota: §1 e §2), branch
+> quota: §1 e §2; il **2026-12-09** per la pulizia dell'interruttore VA: §1, §2, §3 n. 7), branch
 > `analysis/dce-dcs-persistence`. Questo documento **invecchia in pochi
 > giorni**: va riletto con la data in testa e aggiornato quando una decisione viene presa. Non fa parte della
 > [Guida concettuale](Manuale_Motore_DES/Guida_Concettuale_DES.md), che lo cita soltanto (sezione 12.9).
@@ -39,6 +39,12 @@
   pilota completa con agenti OpenCode (`oc-developer` GLM-5.3 high + QA `oc-qa` DeepSeek V4 Pro high, COMPLETO).
   **Fotografia nuova da 1239 esecuzioni installata da te il 2026-12-07** (`1427a60e`); confronto di conferma
   `compared 1239 runs: IDENTICAL` (exit code 0).
+- **Aggiornamento 2026-12-09**: **interruttore della VA eliminato** (`Proposta_VA_Pulizia.md`, merge `82e1d6a2`):
+  la regola è sempre attiva, tolte le 16 varianti `_off` di S34-BAND. Suite **4987** OK (7 saltati); confronto
+  **1223 identiche + 16 mancanti** (le `_off` attese, 0 cambiate/nuove); **fotografia nuova da 1223** esecuzioni
+  installata da te il 2026-12-09 (`699bce46`), conferma `compared 1223 runs: IDENTICAL`. Esecuzione con agenti
+  OpenCode (developer GLM-5.3 high, QA DeepSeek V4 Pro high COMPLETO, revisione GLM-5.3 high senza problemi di
+  codice). Le 3 menzioni storiche del nome nei docstring restano, per tracciabilità.
 - **Che cosa serve da te**: le decisioni della sezione 3 (fonte per lo 0,2, passaggio del
   rilevamento fra sessioni, ordine di priorità del lavoro dati) e la prova dei diagrammi in Obsidian (sezione 5).
 
@@ -51,7 +57,7 @@ precedente come default e si accende solo con una decisione esplicita (accenderl
 |---|---|---|---|
 | `D5_DWELL_TIME` | permanenza nel volume (D-5): un bersaglio che attraversa il volume per troppo poco tempo non viene scoperto | **ACCESO** dal 2026-11-18 | dati `dwell_time_s` per 53 modelli, 24 stime [S] |
 | `PD_EDGE_RECALIBRATION` | probabilità di scoperta al bordo della portata a **0,2** (prima 0,5) | **ACCESO** dal 2026-11-20 | 0,2 è una **stima senza fonte** [S], scelta dell'utente; cambiate 716 esecuzioni su 1219 |
-| `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **ACCESO** dal 2026-12-03 | 0 esecuzioni cambiate su 1203 (la regola agisce solo nelle varianti `_on` di S34, che la accendono da sole, e in campagna con la fire control dei registri); buchi di copertura chiusi il 2026-12-06 con le unità S34-FLOOR/NAVAL/CEIL (36 NEW, 0 cambiate; fotografia nuova da 1239 da installare); eliminazione dell'interruttore da decidere **[D]** |
+| `VA_ENGAGEMENT_ALTITUDE_BAND` | quota nel volume d'ingaggio (VA): l'ingaggio vale solo se il bersaglio è nella fascia di quota dell'arma | **ELIMINATO il 2026-12-09** (`Proposta_VA_Pulizia.md`, merge `82e1d6a2`) | regola sempre attiva, accesa dal 2026-12-03 (0 esecuzioni cambiate su 1203); con la pulizia tolte le 16 varianti `_off` di S34-BAND (confronto 1223 identiche + 16 mancanti), suite 4987 OK, fotografia nuova da 1223 (`699bce46`, conferma IDENTICAL) |
 | `F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS` | politica d'armi per missione, regole di bersaglio, fuoco su posizione, stato «in corso» | **ACCESI** | decisioni delle fasi F7/F8, 2026-10 |
 
 Il rilevamento per passaggio nella portata propria (FP) non ha più interruttore dal 2026-11-13: è una regola sempre attiva.
@@ -60,6 +66,11 @@ tutte S19AD, `Rapporti/BI_Esecuzioni_Cambiate.md`), interruttore `BI_AD_TARGET_R
 (`Proposta_BI_Pulizia_Interruttore.md`, merge `93d0967b`): una difesa aerea ferma solo i colpi che il suo dominio
 (terrestre o navale) può considerare bersagli; la classificazione delle armi resta una stima [S]. Fotografia nuova da 1203
 (`402da00b`: tolte le 16 varianti `_off` di S35).
+Lo stesso per la **quota nel volume d'ingaggio (VA)**: accesa il 2026-12-03 (0 esecuzioni cambiate su 1203,
+`Proposta_VA_Accensione.md`, merge `08c87ff1`), interruttore `VA_ENGAGEMENT_ALTITUDE_BAND` **ELIMINATO il
+2026-12-09** (`Proposta_VA_Pulizia.md`, merge `82e1d6a2`): la regola è sempre attiva, tolte le 16 varianti `_off`
+di S34-BAND; suite 4987 OK (7 saltati), fotografia nuova da 1223 esecuzioni (`699bce46`), confronto di conferma
+`IDENTICAL` (1223). Gli interruttori del risolutore scendono a due: `D5_DWELL_TIME` e `PD_EDGE_RECALIBRATION`.
 Pendente: la **politica sugli interruttori** (criterio già scritto in memoria: si tengono solo se lo stato precedente è
 un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in `AGENTS.md` **[D]**.
 
@@ -73,7 +84,7 @@ un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in
 | 4 | **Fonte per la Pd al bordo (0,2)** | oggi è il centro dell'intervallo che ti aspettavi, non un dato | restare a 0,2 con stima dichiarata, oppure una costante per sensore o la dipendenza dalla sezione radar del bersaglio (ipotesi rinviate) | una fonte (letteratura o prove) |
 | 5 | **Passaggio del rilevamento fra sessioni** | oggi un bersaglio che attraversa due sessioni consecutive ha due estrazioni indipendenti: la legge non è additiva [V, sonde del 2026-11-19] | una memoria del passaggio sarebbe una Proposta separata con interruttore | nessuna regola proposta oggi |
 | 6 | **D-5 nella scelta della rotta** | il pianificatore di rotta non «vede» la permanenza: la legge non accorcia le rotte | Proposta separata (attraversamento a corda limitata) | Proposta da scrivere |
-| 7 | **Eliminare o tenere gli interruttori** `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`, `VA_ENGAGEMENT_ALTITUDE_BAND` | stato precedente valido come alternativa? | rimozione con fotografia nuova, decisa da te | criterio degli interruttori |
+| 7 | ~~**Eliminare o tenere gli interruttori** `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`, `VA_ENGAGEMENT_ALTITUDE_BAND`~~ | | **VA CHIUSA (2026-12-09)**: interruttore eliminato (`Proposta_VA_Pulizia.md`, merge `82e1d6a2`; Q-VP-1=A, Q-VP-2=(a), Q-VP-3=(a), Q-VP-4=(a), Q-VP-5=(ii)); suite 4987 OK, confronto 1223 identiche + 16 mancanti, fotografia nuova da 1223 (`699bce46`). Restano **D-5 e PB** da decidere | criterio degli interruttori |
 | 8 | **Chiamante di produzione del ciclo di campagna** (pianificatore / C2) | senza, il validatore e il conduttore di campagna girano solo nei test | Proposta di perimetro | gerarchia C2 (Fase 0 mai iniziata) |
 
 ## 4. Tarature e dati da fare (non sono decisioni di design)

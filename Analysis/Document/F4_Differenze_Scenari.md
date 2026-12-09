@@ -2922,7 +2922,7 @@ Proposta: `Proposta_BI_Pulizia_Interruttore.md` (Q-BP-1 = A, Q-BP-2 = (a), Q-BP-
 ### Stato
 BI ACCESA e SENZA INTERRUTTORE dal 2026-12-03. Resta aperta VA (accesa il 2026-12-03, v. sotto).
 
-## VA — quota nel volume d'ingaggio (blocchi 2026-11-10; accesa il 2026-12-03)
+## VA — quota nel volume d'ingaggio (blocchi 2026-11-10; accesa il 2026-12-03; senza interruttore dal 2026-12-09)
 
 Regola (`Proposta_Allineamento_Volumi_DES_Pianificatore.md`, decisioni dell'utente del 2026-11-07 VA-1..VA-8, VA-2.1, VA-8r): un'arma contraerea ingaggia solo se il bersaglio e' dentro sfera (`max_range`) ∩ fascia di quota della `ShotSpec` (`min_altitude`/`max_altitude` relative al tiratore, `max_target_z` assoluta per le armi d'aereo), con le quote dell'istante della decisione (non quelle di partenza); se il bersaglio entrera' nella fascia piu' tardi nella finestra, la decisione e' rinviata. Il pianificatore resta conservativo (sfera ∩ fascia ⊆ cilindro, VA-4 (a)). Questa sezione recupera anche i blocchi del 2026-11-10, mai riportati qui.
 
@@ -2943,7 +2943,28 @@ Proposta: `Proposta_VA_Accensione.md` (Q-VA-1 = A, Q-VA-2 = (a), Q-VA-3 = (a), Q
 - In campagna la memoizzazione della fire control usa chiavi con le quote: il costo con rotte a quota variabile non e' misurato (Proposta, R-3).
 
 ### Stato
-VA ACCESA dal 2026-12-03, interruttore ancora presente (varianti `_off` di S34 e test a regola spenta da togliere con la pulizia, dopo la Proposta sui buchi di S34).
+VA ACCESA e SENZA INTERRUTTORE dal 2026-12-09.
+
+### Pulizia dell'interruttore (2026-12-09, merge `82e1d6a2`)
+`Proposta_VA_Pulizia.md` (decisioni dell'utente Q-VP-1 = A eliminare, Q-VP-2 = (a) togliere le `_off`,
+Q-VP-3 = (a) test nuovo `test_level_on_osa_fires_in_band`, Q-VP-4 = (a) sonde come documenti storici con nota
+nei LEGGIMI, Q-VP-5 = (ii) fotografia nuova dell'utente, Q-VP-6 = manuale in blocco separato); esecutore
+`oc-developer` GLM-5.3 high (Go), QA `oc-qa` DeepSeek V4 Pro high COMPLETO, revisione `oc-reviewer` GLM-5.3 high
+senza problemi di codice; rapporti in `Rapporti/Rapporto_VA_Pulizia_oc-developer.md`, `QA_VA_Pulizia_oc-qa.md`,
+`Revisione_VA_Pulizia_oc-reviewer.md`.
+- Costante `VA_ENGAGEMENT_ALTITUDE_BAND` e rami morti eliminati dal risolutore (nessuna estrazione cambia;
+  i rami tolti erano morti sotto `True`); solo docstring/commenti in `Fire_Control.py`; nessun interruttore
+  nuovo. Le 3 menzioni storiche del nome restano nei docstring (per tracciabilita', scostamento §4.5.4 del piano
+  assorbito con decisione dell'utente).
+- S34-BAND ridotto alle 4 varianti `_on` (16 esecuzioni superstiti identiche); 7 test tolti (2 unitari del
+  risolutore, 5 di scenario sullo stato spento) e 1 nuovo che asserisce quota in fascia e distanza in portata
+  per i 4 semi.
+- Suite `Ran 4987`, `OK (skipped=7)`; confronto con la fotografia di 1239 (`1427a60e`): **1223 identiche +
+  16 MISSING** (le `S34-BAND/*/_off` tolte), 0 CHANGED, 0 NEW. Fotografia nuova da **1223** esecuzioni
+  installata dall'utente il 2026-12-09 (`699bce46`); confronto di conferma `IDENTICAL` (1223).
+- Conseguenze: lo stato spento non e' piu' riproducibile se non dalla storia git (fino a `1427a60e`); le sonde
+  VA/S34 sono documenti storici (note nei LEGGIMI); il manuale DES resta da aggiornare in blocco separato
+  (punti catalogati in `Istruzioni_Orchestratore_LLM.md` §14 punto 3).
 
 ---
 

@@ -1,5 +1,10 @@
 # VA — esecuzioni cambiate con l'interruttore acceso (sonda per la decisione di accensione)
 
+> **Nota storica (2026-12-09)**: dal 2026-12-09 l'interruttore `VA_ENGAGEMENT_ALTITUDE_BAND` è eliminato
+> (`Proposta_VA_Pulizia.md`, merge `82e1d6a2` nel branch di lavoro); la regola VA è sempre attiva e lo stato
+> spento non è più riproducibile. La sonda è rieseguibile solo sul codice fino a `1427a60e` (nel checkout
+> principale, mai in un git worktree).
+
 Data: 2026-12-03. Autore: `des-planner` (sonda per `Proposta_VA_Accensione.md`). Codice `9dde900d` (branch
 `analysis/dce-dcs-persistence`; codice identico a `a9b0d30a`), interruttore `Engagement_Resolver.VA_ENGAGEMENT_ALTITUDE_BAND`
 SPENTO nel codice e acceso solo in memoria dalla sonda; fotografia installata da **1203** esecuzioni (`402da00b`, dopo

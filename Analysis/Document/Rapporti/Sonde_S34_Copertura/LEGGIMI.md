@@ -30,3 +30,9 @@ Prova del diff dell'Appendice A della Proposta (non e' uno script: comandi esegu
 6. confronto completo sequenziale sulla copia (`--compare <fotografia>`), log in `.ai-run/s34cov/copy_full_compare.log`.
 
 Esiti riportati nella Proposta, §2.
+
+## Nota storica (2026-12-09)
+
+Dopo l'eliminazione dell'interruttore (`Proposta_VA_Pulizia.md`, 2026-12-09, merge `82e1d6a2` nel branch di
+lavoro) `probe_variants.py` fallisce con `AttributeError` (costante di modulo inesistente) in entrambi i
+modi; `probe_inventory.py` continua a girare. Documento storico; codice rieseguibile fino a `1427a60e`.

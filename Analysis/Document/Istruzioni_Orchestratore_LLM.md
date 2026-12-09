@@ -460,8 +460,8 @@ esecuzioni di suite o confronto contemporanee, mai un agente che scrive mentre u
    nuova decisa dall'utente. Una rimozione per volta.
 4. Pendente: scrivere questo criterio in `AGENTS.md` (decisione dell'utente).
 
-Interruttori oggi (`Stato_Progetto_DES.md` §2): `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`, `VA_ENGAGEMENT_ALTITUDE_BAND`,
-`F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS`: tutti accesi. FP, L1 e BI non hanno più
+Interruttori oggi (`Stato_Progetto_DES.md` §2): `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`,
+`F7_WEAPON_POLICY`, `F7_TARGET_RULES`, `F7_AREA_FIRE`, `F8_IN_PROGRESS`: tutti accesi. FP, L1, BI e VA non hanno più
 interruttore.
 
 ---
@@ -509,7 +509,7 @@ interruttore.
 
 ---
 
-## 14. Stato attuale (2026-12-06, ProArt, pilota F4-V5 completato) e prossime attività
+## 14. Stato attuale (2026-12-09, ProArt, pulizia VA mergiata) e prossime attività
 
 **Fatto e pushato**
 - **Pilota S34 copertura quota COMPLETATO e MERGIATO** (2026-12-06, merge nel branch di lavoro
@@ -526,6 +526,14 @@ interruttore.
 - **Fotografia nuova da 1239** installata dall'utente il 2026-12-07 (`1427a60e`); confronto di conferma
   `compared 1239 runs: IDENTICAL` (518,4 s, exit code 0). Il manuale NON e' stato aggiornato (decisione dell'utente
   2026-12-06: in Warfare-Model non si usano agenti Claude; il manuale si decide dopo).
+- **Pulizia dell'interruttore VA COMPLETATA E MERGIATA** (2026-12-09, merge `82e1d6a2` nel branch di lavoro,
+  `Proposta_VA_Pulizia.md`, decisioni Q-VP-1..6 dell'utente): costante e rami morti eliminati dal risolutore,
+  varianti `_off` di S34-BAND tolte (UNITS solo `_on`), 7 test tolti e 1 nuovo (`test_level_on_osa_fires_in_band`).
+  Esecuzione `oc-developer` GLM-5.3 high (Go); QA `oc-qa` DeepSeek V4 Pro high COMPLETO (rieseguiti da lui: suite
+  `Ran 4987 OK (skipped=7)`, confronto `UNCHANGED (1223)` con le 16 MISSING attese); revisione `oc-reviewer`
+  GLM-5.3 high senza problemi di codice. Le 3 menzioni storiche del nome restano nei docstring (scostamento §4.5.4
+  del piano assorbito con decisione dell'utente). **Fotografia nuova da 1223** installata dall'utente il 2026-12-09
+  (`699bce46`); confronto di conferma `IDENTICAL` (1223).
 
 **Lezioni del pilota** (F4-V5): verificare il modello effettivo della sessione DELL'ESEUTTORE con
 `oc session export` (il campo `model` va letto dalla sessione del sotto-agente, non dalla propria di
@@ -539,17 +547,27 @@ comando del piano va dato alla sessione principale.
 2. **Ritocchi segnalati** dal manual-writer: in `09_Validazione.md` `TestAirDefenceTargetRule` 12 → 9 e
    `Test_Engagement_Resolver.py` 376 → 382 test definiti; commento stantio a `Engagement_Resolver.py:1928`
    ("Oggi c'e' solo la SFERA"). Da eseguire con agenti OpenCode quando si decide il manuale.
-3. **Manuale DES**: da decidere con l'utente (capitolo 09 §8.4/§8.14, capitolo 10 §9.1: buchi di S34
-   chiusi; niente agenti Claude in Warfare-Model).
-4. **Pulizia dell'interruttore VA** (Proposta separata, spunti in `Proposta_VA_Accensione.md` §7; togliere
-   le varianti `_off` di S34-BAND; fotografia nuova dell'utente).
+3. **Manuale DES**: da decidere con l'utente (niente agenti Claude in Warfare-Model); blocco separato
+   (Q-VP-6 della pulizia VA). Punti da toccare per la pulizia VA (catalogati in `Proposta_VA_Pulizia.md`
+   §4.9 punto 5, righe indicative da riverificare): riquadro VA e sezione dedicata in
+   `02_Scopo_e_Motivazioni.md`, `05_Strato2_Risolutore_Ingaggio.md` (tabella regole, campi `ShotSpec`,
+   estensione `altitudes`, §4.37), `07_Orchestratore_Session_Simulator.md` (§6.21: interruttori del
+   risolutore scendono a D-5 e PB), `08_Supporto_Trasversale.md` (§7.7), `09_Validazione.md` (tabella
+   unita': S34-BAND 4 varianti × 4 semi = 16; storia; conteggio suite), `10_Limiti_Estensioni_Divergenze.md`
+   (§9.1), `11a_Atlante_Risolutore.md` (costanti, R1, campo `altitude_band` di D76, messaggi D73/D83/D132),
+   `Guida_Concettuale_DES.md`. Stato finale da scrivere: regola VA senza interruttore, stato spento solo
+   come storia. Con questi anche i ritocchi del punto 2.
+4. ~~**Pulizia dell'interruttore VA**~~: **fatta** il 2026-12-09 (merge `82e1d6a2`, fotografia nuova da 1223
+   `699bce46`). Restano le note ai LEGGIMI delle sonde storiche fatte; sonde ora documenti storici
+   (rieseguibili solo sul codice fino a `1427a60e`).
 5. **Futuro deciso**: Proposta separata per dare portate e fasce fittizie dichiarate alle armi di test
    (`Scenario_Fixtures.py:804-813`), cosi' che le regole agiscano anche negli scenari vecchi (fino a 263
    esecuzioni cambiate anche a VA spenta, a blocchi, fotografia nuova). **Non** migrare gli scenari vecchi
    ai registri reali; nuovi scenari con armi reali man mano che le regole lo richiedono.
 
 **Altri pendenti** (`Stato_Progetto_DES.md` §3-§5): fonte per la Pd al bordo 0,2; passaggio del rilevamento fra
-sessioni; D-5 nella scelta della rotta; eliminare o tenere gli interruttori D-5, PB e VA; chiamante di
+sessioni; D-5 nella scelta della rotta; eliminare o tenere gli interruttori D-5 e PB (VA chiusa il
+2026-12-09); chiamante di
 produzione del ciclo di campagna (gerarchia C2, mai iniziata); logistica F8d; orizzonte radar; prova dei
 diagrammi Mermaid in Obsidian (utente; anche D76 e D15); commento stantio
 `Test_Session_Scenarios_S35.py:215` ("8 varianti"); nota wiki sulla rete multistrato (attende il via
@@ -593,7 +611,7 @@ dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
 | PB | Pd al bordo della portata ricalibrata a 0,2, stima senza fonte (`PD_EDGE_RECALIBRATION`) |
 | FP | rilevamento per passaggio nella portata propria (regola senza interruttore dal 2026-11-13) |
 | BI | bersagli intercettabili dalle difese aeree: una difesa aerea ferma solo i colpi che il suo dominio può considerare bersagli (senza interruttore dal 2026-12-03) |
-| VA | quota nel volume d'ingaggio: volume = sfera ∩ fascia di quota dell'arma, valutato nel tempo, con rinvio della decisione (`VA_ENGAGEMENT_ALTITUDE_BAND`) |
+| VA | quota nel volume d'ingaggio: volume = sfera ∩ fascia di quota dell'arma, valutato nel tempo (senza interruttore dal 2026-12-09) |
 | L1 | regola del risolutore d'ingaggio sul lanciatore come bersaglio immediato della difesa dai missili (rivista e senza interruttore dal 2026-11-25) |
 | F0-F9 | fasi del piano della Missione (`Piano_Implementazione_Missione.md`) |
 | G0-G5 | lavori sul *bingo* carburante e sulle rotte di rientro |

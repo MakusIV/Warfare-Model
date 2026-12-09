@@ -40,3 +40,11 @@ indipendente (`Scenario_Baseline.capture(only=...)`, come `Sonde_BI_Accensione/p
 Gli script diventano storici quando l'interruttore sara' acceso nel codice (l'assegnazione `True` non cambiera' piu'
 nulla; `onplain` restera' utile come controllo) o eliminato (`_EngagementRun.altitude_band` sparira' e la spia di
 `_call_fire_control` fallira').
+
+## Nota storica (2026-12-09)
+
+Dopo l'eliminazione dell'interruttore (`Proposta_VA_Pulizia.md`, 2026-12-09, merge `82e1d6a2` nel branch di
+lavoro) `suite_va_on_par.py` gira ma l'assegnazione in memoria non ha effetto; `probe_va_par.py` nei modi
+`on`/`off` fallisce con `AttributeError` (`self.altitude_band`) alla prima `_call_fire_control`, `onplain`
+gira senza misurare. Documenti storici; per rieseguirli serve il codice di un commit fino a `1427a60e` nel
+checkout principale (mai in un git worktree).
