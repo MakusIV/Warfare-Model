@@ -511,6 +511,28 @@ interruttore.
 
 ## 14. Stato attuale (2026-12-09, ProArt, pulizia VA mergiata) e prossime attività
 
+### RIPRESA (2026-12-13, ProArt) — F5 IN CORSO: memoria di Claude riportata nei documenti (piano ai-multimodel §4.10)
+
+La F5 è A METÀ: i prodotti finali NON esistono ancora e non si lanciano altre attività finché non è finita.
+
+**Fatto finora (niente committato, solo bozze non tracciate):**
+- **Blocco A** (decisioni del risolutore: D-5/dwell, Pd al bordo, sensori D-4b/c, FP, BI, VA, L1, volumi, munizioni, guida) bozzato in `Analysis/Document/Bozze/F5_A.md` e **verificato/APPROVATO** dal principale (voci confrontate con i 10 file di memoria; citazioni di codice ricontrollate a campione: `D5_DWELL_TIME` `Engagement_Resolver.py:626`, `PD_EDGE_RECALIBRATION` `:574`, `pass_rng` `Session_Simulator.py:737`, `GUN_BURST_ROUNDS` `Fire_Control.py:261`, `BLIND_FACTOR` `Test_Session_Scenarios_S35.py:97`). Sessione `ses_d8f7a286effe2L6p5kGonJB271`: modello effettivo **glm-5.3** (NON il previsto V4.1 Flash: la sessione di wrapping partiva da `~`, quindi `OPENCODE_CONFIG` puntava all'overlay di quella directory, senza la mappa agenti del progetto). Bozza tenuta: contenuto verificato esatto.
+- **Blocco B** (design di fondo) bozzato in `Bozze/F5_B.md` (321 righe, 10 temi + copertura + note): **DA VERIFICARE** contro i 13 file di memoria e lo stato reale. Sessione `ses_d8f6675e5ffeWPXJIxivLFKL4b`: modello effettivo **deepseek-v4.1-flash#high**, corretto (dal blocco B in poi si lancia con `env -u OPENCODE_CONFIG oc run --agent oc-writer "..."` DALLA ROOT del repo).
+- Compiti dei blocchi **C-K già scritti** in `.ai-run/f5_compito_{A..K}.txt` (locale, non versionato: se mancano, rigenerarli sul modello del compito B).
+- I **105 file** di `.claude/memory/` sono stati letti integralmente dal principale, per la verifica delle bozze.
+
+**Metodo confermato dall'utente:** blocchi A-K uno per volta, bozza di `oc-writer` in `Bozze/F5_<blocco>.md` (senza commit né rapporto), rilettura del principale contro le fonti e lo stato reale (git log, questo §14, `Stato_Progetto_DES.md`); in caso di contrasto vince lo stato reale, da annotare. **DOPO IL BLOCCO D fermarsi e avvisare l'utente** (controlla la riserva Go sul cruscotto prima delle sessioni E-H). Precisazione dell'utente: `feedback_opencode_no_upgrade_beta` va SOLO nella copertura come "superato: OpenCode 2.4.5 adottato dal 2026-12-05 (piano ai-multimodel §4.1)", non nel §15.
+
+**Prossime attività, in ordine:**
+1. **Verificare la bozza F5_B.md** (fonti + git log + §14 + Stato). Da dirimere, segnalati dal redattore: cleanup C2 approvato 2026-09-17/18 mai eseguito (`Coalition.py` con import rotti, `CommandControl`, `Manager.py`); rinomina `mission_id`→`session_id` mai implementata; scorta SAM puri del 2026-09-23 superata da A1. Sono contrasti memoria-vs-codice: vince il codice, da annotare.
+2. **Blocchi C** (fatti di sottosistema/ambiente) **e D** (lavori chiusi/storia/costi): compiti pronti; dopo D fermarsi per la riserva Go.
+3. **Blocchi E, F, G, H** (36 file di sessione), **I** (feedback processo: i solo-Claude come storia, il testo /feedback no), **J** (feedback tecnici), **K** (reference + indici): compiti pronti.
+4. **Unire le bozze nei prodotti**: `Analysis/Document/Registro_Decisioni.md` (NUOVO, diviso per tema; voce = codice, data, una riga, fonte, note; in testa data, scopo, come si aggiorna); Istruzioni **§15** (lezioni valide con il perché), **§17** (riferimenti dei reference_*), **§0 e §13** (memoria archivio in sola lettura dal 2026-12-13; fonti dello stato = §14 + `Stato_Progetto_DES.md` + `Registro_Decisioni.md`; togliere il "LEGGERE PER PRIMO" della memoria dall'ordine di lettura); `Rapporti/F5_Copertura_Memoria.md` (UNA riga per ognuno dei 105 file, nome esatto); `Rapporti/F5_Proposte_AGENTS.md` (proposte con fonte, AGENTS.md non si tocca).
+5. Cancellare le bozze `F5_*`, controllare le 105 righe con `ls .claude/memory`, **UN SOLO commit** dei soli file in `Analysis/Document/` con messaggio "F5: memoria di Claude riportata nei documenti (...)"; niente push se non su richiesta.
+6. Rapporto finale all'utente: blocchi, sessioni con modello effettivo (`oc session export` → `model`), file prodotti, contrasti, punti da decidere.
+- Dalla bozza A: decisioni non coperte dai suoi 10 file ("confronti relativi" 2026-11-19 in Stato §1; Q-VP della pulizia VA) da raccogliere in fase di unione.
+
+
 **Fatto e pushato**
 - **Pilota S34 copertura quota COMPLETATO e MERGIATO** (2026-12-06, merge nel branch di lavoro
   `analysis/dce-dcs-persistence`): tre unita' di test con armi reali (S34-FLOOR/NAVAL/CEIL, 36 esecuzioni NEW)
