@@ -22,12 +22,16 @@
 
 1. Questo documento, per intero.
 2. `AGENTS.md` (regole comuni a tutti gli agenti) e `CLAUDE.md` (regole della sola sessione Claude Code).
-3. `.claude/memory/MEMORY.md` (indice della memoria) e il file indicato come **LEGGERE PER PRIMO** nella sezione
-   "Start here" (oggi `project_va_accensione.md`, sezione "RIPRESA (fine sessione ProArt 2026-12-04)").
-4. `Analysis/Document/Stato_Progetto_DES.md` (stato per l'utente: interruttori, decisioni aperte, tarature).
+3. `Analysis/Document/Stato_Progetto_DES.md` (stato per l'utente: interruttori, decisioni aperte, tarature).
+4. `Analysis/Document/Registro_Decisioni.md` (registro storico delle decisioni dell'utente, diviso per tema).
 5. `git status`, `git log --oneline -15`, `git branch -a`: lo stato reale prevale su qualsiasi documento.
 6. Solo quando servono: il manuale del motore (`Analysis/Document/Manuale_Motore_DES/Manuale_Motore_DES.md`, indice) e
    la Proposta in corso.
+
+La memoria di Claude (`.claude/memory/`, 105 file) è un **archivio in sola lettura dal 2026-12-13**: si può
+consultare come fonte storica, ma il suo contenuto ancora utile è stato riportato nel `Registro_Decisioni.md` e
+in questo documento (F5, 2026-12-14); le fonti dello stato sono §14, `Stato_Progetto_DES.md` e
+`Registro_Decisioni.md`, non più la memoria.
 
 ---
 
@@ -488,19 +492,17 @@ interruttore.
 ## 13. Stato e memoria
 
 - **Memoria di Claude**: `.claude/memory/` (nel repo, collegata con un symlink a
-  `~/.claude/projects/-home-marco-Sviluppo-Warfare-Model/memory/`). Indice `MEMORY.md` (una riga per file, sezione
-  "Start here" con i punti di ripresa); 104 file: `project_*` (stato e decisioni per tema), `feedback_*` (come
-  lavorare), `reference_*` (riferimenti esterni). Ogni file ha un frontmatter (`name`, `description`, `metadata.type`)
-  e collegamenti `[[nome]]`.
-- **Regola vigente** (`CLAUDE.md`): la memoria la scrive **solo una sessione Claude Code con modello Claude**. Le
-  sessioni con backend non-Claude (`claude-local`, `claude-or`) hanno la memoria automatica disattivata e non devono
-  scriverla; le informazioni prodotte da agenti non-Claude entrano in memoria solo dopo la verifica di Claude.
-- **Se l'orchestratore non è Claude** (`oc-orchestratore`): può e deve **leggere** la memoria (è la fonte più ricca
-  delle decisioni passate), ma non la scrive. Punti di ripresa e decisioni li tiene nei documenti del repo
-  (decisione [D] del piano OpenCode, §3.5): la **§14 di questo documento** (ripresa, prossime attività) e
-  `Stato_Progetto_DES.md` (interruttori, decisioni, pendenti). Fuori da un branch `ai/*` l'hook `pre-commit` gli lascia
-  committare solo file in `Analysis/Document/`. Nella F5 il contenuto ancora utile della memoria di Claude passa in
-  questi documenti.
+  `~/.claude/projects/-home-marco-Sviluppo-Warfare-Model/memory/`). 105 file (`MEMORY.md` e
+  `archivio_indice_dettagliato.md` sono indici). **Archivio in SOLA LETTURA dal 2026-12-13**: nessun agente la
+  scrive più. Con la F5 (2026-12-14) il contenuto ancora utile è stato riportato nei documenti del repo:
+  le decisioni in `Registro_Decisioni.md`, le lezioni nel §15, i riferimenti dei `reference_*` nel §17; la
+  copertura dell'archivio è in `Rapporti/Rapporto_F5_Copertura_Memoria_oc-writer.md`.
+- **Regola vigente** (`CLAUDE.md`, storica): la memoria la scriveva solo una sessione Claude Code con modello
+  Claude; le sessioni con backend non-Claude l'avevano disattivata. Oggi non la scrive nessuno: punti di
+  ripresa e decisioni stanno nei documenti del repo (decisione [D] del piano OpenCode, §3.5, confermata dalla
+  F5): la **§14 di questo documento** (ripresa, prossime attività), `Stato_Progetto_DES.md` (interruttori,
+  decisioni, pendenti) e `Registro_Decisioni.md` (storico delle decisioni). Fuori da un branch `ai/*` l'hook
+  `pre-commit` lascia committare all'orchestratore solo file in `Analysis/Document/`.
 - Che cosa si registra a ogni passo: decisioni dell'utente (con data e codice della decisione, es. `Q-S34C-4 = no`),
   commit e merge, esiti verificati (suite, confronto), che cosa non è stato verificato, prossime attività in ordine,
   lezioni sul modo di lavorare (con il perché).
@@ -509,28 +511,29 @@ interruttore.
 
 ---
 
-## 14. Stato attuale (2026-12-09, ProArt, pulizia VA mergiata) e prossime attività
+## 14. Stato attuale (2026-12-14, ProArt, F5 fase di unione completata) e prossime attività
 
-### RIPRESA (2026-12-13, ProArt) — F5 IN CORSO: memoria di Claude riportata nei documenti (piano ai-multimodel §4.10)
+### RIPRESA (2026-12-14, ProArt) — F5: unione COMMITTATA; restano le 4 decisioni dell'utente e il passo 3 lato Claude
 
-La F5 è A METÀ: i prodotti finali NON esistono ancora e non si lanciano altre attività finché non è finita.
+La F5 è committata nel branch di lavoro (messaggio «F5: memoria di Claude riportata nei documenti...»):
+`Registro_Decisioni.md`, i due rapporti (`Rapporti/Rapporto_F5_Copertura_Memoria_oc-writer.md` — copertura dei
+105 file verificata dall'utente — e `Rapporti/Rapporto_F5_Proposte_AGENTS_oc-writer.md`), Istruzioni
+§0/§13/§15/§17, Stato §3 (pendenti n. 9-22), `Rapporti/Costi_Deleghe.md` (riga F5) e **le bozze
+`Bozze/F5_A.md`..`F5_K.md` + `F5_Note_Unione.md`, che RESTANO in `Bozze/`** perché Registro, rapporti e §15 le
+citano come fonte: non si cancellano. La memoria di Claude è archivio in sola lettura dal 2026-12-13.
 
-**Fatto finora (niente committato, solo bozze non tracciate):**
-- **Blocco A** (decisioni del risolutore: D-5/dwell, Pd al bordo, sensori D-4b/c, FP, BI, VA, L1, volumi, munizioni, guida) bozzato in `Analysis/Document/Bozze/F5_A.md` e **verificato/APPROVATO** dal principale (voci confrontate con i 10 file di memoria; citazioni di codice ricontrollate a campione: `D5_DWELL_TIME` `Engagement_Resolver.py:626`, `PD_EDGE_RECALIBRATION` `:574`, `pass_rng` `Session_Simulator.py:737`, `GUN_BURST_ROUNDS` `Fire_Control.py:261`, `BLIND_FACTOR` `Test_Session_Scenarios_S35.py:97`). Sessione `ses_d8f7a286effe2L6p5kGonJB271`: modello effettivo **glm-5.3** (NON il previsto V4.1 Flash: la sessione di wrapping partiva da `~`, quindi `OPENCODE_CONFIG` puntava all'overlay di quella directory, senza la mappa agenti del progetto). Bozza tenuta: contenuto verificato esatto.
-- **Blocco B** (design di fondo) bozzato in `Bozze/F5_B.md` (321 righe, 10 temi + copertura + note): **DA VERIFICARE** contro i 13 file di memoria e lo stato reale. Sessione `ses_d8f6675e5ffeWPXJIxivLFKL4b`: modello effettivo **deepseek-v4.1-flash#high**, corretto (dal blocco B in poi si lancia con `env -u OPENCODE_CONFIG oc run --agent oc-writer "..."` DALLA ROOT del repo).
-- Compiti dei blocchi **C-K già scritti** in `.ai-run/f5_compito_{A..K}.txt` (locale, non versionato: se mancano, rigenerarli sul modello del compito B).
-- I **105 file** di `.claude/memory/` sono stati letti integralmente dal principale, per la verifica delle bozze.
+**Restano aperte (le prendiamo nella prossima sessione, una per volta):**
+1. **cleanup C2** (approvato il 2026-09-17, mai eseguito [V]): se/come/quando eseguirlo (Stato §3 n. 12);
+2. **`unitId` residuo nel core** [V]: eccezione voluta (caricamento legacy/DCS) o da spostare nell'adapter
+   (Stato §3 n. 15);
+3. **CONVENZIONE-NEB** come voce del Registro: marcata [D da confermare] (Stato §3 n. 16);
+4. **testi stantii**: `Piano:440-441` (limite 22 su F6-B3 chiusa), intestazioni «in attesa» di tre Proposte,
+   «Low Level Bomb Run» nel Piano/F4 (= loadout A-20G, `Aircraft_Loadouts.py:1850`) (Stato §3 n. 21); con loro
+   eventualmente la correzione `AGENTS.md:37` su `confronto.log` già proposta in
+   `Rapporti/Rapporto_F5_Proposte_AGENTS_oc-writer.md` (AGENTS.md si tocca solo su tua decisione);
+5. **passo 3 lato Claude**: `CLAUDE.md` ridotto e memoria congelata.
 
-**Metodo confermato dall'utente:** blocchi A-K uno per volta, bozza di `oc-writer` in `Bozze/F5_<blocco>.md` (senza commit né rapporto), rilettura del principale contro le fonti e lo stato reale (git log, questo §14, `Stato_Progetto_DES.md`); in caso di contrasto vince lo stato reale, da annotare. **DOPO IL BLOCCO D fermarsi e avvisare l'utente** (controlla la riserva Go sul cruscotto prima delle sessioni E-H). Precisazione dell'utente: `feedback_opencode_no_upgrade_beta` va SOLO nella copertura come "superato: OpenCode 2.4.5 adottato dal 2026-12-05 (piano ai-multimodel §4.1)", non nel §15.
-
-**Prossime attività, in ordine:**
-1. **Verificare la bozza F5_B.md** (fonti + git log + §14 + Stato). Da dirimere, segnalati dal redattore: cleanup C2 approvato 2026-09-17/18 mai eseguito (`Coalition.py` con import rotti, `CommandControl`, `Manager.py`); rinomina `mission_id`→`session_id` mai implementata; scorta SAM puri del 2026-09-23 superata da A1. Sono contrasti memoria-vs-codice: vince il codice, da annotare.
-2. **Blocchi C** (fatti di sottosistema/ambiente) **e D** (lavori chiusi/storia/costi): compiti pronti; dopo D fermarsi per la riserva Go.
-3. **Blocchi E, F, G, H** (36 file di sessione), **I** (feedback processo: i solo-Claude come storia, il testo /feedback no), **J** (feedback tecnici), **K** (reference + indici): compiti pronti.
-4. **Unire le bozze nei prodotti**: `Analysis/Document/Registro_Decisioni.md` (NUOVO, diviso per tema; voce = codice, data, una riga, fonte, note; in testa data, scopo, come si aggiorna); Istruzioni **§15** (lezioni valide con il perché), **§17** (riferimenti dei reference_*), **§0 e §13** (memoria archivio in sola lettura dal 2026-12-13; fonti dello stato = §14 + `Stato_Progetto_DES.md` + `Registro_Decisioni.md`; togliere il "LEGGERE PER PRIMO" della memoria dall'ordine di lettura); `Rapporti/F5_Copertura_Memoria.md` (UNA riga per ognuno dei 105 file, nome esatto); `Rapporti/F5_Proposte_AGENTS.md` (proposte con fonte, AGENTS.md non si tocca).
-5. Cancellare le bozze `F5_*`, controllare le 105 righe con `ls .claude/memory`, **UN SOLO commit** dei soli file in `Analysis/Document/` con messaggio "F5: memoria di Claude riportata nei documenti (...)"; niente push se non su richiesta.
-6. Rapporto finale all'utente: blocchi, sessioni con modello effettivo (`oc session export` → `model`), file prodotti, contrasti, punti da decidere.
-- Dalla bozza A: decisioni non coperte dai suoi 10 file ("confronti relativi" 2026-11-19 in Stato §1; Q-VP della pulizia VA) da raccogliere in fase di unione.
+La voce RIPRESA si toglie a fine F5, quando anche il passo 3 lato Claude è sistemato.
 
 
 **Fatto e pushato**
@@ -619,6 +622,22 @@ dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
 | Proposta con date nei commenti del diff | se la delega parte un altro giorno, decidere se aggiornarle |
 | Controlli di sicurezza del fornitore del modello | §9.5: riferire, non completare il lavoro dell'agente |
 | Push | solo su richiesta esplicita dell'utente; se bloccato, l'utente usa `! git push` |
+| Rapporto dell'esecutore che tace un intoppo superato | guardare anche il log della sessione / `oc session export` dell'esecutore, non solo il rapporto; verificare che non restino processi o residui | perché: nel pilota 2026-10-19 l'incidente (tool che uccideva `verifica.sh`, poi corretto con `setsid`) si vedeva solo nel log (F5_I, `feedback_model_effort_delegation`) |
+| Compito lungo per un esecutore | dare solo le righe pertinenti del piano (`sed -n`) e un budget di passi; sessioni nuove per blocco | perché: il contesto cresce col lavoro e l'ultimo terzo di una sessione lunga costa quasi la metà (VA blocco 1: 129 richieste, 1,399 $; FP in 5 sotto-blocchi: 41-65 richieste ciascuno) |
+| Deroga a modello/livello | in una riga DEDICATA con motivo e conferma; mai dentro una domanda su altro, mai estesa al passo successivo | perché: G4a/G4b furono lanciati a effort high senza conferma esplicita (F5_I P6) |
+| PDF del manuale DCS e figure | renderizzare le pagine in PNG con pymupdf e far controllare TUTTE le figure; tabelle lunghe con `page.find_tables()`, non Docling | perché: il tool Read non apre i PDF, `pdftoppm` può mancare, Docling perde righe sulle tabelle lunghe (F5_E) |
+| Deduzioni dal manuale DCS | quando l'utente le contesta, verificarle su un `.miz` reale; il file reale vince anche su fonti web e ricerche (es. SPO-15/Shilka contro la ricerca; warehouse da 2.8.8) | perché: il manuale 2020 è superato su alcuni punti e le fonti web sono datate (F5_E/G/H) |
+| Test al limite statistico | misurare PRIMA su molti seed la metrica giusta (frazione, non numero assoluto) e scegliere asserzioni con margine; la costante di scenario è una stima, mai tarata sul risultato | perché: asserzioni senza margine falliscono ai semi rari (F5_E) |
+| Componenti non riproducibili nel DES | prima di accoglierli (LLM o altro) misurare la riproducibilità: la sessione è riproducibile da seed e l'ordine delle estrazioni è contratto (Qwen2.5-7B: 17,6% di risposte byte-identiche a temperatura 0) | perché: un componente non deterministico rompe la fotografia (F5_G) |
+| Agenti di ricerca (web o dati) | dare lo schema esatto e la tabella già confrontata; i numeri si controllano uno per uno; le conclusioni da fonti deboli si filtrano contro i dati veri e le prove in DCS dell'utente | perché: la prima ricerca sulle armi DCS sbagliò confronto, schema e numeri; la seconda, con schema esatto, fu usabile (F5_H) |
+| Attesa che ridecide a istante fisso | deve rispettare il proprio ciclo di tiro; il tempo di valutazione precede la decisione, non solo il tiro | perché: con tempo di volo nullo si produce un ciclo infinito; la prima stesura di L3 non ripartiva i lanciatori simultanei (F5_H) |
+| Distanze nei test del risolutore | misurarle, non stimarle | perché: un `expectedFailure` stava per essere scritto su un caso che era invece un lancio da fuori zona (F5_H) |
+| Ricalcolo automatico dei riferimenti `:riga` | sempre seguito da una rilettura a campione | perché: il ricalcolo con la mappa del diff ha prodotto doppioni e righe prima giuste rovinate; sono testo generato e possono derivare (F5_F) |
+| Compiti con perimetro di file esplicito | un pezzo per volta e perimetro dichiarato; i riferimenti residui fuori perimetro li sistema l'orchestratore dopo ogni pezzo | perché: l'agente non vede i file fuori dal perimetro (F5_F) |
+| Agente che notifica «completato» con una sonda in background | controllare con `pgrep -af probe_suite\|unittest\|verifica` prima di lanciare un'altra verifica; sonde lunghe in `nohup` con file di esito | perché: due verifiche in parallelo si falsano a vicenda (F5_F) |
+| Permessi degli agenti OpenCode | `deny`, mai `ask`, per i comandi vietati; `oc` sempre dalla root del repo con percorsi relativi; gli agenti non scrivono in `/tmp` né eseguono script Python liberi | perché: un permesso `ask` rifiutato o un percorso sbagliato CHIUDE la sessione dell'agente (F5_F) |
+| `pkill -f <nome>` | il pattern può matchare la propria riga di comando e uccidere la shell corrente: usare il PID | perché: successo più volte (F5_F/H) |
+| Modello effettivo e costi | leggerli da `oc session export` della sessione DELL'ESECUTORE (campo `model`) e dai CSV OpenRouter; la somma dei `cost` dell'export conta più volte e non va usata | perché: i rapporti degli agenti possono citare il modello sbagliato (F5_F) |
 
 ---
 
@@ -658,7 +677,7 @@ dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
 - Verifiche: `tools/ai/verifica.sh`, `Code/Dynamic_War_Manager/Source/Test/Scenario_Baseline.py`,
   `Code/Dynamic_War_Manager/Source/Test/Scenario_Fixtures.py`.
 - Stato: `Analysis/Document/Stato_Progetto_DES.md`, `Analysis/Document/Piano_Implementazione_Missione.md` §5,
-  `Analysis/Document/F4_Differenze_Scenari.md`, `.claude/memory/MEMORY.md`.
+  `Analysis/Document/F4_Differenze_Scenari.md`, `Analysis/Document/Registro_Decisioni.md` (storico delle decisioni).
 - Proposte recenti: `Proposta_VA_Accensione.md`, `Proposta_Scenari_S34_Copertura_Quota.md`,
   `Proposta_BI_Pulizia_Interruttore.md`, `Proposta_L1_Pulizia_Interruttore.md`, `Proposta_Pd_Bordo_Portata.md`,
   `Proposta_Dwell_Estensione_DW9.md`.
@@ -668,8 +687,27 @@ dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
   responsabile di progetto).
 - Sistema multi-LLM: `~/Sviluppo/ai-multimodel/docs/Guida_Uso_Agenti.md` (procedura di delega §6, comandi §7,
   Claude Code con modello non-Claude §8, Game_PC §9).
-- Memorie chiave: `feedback_model_effort_delegation.md`, `feedback_subagenti_opus_safeguards.md`,
-  `feedback_presentazione_decisioni.md`, `feedback_interruttori_criterio.md`,
-  `feedback_oc_blocchi_piccoli_verifica_parziale.md`, `feedback_verifica_mix_a_ogni_delega.md`,
-  `feedback_parallel_agents_verification.md`, `feedback_core_simulator_agnostic.md`, `project_dev_environment.md`,
-  `project_opencode_costi_misurati.md`, `reference_permessi_agenti_push.md`, `project_va_accensione.md`.
+- **Archivio della memoria di Claude** (`.claude/memory/`, 105 file, sola lettura dal 2026-12-13): contenuto
+  riportato in `Registro_Decisioni.md` (decisioni), §15 (lezioni) e nei due rapporti F5
+  (`Rapporti/Rapporto_F5_Copertura_Memoria_oc-writer.md`, `Rapporti/Rapporto_F5_Proposte_AGENTS_oc-writer.md`);
+  consultabile come fonte storica, mai come fonte dello stato.
+- Riferimenti conservati dall'archivio (voci dei `reference_*`, F5 bozza K):
+  - `reference_dcs_attivi_fps117.md`: FPS-117 = unità EWR attiva `GROUND_UNIT` (gruppo `vehicle` del `.miz`),
+    coerente con la scelta «Vehicle immobile + `fixed_site`» del blocco C dei sensori; il documento Google AI Mode
+    NON è fonte primaria. Aperti: verifica della categoria esatta nell'editor DCS (solo utente) e discrepanza di
+    portata 330 vs 461 km (due definizioni diverse; portata effettiva in DCS sconosciuta).
+  - `reference_philip_sabin_simulating_war.md`: riferimento metodologico (Philip Sabin, framework
+    Force/Space/Time/Command, struttura a turni Igo-Ugo) per domande di design su tempo e comando, non per API
+    del codice. Archiviazione: contenuto concettuale in attesa di trasferimento nel wiki
+    (`wiki/entities/philip-sabin.md` stantia); il PDF «Modelling Time in Wargames» va riscaricato in `RAW/`
+    (bucket 1, NON in `RAW/web/`) prima di un uso serio.
+  - `reference_wiki_llm_simulation.md`: confini memoria/wiki (consultare entrambi per le domande di design,
+    nessuno prevale; il wiki non referenzia la memoria di progetto); procedura di trasferimento ricerca → wiki a
+    3 bucket: fonti primarie → `RAW/` + `ingesta`, fonti secondarie/web → snapshot completo in `RAW/web/` una
+    pagina per file SEMPRE (mai il solo URL), analisi già sintetizzate → `wiki/analyses/`. `RAW/` è dell'utente e
+    negato agli agenti OpenCode.
+  - `reference_permessi_agenti_push.md`: stato dei permessi degli agenti in `opencode.json` e
+    `.opencode/agents/*.md` (rimando: per i permessi effettivi `oc debug agents`, forma corrente, §9.2); rischio
+    del varco `python3 -c` (esecuzione arbitraria) se mai venisse riabilitato; push solo su richiesta esplicita.
+  - `reference_istruzioni_orchestratore.md`: rimando puro a questo documento; impegno a tenere aggiornato il §14
+    a ogni chiusura di lavoro importante (già in `AGENTS.md`) e le sezioni 9-11 se cambiano regole/agenti/modelli.

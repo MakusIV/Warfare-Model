@@ -2,7 +2,8 @@
 
 > **Istantanea del 2026-11-24** (aggiornata il 2026-12-01 per la BI accesa e il 2026-12-03 per la pulizia
 > dell'interruttore BI e per la VA accesa: §1, §2, §3 n. 1, 2 e 7; il 2026-12-06 per la S34 copertura
-> quota: §1 e §2; il **2026-12-09** per la pulizia dell'interruttore VA: §1, §2, §3 n. 7), branch
+> quota: §1 e §2; il **2026-12-09** per la pulizia dell'interruttore VA: §1, §2, §3 n. 7; il **2026-12-14**
+> per la F5: §3 con i pendenti recuperati dall'archivio della memoria di Claude, ora in sola lettura), branch
 > `analysis/dce-dcs-persistence`. Questo documento **invecchia in pochi
 > giorni**: va riletto con la data in testa e aggiornato quando una decisione viene presa. Non fa parte della
 > [Guida concettuale](Manuale_Motore_DES/Guida_Concettuale_DES.md), che lo cita soltanto (sezione 12.9).
@@ -86,6 +87,20 @@ un'alternativa valida, si eliminano se sostituiti) con una regola da scrivere in
 | 6 | **D-5 nella scelta della rotta** | il pianificatore di rotta non «vede» la permanenza: la legge non accorcia le rotte | Proposta separata (attraversamento a corda limitata) | Proposta da scrivere |
 | 7 | **Eliminare o tenere gli interruttori** `D5_DWELL_TIME`, `PD_EDGE_RECALIBRATION`, ~~`VA_ENGAGEMENT_ALTITUDE_BAND`~~ | stato precedente valido come alternativa? | **VA CHIUSA (2026-12-09)**: interruttore eliminato (`Proposta_VA_Pulizia.md`, merge `82e1d6a2`; Q-VP-1=A, Q-VP-2=(a), Q-VP-3=(a), Q-VP-4=(a), Q-VP-5=(ii)); suite 4987 OK, confronto 1223 identiche + 16 mancanti, fotografia nuova da 1223 (`699bce46`). Restano **D-5 e PB** da decidere | criterio degli interruttori |
 | 8 | **Chiamante di produzione del ciclo di campagna** (pianificatore / C2) | senza, il validatore e il conduttore di campagna girano solo nei test | Proposta di perimetro | gerarchia C2 (Fase 0 mai iniziata) |
+| 9 | **Lacune di test della F8** [V grep] | citate più volte dalla memoria, mai tracciate: nessun test per `MISSION_SPEED`, nessun caso positivo `MISSION_START_INVALID` in `Test_Session_Validator`, `final_positions` di un aereo uscito di scena non provato | test mirati da aggiungere | nessuno |
+| 10 | **Bug `Military.is_helibase()`** [V] | chiamata a `Block/Military.py:464`, nessuna definizione in tutto `Source/` (grep) | correggere o rimuovere la chiamata | nessuno |
+| 11 | **Scelte meteo 2026-09-18 aperte** | dove vive lo stato sinottico, seed o snapshot per la riproducibilità, soglia `adverse_weather` che pesi nebbia/visibilità e non le nuvole (in DCS le nuvole non bloccano la LOS dell'IA); `Meteo_Analysis.py:56` è ancora il placeholder deterministico [V] | Proposta separata | nessuna |
+| 12 | **Cleanup C2 non eseguito** [V] | approvato il 2026-09-17 (`Registro_Decisioni.md` §4): cancellare `Context/Coalition.py` (import rotto `:5` [V]), eliminare `CommandControl` da `Scenario_Manager.py:27`, rinominare/eliminare `Source/Manager.py`; se/come/quando eseguirlo | decisione dell'utente | nessuno |
+| 13 | **`mission_id` → `session_id` non implementata** [V] | decisa il 2026-09-18 (`Registro_Decisioni.md` §4): `Campaign_State.py:143-176` e `Target_Status_History.py:24` usano ancora `mission_id` di primo livello; migrazione legata al pacchetto `Command/` | decisione di priorità | pacchetto Command/ esteso |
+| 14 | **Zone CAP DCE** | rimandato dall'utente (2026-10-12, riaperto 10-13): deve rivedere il codice DCE e i `.miz` iniziali | definizione del meccanismo | verifica dell'utente su DCE |
+| 15 | **`unitId` residuo nel core** [V] | il vincolo core-agnostico vieta gli ID del simulatore: `Asset/Asset.py:410,580`, `Asset/Mobile.py:404,1921-1922`; da decidere se eccezione voluta (caricamento legacy/DCS) o residuo da spostare nell'adapter | decisione dell'utente | nessuno |
+| 16 | **CONVENZIONE-NEB (2026-09-25) da confermare** | nebbia di guerra (`UNSEEN_DETECTION_FACTOR = 0.5`, aggregazione «massimo») recuperata in F5 come voce del Registro marcata [D da confermare]; limiti dichiarati: bug `get_blocks_by_criteria` con `category='Military'`, nebbia «debole» | conferma come voce | nessuno |
+| 17 | **D2 dwell: 3 valori non verificati** | Buk 9S18, Tor GlobalSecurity (risponde 403), 64N6E: restare [S] o chiedere le frasi all'utente | fonti o conferma | nessuno |
+| 18 | **FPS-117** | verifica della categoria esatta nell'editor DCS (solo utente) e discrepanza di portata 330 vs 461 km (due definizioni) | tua verifica in DCS | nessuno |
+| 19 | **PDF Sabin «Modelling Time in Wargames»** | mai salvato nel repo; da riscaricare in `RAW/` (bucket 1, NON `RAW/web/`) prima di un uso serio; con esso trasferimento dei contenuti concettuali nel wiki (v. Istruzioni §17) | tua azione | nessuno |
+| 20 | **Anomalie dati 2026-09-24/26 non corrette** | Harpoon con righe contro carri, URK-5 fra i SAM navali, 9M331/9M37M fra gli ATGM, MERAD terrestre con missili SHORAD, AJ/ASJ 37 Viggen `gun_rounds` senza cannone: candidate alla segnalazione «22+ incoerenze dei registri» già pendente (§4) | inserirle nell'elenco §9.6 del manuale | nessuno |
+| 21 | **Testi stantii da pulire** [V] | `Piano:440-441` dà ancora aperto il limite 22 (F6-B3 chiusa il 2026-10-23, `Piano:307`); intestazioni «in attesa» di tre Proposte (Efficacia_Antiaerea `:3`, Dati_Rilascio_Bombe `:3`, Munizioni_Compatibili); «Low Level Bomb Run» nel Piano/F4 corrisponde a un loadout A-20G (`Aircraft_Loadouts.py:1850`), non A-10C | piccola pulizia documentale (le Proposte non si toccano senza decisione) | tua decisione |
+| 22 | **Punteggi armi navali: discrepanza cannoni** [V] | ordine atteso `Soft > Armored > ship > Structure > Hard`, ma il commento dei template CANNON dice `Hard > Structure` (`Ship_Weapon_Data.py:492`) e i valori sono coerenti con l'inversione (`:500-503`); da dirimere (il criterio è candidato AGENTS/manuale: `Rapporto_F5_Proposte_AGENTS_oc-writer.md`) | correzione o commento | tua decisione |
 
 ## 4. Tarature e dati da fare (non sono decisioni di design)
 
