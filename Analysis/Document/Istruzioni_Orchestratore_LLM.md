@@ -513,27 +513,23 @@ interruttore.
 
 ## 14. Stato attuale (2026-12-14, ProArt, F5 fase di unione completata) e prossime attività
 
-### RIPRESA (2026-12-14, ProArt) — F5: unione COMMITTATA; restano le 4 decisioni dell'utente e il passo 3 lato Claude
+### RIPRESA (2026-12-16, ProArt) — F5 COMPLETATA
 
-La F5 è committata nel branch di lavoro (messaggio «F5: memoria di Claude riportata nei documenti...»):
-`Registro_Decisioni.md`, i due rapporti (`Rapporti/Rapporto_F5_Copertura_Memoria_oc-writer.md` — copertura dei
-105 file verificata dall'utente — e `Rapporti/Rapporto_F5_Proposte_AGENTS_oc-writer.md`), Istruzioni
-§0/§13/§15/§17, Stato §3 (pendenti n. 9-22), `Rapporti/Costi_Deleghe.md` (riga F5) e **le bozze
-`Bozze/F5_A.md`..`F5_K.md` + `F5_Note_Unione.md`, che RESTANO in `Bozze/`** perché Registro, rapporti e §15 le
-citano come fonte: non si cancellano. La memoria di Claude è archivio in sola lettura dal 2026-12-13.
+La F5 è chiusa: unione committata (messaggio «F5: memoria di Claude riportata nei documenti...», `5323a7af`) e
+**passo 3 lato Claude fatto il 2026-12-15/16 dall'utente** [V, commit `4c883ffd`: `CLAUDE.md` ridotto a un rimando
+ad `AGENTS.md` con la nota di memoria in sola lettura dal 2026-12-13; ramo 1 commit avanti su origin, push
+dell'utente]. Le bozze `Bozze/F5_A.md`..`F5_K.md` + `F5_Note_Unione.md` RESTANO in `Bozze/` perché Registro,
+rapporti e §15 le citano come fonte. La memoria di Claude è archivio in sola lettura dal 2026-12-13.
 
-**Restano aperte (le prendiamo nella prossima sessione, una per volta):**
+**Restano aperte (una per volta, decisioni dell'utente; i dettagli sono in Stato §3):**
 1. **cleanup C2** (approvato il 2026-09-17, mai eseguito [V]): se/come/quando eseguirlo (Stato §3 n. 12);
 2. **`unitId` residuo nel core** [V]: eccezione voluta (caricamento legacy/DCS) o da spostare nell'adapter
    (Stato §3 n. 15);
 3. **CONVENZIONE-NEB** come voce del Registro: marcata [D da confermare] (Stato §3 n. 16);
-4. **testi stantii**: `Piano:440-441` (limite 22 su F6-B3 chiusa), intestazioni «in attesa» di tre Proposte,
-   «Low Level Bomb Run» nel Piano/F4 (= loadout A-20G, `Aircraft_Loadouts.py:1850`) (Stato §3 n. 21); con loro
-   eventualmente la correzione `AGENTS.md:37` su `confronto.log` già proposta in
-   `Rapporti/Rapporto_F5_Proposte_AGENTS_oc-writer.md` (AGENTS.md si tocca solo su tua decisione);
-5. **passo 3 lato Claude**: `CLAUDE.md` ridotto e memoria congelata.
-
-La voce RIPRESA si toglie a fine F5, quando anche il passo 3 lato Claude è sistemato.
+4. **testi stantii** (Stato §3 n. 21): `Piano:440-441`, intestazioni «in attesa» di tre Proposte,
+   «Low Level Bomb Run» nel Piano/F4; con loro eventualmente la correzione `AGENTS.md:37` su `confronto.log`
+   già proposta in `Rapporti/Rapporto_F5_Proposte_AGENTS_oc-writer.md` (AGENTS.md si tocca solo su tua
+   decisione).
 
 
 **Fatto e pushato**
