@@ -23,7 +23,9 @@
 1. Questo documento, per intero.
 2. `AGENTS.md` (regole comuni a tutti gli agenti) e `CLAUDE.md` (regole della sola sessione Claude Code).
 3. `Analysis/Document/Stato_Progetto_DES.md` (stato per l'utente: interruttori, decisioni aperte, tarature).
-4. `Analysis/Document/Registro_Decisioni.md` (registro storico delle decisioni dell'utente, diviso per tema).
+4. `Analysis/Document/Registro_Decisioni.md` in **consultazione mirata** (grep sul tema o sul codice della
+   decisione, es. `grep -i "c2"`) quando serve una decisione storica, **non** in lettura completa all'avvio
+   (decisione dell'utente del 2026-12-16: il Registro e' ~846 righe e cresce).
 5. `git status`, `git log --oneline -15`, `git branch -a`: lo stato reale prevale su qualsiasi documento.
 6. Solo quando servono: il manuale del motore (`Analysis/Document/Manuale_Motore_DES/Manuale_Motore_DES.md`, indice) e
    la Proposta in corso.
@@ -274,6 +276,7 @@ bash tools/ai/verifica.sh <job> status       (come wait, senza attendere)
 | `.claude/` (memoria, agenti, hook), `CLAUDE.md` | solo Claude Code con modello Claude | leggono se il compito lo cita |
 | `AGENTS.md`, `.opencode/`, `opencode.json`, `.githooks/`, `tools/ai/` | l'utente (o Claude su sua richiesta) | sola lettura |
 | `Analysis/Document/Proposta_*.md` | l'agente che pianifica | sola lettura: è il contratto |
+| `Analysis/Document/Registro_Decisioni.md` | **l'orchestratore**, dopo ogni decisione dell'utente in sessione (con data e codice, es. `Q-S34C-4`) | sola lettura: è lo storico delle decisioni (decisione dell'utente del 2026-12-16) |
 | `Analysis/Document/Rapporti/` | ogni agente il proprio file | — |
 | `Analysis/Document/Bozze/` | `oc-writer`; `Bozze/Ricerca_*_oc-researcher.md` solo `oc-researcher` | — |
 | `Analysis/Document/Manuale_Motore_DES/` | da decidere con l'utente (prima `des-manual-writer`, non più usato) | sola lettura |
@@ -503,6 +506,9 @@ interruttore.
   F5): la **§14 di questo documento** (ripresa, prossime attività), `Stato_Progetto_DES.md` (interruttori,
   decisioni, pendenti) e `Registro_Decisioni.md` (storico delle decisioni). Fuori da un branch `ai/*` l'hook
   `pre-commit` lascia committare all'orchestratore solo file in `Analysis/Document/`.
+- Il **Registro_Decisioni.md lo aggiorna l'orchestratore** dopo ogni decisione dell'utente in sessione, con data e
+  codice (decisione dell'utente del 2026-12-16); i file riservati (`AGENTS.md`, `opencode.json`, `.opencode/`,
+  `.githooks/`, `tools/ai/`) si modificano solo per mano dell'utente, sul testo esatto proposto dall'orchestratore.
 - Che cosa si registra a ogni passo: decisioni dell'utente (con data e codice della decisione, es. `Q-S34C-4 = no`),
   commit e merge, esiti verificati (suite, confronto), che cosa non è stato verificato, prossime attività in ordine,
   lezioni sul modo di lavorare (con il perché).
@@ -520,6 +526,14 @@ La F5 è chiusa: unione committata (messaggio «F5: memoria di Claude riportata 
 ad `AGENTS.md` con la nota di memoria in sola lettura dal 2026-12-13; ramo 1 commit avanti su origin, push
 dell'utente]. Le bozze `Bozze/F5_A.md`..`F5_K.md` + `F5_Note_Unione.md` RESTANO in `Bozze/` perché Registro,
 rapporti e §15 le citano come fonte. La memoria di Claude è archivio in sola lettura dal 2026-12-13.
+
+**Decisioni sull'orchestrazione prese il 2026-12-16** (per rendere autosufficiente il contesto OpenCode):
+(i) `Registro_Decisioni.md` lo aggiorna l'orchestratore dopo ogni decisione dell'utente, con data e codice;
+(ii) i file riservati (`AGENTS.md`, `opencode.json`, `.opencode/`, `.githooks/`) si modificano solo per mano
+dell'utente, sul testo esatto proposto dall'orchestratore; (iii) il Registro si legge in consultazione mirata
+per tema, non completo a ogni avvio. Per (i) restano da applicare, a mano dell'utente: la riga nella tabella di
+proprietà di `AGENTS.md`, il permesso di scrittura e la riga di avvio nel file dell'orchestratore
+(`.opencode/agents/oc-orchestratore.md`).
 
 **Restano aperte (una per volta, decisioni dell'utente; i dettagli sono in Stato §3):**
 1. **cleanup C2** (approvato il 2026-09-17, mai eseguito [V]): se/come/quando eseguirlo (Stato §3 n. 12);
