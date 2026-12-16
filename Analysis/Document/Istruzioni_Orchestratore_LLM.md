@@ -521,6 +521,15 @@ interruttore.
 
 ### RIPRESA (2026-12-16, ProArt) — F5 COMPLETATA
 
+**A inizio prossima sessione: ricordare subito all'utente le modifiche da applicare a mano ai due file**
+(decise in questa sessione, testi esatti già dati il 2026-12-16 e riportati qui):
+- `AGENTS.md`: riga nuova nella tabella «Proprietà dei file» per `Analysis/Document/Registro_Decisioni.md`
+  (scrive: l'orchestratore dopo ogni decisione dell'utente in sessione, con data e codice);
+- `.opencode/agents/oc-orchestratore.md`: (a) permesso `"Analysis/Document/Registro_Decisioni.md": allow,`
+  nella sezione `permission:`; (b) nota nel «Prima di tutto» punto 2: Registro in consultazione mirata
+  (grep su tema o codice), non in lettura completa all'avvio.
+Poi verificare le righe e barrare il promemoria.
+
 La F5 è chiusa: unione committata (messaggio «F5: memoria di Claude riportata nei documenti...», `5323a7af`) e
 **passo 3 lato Claude fatto il 2026-12-15/16 dall'utente** [V, commit `4c883ffd`: `CLAUDE.md` ridotto a un rimando
 ad `AGENTS.md` con la nota di memoria in sola lettura dal 2026-12-13; ramo 1 commit avanti su origin, push
