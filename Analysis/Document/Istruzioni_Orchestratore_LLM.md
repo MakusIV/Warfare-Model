@@ -528,6 +528,10 @@ interruttore.
 - `.opencode/agents/oc-orchestratore.md`: (a) permesso `"Analysis/Document/Registro_Decisioni.md": allow,`
   nella sezione `permission:`; (b) nota nel «Prima di tutto» punto 2: Registro in consultazione mirata
   (grep su tema o codice), non in lettura completa all'avvio.
+- `.opencode/agents/oc-orchestratore.md` (chiede l'utente il 2026-12-16): autorizzare il push esplicito
+  dell'orchestratore, togliendo il veto `"git push*": deny` (e `"*git push*": deny`) dai permessi bash e
+  decidendo la regola: push SOLO su richiesta esplicita dell'utente nel messaggio (l'approvazione della TUI
+  resta la seconda protezione). Ricordare all'utente di autorizzarlo quando lo chiede esplicitamente.
 Poi verificare le righe e barrare il promemoria.
 
 La F5 è chiusa: unione committata (messaggio «F5: memoria di Claude riportata nei documenti...», `5323a7af`) e
