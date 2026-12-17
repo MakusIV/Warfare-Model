@@ -519,20 +519,26 @@ interruttore.
 
 ## 14. Stato attuale (2026-12-14, ProArt, F5 fase di unione completata) e prossime attività
 
-### RIPRESA (2026-12-16, ProArt) — F5 COMPLETATA
+### RIPRESA (2026-12-17, ProArt) — F5 COMPLETATA, promemoria file applicati, push rimandato
 
-**A inizio prossima sessione: ricordare subito all'utente le modifiche da applicare a mano ai due file**
-(decise in questa sessione, testi esatti già dati il 2026-12-16 e riportati qui):
-- `AGENTS.md`: riga nuova nella tabella «Proprietà dei file» per `Analysis/Document/Registro_Decisioni.md`
-  (scrive: l'orchestratore dopo ogni decisione dell'utente in sessione, con data e codice);
-- `.opencode/agents/oc-orchestratore.md`: (a) permesso `"Analysis/Document/Registro_Decisioni.md": allow,`
-  nella sezione `permission:`; (b) nota nel «Prima di tutto» punto 2: Registro in consultazione mirata
-  (grep su tema o codice), non in lettura completa all'avvio.
-- `.opencode/agents/oc-orchestratore.md` (chiede l'utente il 2026-12-16): autorizzare il push esplicito
-  dell'orchestratore, togliendo il veto `"git push*": deny` (e `"*git push*": deny`) dai permessi bash e
-  decidendo la regola: push SOLO su richiesta esplicita dell'utente nel messaggio (l'approvazione della TUI
-  resta la seconda protezione). Ricordare all'utente di autorizzarlo quando lo chiede esplicitamente.
-Poi verificare le righe e barrare il promemoria.
+**Modifiche a mano dell'utente ai file riservati (decise il 2026-12-16): FATTE e verificate [V]**
+- `AGENTS.md`: riga della tabella «Proprietà dei file» per `Analysis/Document/Registro_Decisioni.md`
+  (scrive: l'orchestratore dopo ogni decisione dell'utente in sessione, con data e codice).
+- `.opencode/agents/oc-orchestratore.md`: permesso `"Analysis/Document/Registro_Decisioni.md": allow` (senza
+  virgola finale) nella sezione `permission.edit`; nota nel «Prima di tutto» punto 2 (Registro in consultazione
+  mirata con grep su tema o codice, non in lettura completa all'avvio).
+
+**Push dell'orchestratore: RIMANDATO (2026-12-17).** I due `deny` (`"git push*": deny`, `"*git push*": deny`)
+restano nei permessi bash. Da applicare ancora a mano dell'utente l'avviso a ogni commit nel file agente: il testo
+proposto il 2026-12-17 sostituisce le righe 139-140 di `.opencode/agents/oc-orchestratore.md`
+(«Mai `git push`: il comando resta negato nei permessi. A ogni commit ricordati di avvisare l'utente che il push
+non e' stato fatto e che lo deve fare lui», con data 2026-12-17).
+
+**PROBLEMA RIENTRATO (nota per l'utente, 2026-12-17):** la riapertura di una sessione precedente NON avviene con
+`oc-orchestratore` (OpenCode Go, GLM-5.3 low) ma con **DeepSeek V4 Pro 0813** (OpenRouter). Per riprendere il
+lavoro: chiudere questa sessione e aprirne una nuova con `oc` nel repo (apre di default `oc-orchestratore` sul
+livello go), poi verificare `git branch --show-current` → `analysis/dce-dcs-persistence` e la presenza di
+`.opencode/agents/oc-orchestratore.md`.
 
 La F5 è chiusa: unione committata (messaggio «F5: memoria di Claude riportata nei documenti...», `5323a7af`) e
 **passo 3 lato Claude fatto il 2026-12-15/16 dall'utente** [V, commit `4c883ffd`: `CLAUDE.md` ridotto a un rimando
