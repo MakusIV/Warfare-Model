@@ -528,10 +528,10 @@ interruttore.
 - **Push (decisione ORCH-PUSH, 2026-12-17, Registro §29)**: l'orchestratore propone `git push` a ogni commit e
   lo esegue solo dopo conferma esplicita dell'utente in chat; permessi bash del solo agente orchestratore a
   `ask` (`:53,70`), testo nuovo a `:139-142`; i due `deny` in `opencode.json:24,35` restano per gli altri
-  agenti. Da appurare al primo push se l'`ask` dell'agente prevale sul `deny` di progetto: se il comando viene
-  rifiutato, riferirlo. Le modifiche riservate NON ancora committate dall'utente al 2026-12-17 (l'hook
-  `pre-commit` le rifiuta dalla mano dell'orchestratore [V]): `AGENTS.md`,
-  `.opencode/agents/oc-orchestratore.md`. Il file non tracciato `Analysis/Document/Untitled 1.odt` va ignorato
+  agenti. **Appurato [V, 2026-12-17]**: l'`ask` del file agente prevale sul `deny` di progetto; primo push
+  eseguito (`d86168eb..e8452e62`). Le modifiche riservate e i documenti di stato sono stati committati
+  dall'utente in `e8452e62` (i documenti ORCH-REG/ORCH-PUSH erano in staging: il messaggio del commit non li
+  menziona, dizione incompleta accettata). Il file non tracciato `Analysis/Document/Untitled 1.odt` va ignorato
   (decisione dell'utente 2026-12-17).
 
 **PROBLEMA RIENTRATO (nota per l'utente, 2026-12-17):** la riapertura di una sessione precedente NON avviene con
