@@ -57,6 +57,7 @@ identiche/cambiate/nuove e' in `.ai-run/confronto.log` (cercalo con `grep -E '^(
 | `.claude/` (memoria di Claude, agenti, hook), `CLAUDE.md` | solo Claude Code con modello Claude | leggono solo se il compito lo cita |
 | `AGENTS.md`, `.opencode/` (agenti, comandi, `livelli/`), `opencode.json`, `.githooks/`, `tools/ai/` | l'utente (o Claude su sua richiesta) | sola lettura |
 | Stato: `Analysis/Document/Stato_Progetto_DES.md`, `Istruzioni_Orchestratore_LLM.md` (§14 e aggiornamenti), `F4_Differenze_Scenari.md`, `Piano_Implementazione_Missione.md`, `Rapporti/Costi_Deleghe.md`, `Rapporti/*_Esecuzioni_*.md` | l'orchestratore, dopo aver verificato il lavoro | sola lettura |
+| `Analysis/Document/Registro_Decisioni.md` | l'orchestratore, dopo ogni decisione dell'utente in sessione (con data e codice, es. `Q-S34C-4`) | sola lettura: e' lo storico delle decisioni |
 | `Analysis/Document/Proposta_*.md` | l'agente che pianifica (`oc-planner`) | sola lettura: e' il contratto |
 | `Analysis/Document/Rapporti/` | ogni agente il proprio file: `Rapporto_*` (esecutori), `QA_*` (`oc-qa`), `Revisione_*` (`oc-reviewer`), `Diagnosi_*` (`oc-debugger`) | — |
 | `Analysis/WIKI_LLM_SIMULATION/RAW/` | l'utente (materiale fuori da git) | gli agenti OpenCode non lo leggono (negato in `opencode.json`) |

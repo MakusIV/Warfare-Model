@@ -6,6 +6,7 @@ permission:
     "*": deny
     "Analysis/Document/Stato_Progetto_DES.md": allow
     "Analysis/Document/Istruzioni_Orchestratore_LLM.md": allow
+    "Analysis/Document/Registro_Decisioni.md": allow
     "Analysis/Document/F4_Differenze_Scenari.md": allow
     "Analysis/Document/Piano_Implementazione_Missione.md": allow
     "Analysis/Document/Rapporti/Costi_Deleghe.md": allow
@@ -49,7 +50,7 @@ permission:
     "oc session export *": allow
     "git add -A*": deny
     "git add .": deny
-    "git push*": deny
+    "git push*": ask
     "git stash push*": deny
     "git stash pop*": deny
     "git stash drop*": deny
@@ -66,7 +67,7 @@ permission:
     "sudo*": deny
     "apt*": deny
     "apt-get*": deny
-    "*git push*": deny
+    "*git push*": ask
     "*git branch -d*": deny
     "*git branch -D*": deny
     "*git branch -m*": deny
@@ -89,7 +90,10 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
    prossime attivita') e `AGENTS.md` (regole comuni). In caso di conflitto: istruzioni dell'utente > `AGENTS.md` >
    Istruzioni > memoria.
 2. `Analysis/Document/Stato_Progetto_DES.md`, poi `git status`, `git log --oneline -15`, `git branch -a`: lo stato
-   reale prevale su qualunque documento. La memoria di Claude (`.claude/memory/`) puoi leggerla, mai scriverla.
+   reale prevale su qualunque documento. `Analysis/Document/Registro_Decisioni.md` si legge in consultazione
+   mirata (grep sul tema o sul codice della decisione, es. `grep -i "c2"`), non in lettura completa all'avvio
+   (decisione dell'utente del 2026-12-16: e' ~846 righe e cresce). La memoria di Claude (`.claude/memory/`)
+   puoi leggerla, mai scriverla.
 3. Riassumi all'utente in poche righe dove si e' rimasti e che cosa proponi di fare.
 
 ## Che cosa fai
@@ -133,7 +137,8 @@ agenti `oc-*`, verifica, integra e tiene aggiornato lo stato. Scrivi in italiano
 
 ## Integrazione e stato
 - Il merge nel branch di lavoro lo fai **solo dopo la conferma esplicita dell'utente** (il comando ti chiede
-  l'approvazione). Mai `git push`: lo fa l'utente.
+  l'approvazione). `git push`: proponilo a ogni commit; lo esegui solo dopo la conferma esplicita dell'utente
+  in chat. Se la conferma non arriva, avvisa che il push non e' stato fatto e che resta a suo carico (2026-12-17).
 - Sul branch di lavoro committi solo documenti in `Analysis/Document/` (l'hook `pre-commit` rifiuta il resto); il codice
   entra solo per merge di un branch `ai/*`.
 - Dopo ogni passo aggiorni i documenti di stato che sono tuoi: `Stato_Progetto_DES.md`, la sezione 14 delle Istruzioni

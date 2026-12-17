@@ -69,8 +69,8 @@ tiene aggiornati stato e memoria. Di norma **non** scrive codice di produzione n
 - Presenta all'utente le decisioni aperte di una Proposta **una per volta** (§12) e le registra.
 - Prepara le deleghe (commit del piano, branch `ai/<agente>-<tema>`), lancia o fa lanciare gli agenti.
 - **Verifica di persona** il lavoro di ogni agente prima di integrarlo (§10.4): mai fidarsi del solo rapporto.
-- Fa i merge nel branch di lavoro, aggiorna documenti di stato e memoria, committa. **Pusha solo su richiesta esplicita
-  dell'utente.**
+- Fa i merge nel branch di lavoro, aggiorna documenti di stato e memoria, committa. **Propone `git push` a ogni
+  commit e lo esegue solo dopo conferma esplicita dell'utente in chat** (ORCH-PUSH, 2026-12-17).
 
 **Cosa non fa**
 - Non installa mai una fotografia nuova (`Test/baseline/scenario_baseline.json`): la installa **solo l'utente**.
@@ -448,7 +448,8 @@ sessione Claude aperta nel repo per manutenzione su richiesta dell'utente.
 12. Manuale: i punti indicati dalla Proposta (di solito §4.8 o simile) si annotano nelle prossime attività (§14);
     chi aggiorna il manuale si decide con l'utente (niente agenti Claude). Al ritorno di una delega: verifica a
     campione delle righe citate e del diff, poi commit.
-13. Memoria aggiornata (§13), commit. Push **solo su richiesta**.
+13. Memoria aggiornata (§13), commit. `git push`: **proposto a ogni commit, eseguito solo dopo conferma esplicita
+    dell'utente in chat** (ORCH-PUSH, 2026-12-17); senza conferma, il push resta a carico dell'utente.
 
 Lavori paralleli: sono sicuri se gli agenti scrivono file diversi (es. planner e manual-writer insieme), mai due
 esecuzioni di suite o confronto contemporanee, mai un agente che scrive mentre un esecutore lavora sullo stesso albero.
@@ -519,20 +520,19 @@ interruttore.
 
 ## 14. Stato attuale (2026-12-14, ProArt, F5 fase di unione completata) e prossime attività
 
-### RIPRESA (2026-12-17, ProArt) — F5 COMPLETATA, promemoria file applicati, push rimandato
+### RIPRESA (2026-12-17, ProArt) — file riservati APPLICATI, push proposto con conferma
 
-**Modifiche a mano dell'utente ai file riservati (decise il 2026-12-16): FATTE e verificate [V]**
-- `AGENTS.md`: riga della tabella «Proprietà dei file» per `Analysis/Document/Registro_Decisioni.md`
-  (scrive: l'orchestratore dopo ogni decisione dell'utente in sessione, con data e codice).
-- `.opencode/agents/oc-orchestratore.md`: permesso `"Analysis/Document/Registro_Decisioni.md": allow` (senza
-  virgola finale) nella sezione `permission.edit`; nota nel «Prima di tutto» punto 2 (Registro in consultazione
-  mirata con grep su tema o codice, non in lettura completa all'avvio).
-
-**Push dell'orchestratore: RIMANDATO (2026-12-17).** I due `deny` (`"git push*": deny`, `"*git push*": deny`)
-restano nei permessi bash. Da applicare ancora a mano dell'utente l'avviso a ogni commit nel file agente: il testo
-proposto il 2026-12-17 sostituisce le righe 139-140 di `.opencode/agents/oc-orchestratore.md`
-(«Mai `git push`: il comando resta negato nei permessi. A ogni commit ricordati di avvisare l'utente che il push
-non e' stato fatto e che lo deve fare lui», con data 2026-12-17).
+**File riservati: tutto applicato e verificato [V, 2026-12-17]**
+- `AGENTS.md:60` e `.opencode/agents/oc-orchestratore.md` (permesso `Registro_Decisioni.md` e nota della
+  consultazione mirata): modifiche del 2026-12-16 applicate dall'utente.
+- **Push (decisione ORCH-PUSH, 2026-12-17, Registro §29)**: l'orchestratore propone `git push` a ogni commit e
+  lo esegue solo dopo conferma esplicita dell'utente in chat; permessi bash del solo agente orchestratore a
+  `ask` (`:53,70`), testo nuovo a `:139-142`; i due `deny` in `opencode.json:24,35` restano per gli altri
+  agenti. Da appurare al primo push se l'`ask` dell'agente prevale sul `deny` di progetto: se il comando viene
+  rifiutato, riferirlo. Le modifiche riservate NON ancora committate dall'utente al 2026-12-17 (l'hook
+  `pre-commit` le rifiuta dalla mano dell'orchestratore [V]): `AGENTS.md`,
+  `.opencode/agents/oc-orchestratore.md`. Il file non tracciato `Analysis/Document/Untitled 1.odt` va ignorato
+  (decisione dell'utente 2026-12-17).
 
 **PROBLEMA RIENTRATO (nota per l'utente, 2026-12-17):** la riapertura di una sessione precedente NON avviene con
 `oc-orchestratore` (OpenCode Go, GLM-5.3 low) ma con **DeepSeek V4 Pro 0813** (OpenRouter). Per riprendere il
@@ -650,7 +650,7 @@ dell'utente); file non tracciati dell'utente (`Analysis/WIKI_LLM_SIMULATION/RAW/
 | Game_PC occupato da pdf2md | `oc-helper` non disponibile (503) |
 | Proposta con date nei commenti del diff | se la delega parte un altro giorno, decidere se aggiornarle |
 | Controlli di sicurezza del fornitore del modello | §9.5: riferire, non completare il lavoro dell'agente |
-| Push | solo su richiesta esplicita dell'utente; se bloccato, l'utente usa `! git push` |
+| Push | proposto a ogni commit, eseguito solo dopo conferma esplicita in chat (ORCH-PUSH 2026-12-17); se bloccato, l'utente usa `! git push` |
 | Rapporto dell'esecutore che tace un intoppo superato | guardare anche il log della sessione / `oc session export` dell'esecutore, non solo il rapporto; verificare che non restino processi o residui | perché: nel pilota 2026-10-19 l'incidente (tool che uccideva `verifica.sh`, poi corretto con `setsid`) si vedeva solo nel log (F5_I, `feedback_model_effort_delegation`) |
 | Compito lungo per un esecutore | dare solo le righe pertinenti del piano (`sed -n`) e un budget di passi; sessioni nuove per blocco | perché: il contesto cresce col lavoro e l'ultimo terzo di una sessione lunga costa quasi la metà (VA blocco 1: 129 richieste, 1,399 $; FP in 5 sotto-blocchi: 41-65 richieste ciascuno) |
 | Deroga a modello/livello | in una riga DEDICATA con motivo e conferma; mai dentro una domanda su altro, mai estesa al passo successivo | perché: G4a/G4b furono lanciati a effort high senza conferma esplicita (F5_I P6) |
